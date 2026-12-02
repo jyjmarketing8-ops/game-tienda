@@ -281,6 +281,9 @@ drop policy if exists "fotos admin borrar" on storage.objects;
 create policy "fotos admin borrar" on storage.objects for delete to authenticated
   using (bucket_id = 'fotos' and public.es_admin());
 
+-- Avisar a Supabase que hay tablas nuevas (evita el error "schema cache")
+notify pgrst, 'reload schema';
+
 -- =========================================================
 -- ÚLTIMO PASO (una sola vez): convertir tu usuario en administrador.
 -- 1) Authentication → Users → Add user → Create new user (tu correo y una contraseña).
