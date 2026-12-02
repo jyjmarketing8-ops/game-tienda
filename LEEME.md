@@ -125,3 +125,20 @@ Search y AddToWishlist no se usan porque la página no tiene buscador ni favorit
 > Con Supabase conectado no hace falta: todo se cambia en el panel. Lo de abajo es solo para antes de conectarlo.
 
 Mientras no conectés Supabase, el catálogo se edita en `catalogo.js` (abrilo con un editor de texto). Arriba están las `marcas` (con su `logo`, por ejemplo `"marca/kop.png"`) y las `categorias`; cada producto lleva `marca` y `categoria`. Cada color es una variante con `color`, `muestra`, `sku`, `precio`, `descuento` (opcional, %), `existencias` y `fotos`. `precio: null` = “Precio a consultar”; `existencias: null` = “Disponibilidad por confirmar”; `existencias: 0` = agotado. Después de importar a Supabase, editá desde el panel: los cambios a `catalogo.js` ya no se ven.
+
+## 7. Aviso por correo de cada cotización
+
+Cada vez que un cliente toca **Enviar cotización por WhatsApp**, llega un correo con el número `GM-…`, los productos, colores, cantidades y el total. Lo envía `api/aviso.js` (en Vercel) usando **Resend** (gratis hasta 3 000 correos al mes).
+
+1. Entrá a **resend.com** y creá una cuenta **con el mismo correo que va a recibir los avisos**.
+2. **API Keys → Create API Key** (permiso *Sending access*). Copiá la clave (`re_…`).
+3. En **Vercel → tu proyecto → Settings → Environment Variables** agregá:
+   - `RESEND_API_KEY` = la clave `re_…`
+   - `AVISO_CORREO` = el correo que recibe los avisos
+   - `SUPABASE_URL` y `SUPABASE_KEY` (si no las pusiste ya en la sección 3)
+4. **Deployments → ⋯ → Redeploy** para que tome las variables.
+5. Volvé a ejecutar `supabase/schema.sql` completo en Supabase (agrega la función `tomar_aviso`).
+
+> Sin dominio propio, Resend solo deja enviar al correo con el que creaste la cuenta. Para mandar a otros correos, verificá tu dominio en Resend → *Domains* y poné `AVISO_DE` = `GAMÉ <avisos@tudominio.com>`.
+> Solo se avisan las cotizaciones guardadas en la base de datos (no las del catálogo de respaldo).
+

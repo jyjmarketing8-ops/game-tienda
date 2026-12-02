@@ -1192,6 +1192,8 @@ async function sendQuote(btn) {
     const ce = $('cartErr'); if (ce) ce.textContent = 'El inventario cambió mientras armabas el pedido. Ajustamos tu carrito: revisalo y volvé a enviarlo.';
     return;
   }
+  // Aviso por correo a la tienda (api/aviso.js). No frena al cliente si falla.
+  if (r.guardada) try { fetch('/api/aviso', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ numero: r.numero }) }).catch(() => {}); } catch (e) {}
   const link = waLink(cartMessage(r.numero, lines));
   try {
     sessionStorage.setItem('game-cotizacion', JSON.stringify({

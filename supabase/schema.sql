@@ -260,12 +260,30 @@ begin
   return jsonb_build_object('ok', true, 'pedido', to_jsonb(ped));
 end $$;
 
+-- ---------- Aviso por correo de cada cotización nueva ----------
+-- La llama /api/aviso (Vercel). Entrega cada cotización UNA sola vez y solo
+-- si se creó hace menos de 30 minutos, para que nadie pueda reenviar avisos.
+alter table public.pedidos add column if not exists avisado timestamptz;
+create or replace function public.tomar_aviso(p_numero text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare ped public.pedidos;
+begin
+  update public.pedidos set avisado = now()
+   where numero = p_numero and avisado is null and creado > now() - interval '30 minutes'
+  returning * into ped;
+  if not found then return null; end if;
+  return jsonb_build_object('numero', ped.numero, 'creado', ped.creado, 'entrega', ped.entrega,
+                            'items', ped.items, 'total', ped.total);
+end $$;
+
 revoke all on function public.crear_cotizacion(jsonb, text, jsonb) from public;
 grant execute on function public.crear_cotizacion(jsonb, text, jsonb) to anon, authenticated;
 revoke all on function public.marcar_vendido(bigint, integer, boolean) from public, anon;
 grant execute on function public.marcar_vendido(bigint, integer, boolean) to authenticated;
 revoke all on function public.anular_venta(bigint) from public, anon;
 grant execute on function public.anular_venta(bigint) to authenticated;
+revoke all on function public.tomar_aviso(text) from public;
+grant execute on function public.tomar_aviso(text) to anon, authenticated;
 
 -- ---------- Fotos (Storage) ----------
 insert into storage.buckets (id, name, public) values ('fotos', 'fotos', true)
