@@ -23,7 +23,7 @@ window.GAME_CONFIG = {
   // pero las cotizaciones no se guardan y no hay panel de administrador.
   supabase: {
     url: "https://priytviibemxietkkekp.supabase.co",
-    clave: "us-west-2"  
+    clave: "sb_publishable_VeCEaavufG0ohNlCfY-UbA_KOu039JL"
   },
 
   // Otros datos de contacto (opcionales)
