@@ -44,6 +44,19 @@ window.GAME_CONFIG = {
     texto: "Mochilas Thule, vasos y hieleras Yukon y equipo de camping KOP, originales, para el día a día y la aventura. Elegí tu color, pedí por WhatsApp y te lo enviamos por Correos de Costa Rica."
   },
 
+  // Videos de la portada ("En acción"). producto = id del producto que abre "Ver producto"
+  videos: [
+    { src: "fotos/kop/videos/chirripo-montaje.mp4", titulo: "Tienda de techo Chirripó", producto: "kop-chirripo-hardshell" },
+    { src: "fotos/kop/videos/firebox-parrilla.mp4", titulo: "Parrilla Firebox", producto: "kop-firebox" },
+    { src: "fotos/kop/videos/nomadic-mochila.mp4", titulo: "Nomadic Vacuum Backpack", producto: "kop-nomadic-vacuum-backpack" },
+    { src: "fotos/kop/videos/hydro-go-ducha.mp4", titulo: "Water Tank Hydro-Go 36 L", producto: "kop-hydro-go-36l" },
+    { src: "fotos/kop/videos/chirripo-campamento.mp4", titulo: "Chirripó en el campamento", producto: "kop-chirripo-hardshell" },
+    { src: "fotos/kop/videos/nomadic-empaque.mp4", titulo: "Nomadic por dentro", producto: "kop-nomadic-vacuum-backpack" },
+    { src: "fotos/kop/videos/techo-suave.mp4", titulo: "Tienda de techo KOP" },
+    { src: "fotos/kop/videos/linterna-noche.mp4", titulo: "Noches de campamento" },
+    { src: "fotos/kop/videos/kop-marca.mp4", titulo: "KOP" }
+  ],
+
   // Frases que pasan en la franja negra bajo la portada
   destacados: [
     "Distribuidor oficial Thule",

@@ -2483,7 +2483,7 @@ window.GAME_CATALOGO = {
           "sku": "KPTB-000736",
           "precio": 152900,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/tactical-box-105l/kptb-000736-1.webp", "fotos/kop/tactical-box-105l/kptb-000736-2.webp"]
         }
       ]
     },
@@ -2522,7 +2522,7 @@ window.GAME_CATALOGO = {
           "sku": "KPTB-000781",
           "precio": 180900,
           "existencias": 0,
-          "fotos": []
+          "fotos": ["fotos/kop/tactical-box-95l/kptb-000781-1.webp", "fotos/kop/tactical-box-95l/kptb-000781-2.webp"]
         }
       ]
     },
@@ -2690,7 +2690,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCH-002105",
           "precio": 55000,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/chair-comfort/kpch-002105-1.webp"]
         },
         {
           "color": "Vino",
@@ -2698,7 +2698,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCH-0001",
           "precio": 55000,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/chair-comfort/kpch-0001-1.webp"]
         },
         {
           "color": "Azul marino",
@@ -2706,7 +2706,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCH-0002",
           "precio": 58000,
           "existencias": 0,
-          "fotos": []
+          "fotos": ["fotos/kop/chair-comfort/kpch-0002-1.webp"]
         }
       ]
     },
@@ -2725,7 +2725,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCH-002488",
           "precio": 65000,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/chair-vortex/kpch-002488-1.webp"]
         },
         {
           "color": "Olive",
@@ -2750,7 +2750,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCH-002471",
           "precio": 64900,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/chair-terra/kpch-002471-1.webp"]
         }
       ]
     },
@@ -2768,14 +2768,14 @@ window.GAME_CATALOGO = {
           "sku": "KPGR-002501",
           "precio": 30000,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/firebox/kpgr-002501-1.webp", "fotos/kop/videos/firebox-parrilla.mp4"]
         },
         {
           "version": "Gas butano",
           "sku": "KPGR-002518",
           "precio": 35000,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/videos/firebox-parrilla.mp4"]
         }
       ]
     },
@@ -2800,7 +2800,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCG-002532",
           "precio": 29900,
           "existencias": 2,
-          "fotos": []
+          "fotos": ["fotos/kop/cook-set/kpcg-002532-1.webp", "fotos/kop/cook-set/kpcg-002532-2.webp", "fotos/kop/cook-set/kpcg-002532-3.webp"]
         }
       ]
     },
@@ -2820,7 +2820,7 @@ window.GAME_CATALOGO = {
           "sku": "KPAC-03003",
           "precio": 34900,
           "existencias": 5,
-          "fotos": []
+          "fotos": ["fotos/kop/camping-fan-eolic/kpac-03003-1.webp"]
         }
       ]
     },
@@ -2844,7 +2844,7 @@ window.GAME_CATALOGO = {
           "sku": "KPFT-002204",
           "precio": 79900,
           "existencias": 0,
-          "fotos": []
+          "fotos": ["fotos/kop/ditkevi-table/kpft-002204-1.webp"]
         }
       ]
     },
@@ -2871,7 +2871,7 @@ window.GAME_CATALOGO = {
           "sku": "KPAC-002402",
           "precio": 16900,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/hammock/kpac-002402-1.webp"]
         }
       ]
     },
@@ -2890,7 +2890,7 @@ window.GAME_CATALOGO = {
           "sku": "KPAC-000088",
           "precio": 14900,
           "existencias": 3,
-          "fotos": []
+          "fotos": ["fotos/kop/inflatable-pillow/kpac-000088-1.webp", "fotos/kop/inflatable-pillow/kpac-000088-2.webp"]
         }
       ]
     },
@@ -2944,7 +2944,7 @@ window.GAME_CATALOGO = {
           "sku": "KPBP-900001",
           "precio": 69900,
           "existencias": 2,
-          "fotos": []
+          "fotos": ["fotos/kop/videos/nomadic-mochila.mp4", "fotos/kop/videos/nomadic-empaque.mp4"]
         }
       ]
     },
@@ -2969,7 +2969,7 @@ window.GAME_CATALOGO = {
           "sku": "KPRT-001191",
           "precio": 1299900,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/videos/chirripo-montaje.mp4", "fotos/kop/videos/chirripo-campamento.mp4"]
         }
       ]
     },
@@ -3056,7 +3056,7 @@ window.GAME_CATALOGO = {
           "sku": "KPWT-002556",
           "precio": 239900,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/videos/hydro-go-ducha.mp4"]
         }
       ]
     },

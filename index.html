@@ -252,6 +252,7 @@ img{display:block}
 .slide video{margin:auto;max-width:100%;max-height:100%;background:#000}
 .vthumb{margin:auto;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
 .vthumb svg{width:18px;height:18px}
+.thumb{position:relative}.thumb .vposter{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;mix-blend-mode:normal}.thumb .vposter+.vthumb{position:relative;width:28px;height:28px;background:rgba(0,0,0,.55)}.thumb .vposter+.vthumb svg{width:14px;height:14px}
 .stick{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));background:rgba(253,252,251,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
 .stick.show{transform:none}
 .stick .sp{display:grid;line-height:1.2;flex:1;min-width:0}
@@ -475,6 +476,39 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   100%{opacity:1;transform:none;filter:none}}
 @keyframes ridge{from{transform:translate3d(-18%,30%,0)}to{transform:none}}
 
+/* ---------- Videos "En acción": carrusel que se reproduce solo ---------- */
+.reel-band{--kb:#0e1520;--ky:#f3b322;background:var(--kb);color:#fff;padding-left:0;padding-right:0;overflow:hidden}
+.reel-band .wrap{padding:0 max(5vw,16px)}
+.reel-band .eyebrow{color:rgba(255,255,255,.62)}.reel-band .eyebrow::before{background:var(--ky)}
+.reel-band .bh h2 em{color:var(--ky)}
+.reel-h{grid-template-columns:1fr auto;align-items:end}.reel-h>:not(.reel-nav){grid-column:1}
+.reel-nav{grid-column:2;grid-row:1/span 2;display:none;gap:10px}
+@media(hover:hover) and (min-width:780px){.reel-nav{display:flex}}
+.reel-arrow{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
+.reel-arrow:hover{background:var(--ky);color:var(--kb);transform:scale(1.06)}
+.reel-arrow svg{width:22px;height:22px}
+.reel{--h:min(68vh,560px);display:flex;gap:clamp(10px,1.6vw,18px);margin:0;padding:6px max(5vw,16px) 8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,16px);scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+@media(min-width:1180px){.reel{padding-left:calc((100vw - 1180px)/2);scroll-padding-left:calc((100vw - 1180px)/2)}}
+.vr{position:relative;flex:none;height:var(--h);width:min(calc(var(--h) * var(--ar)),86vw);border-radius:22px;overflow:hidden;background:#000;scroll-snap-align:start;isolation:isolate;
+  opacity:0;transform:translate3d(60px,0,0) skewX(-6deg);filter:blur(14px);transition:opacity .9s var(--ease),transform 1s cubic-bezier(.16,1,.3,1),filter .9s var(--ease),scale .6s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.reel.in .vr{opacity:1;transform:none;filter:none}
+.vr:not(.on){scale:.95}.reel.in .vr:not(.on){opacity:.55}
+.vr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vr::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.vr-cap{position:absolute;left:16px;right:16px;bottom:18px;z-index:2;display:grid;gap:10px;justify-items:start;transform:translateY(8px);opacity:.9;transition:transform .5s var(--ease),opacity .5s}
+.vr.on .vr-cap{transform:none;opacity:1}
+.vr-cap b{font:800 clamp(19px,2.2vw,24px)/1.1 var(--serif);letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.vr-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ky);color:var(--kb);font-size:14px;font-weight:700;text-decoration:none;transition:transform .35s var(--ease)}
+.vr-go svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.vr-go:hover svg{transform:translateX(3px)}
+.vr-snd{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vr-snd svg{width:20px;height:20px}
+.vr-bar{position:absolute;left:16px;right:16px;top:8px;z-index:2;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;opacity:0;transition:opacity .4s}
+.vr.on .vr-bar{opacity:1}
+.vr-bar i{display:block;height:100%;width:100%;background:var(--ky);transform-origin:left;transform:scaleX(var(--p,0))}
+.vr-snd~.vr-bar{right:64px}
+
 /* Productos sin foto: tarjeta con el logo de la marca */
 .ph-brand{position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;align-content:center;gap:14px;padding:22% 24% 30%;background:var(--pb,var(--card));color:var(--pf,#8a857d);text-align:center;overflow:hidden}
 .ph-brand i{display:block;width:100%;aspect-ratio:var(--ar,3);background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:.9;transition:transform .7s var(--ease)}
@@ -498,6 +532,7 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .rv{opacity:1;transform:none}
   .grid .rv{filter:none}
   .bc a{clip-path:none}.bc-logo,.bc-meta{opacity:1;transform:none}
+  .vr{opacity:1!important;transform:none;filter:none;scale:1}
   .ticker-track{width:auto;flex-wrap:wrap}.ticker ul[aria-hidden]{display:none}.ticker ul{flex-wrap:wrap;padding:14px max(5vw,16px)}
 }
 </style>
@@ -534,6 +569,17 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
       </div>
       <ul class="bgrid" id="brandCards"></ul>
     </div>
+  </section>
+
+  <section class="band reel-band" id="videos" aria-labelledby="vTitle" hidden>
+    <div class="wrap">
+      <div class="bh reel-h">
+        <p class="eyebrow">En acción</p>
+        <h2 id="vTitle">Así se vive <em>la ruta</em></h2>
+        <div class="reel-nav"><button type="button" class="reel-arrow" data-reel="-1" aria-label="Video anterior"></button><button type="button" class="reel-arrow" data-reel="1" aria-label="Video siguiente"></button></div>
+      </div>
+    </div>
+    <ul class="reel" id="reel"></ul>
   </section>
 
   <section class="band" id="catalogo" aria-labelledby="catTitle">
@@ -689,7 +735,8 @@ const catName = id => (catDefs.find(c => c.id === id) || {}).nombre || (id ? id.
 const usedCats = [...new Set(products.map(p => p.categoria || ''))]
   .sort((a, b) => { const ia = catDefs.findIndex(c => c.id === a), ib = catDefs.findIndex(c => c.id === b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
 const mediaOf = (p, v) => ((v && v.fotos && v.fotos.length) ? v.fotos : (p.fotos || [])).filter(Boolean);
-const firstImg = (p, v) => mediaOf(p, v).find(s => !isVideo(s));
+const posterOfVideo = src => /^fotos\//.test(String(src)) ? String(src).replace(/\.(mp4|webm|mov)(\?.*)?$/i, '.webp') : '';
+const firstImg = (p, v) => { const m = mediaOf(p, v); return m.find(s => !isVideo(s)) || posterOfVideo(m.find(isVideo) || ''); };
 const detailsOf = (p, v) => {
   const rows = [], idx = {};
   const add = list => (list || []).forEach(d => {
@@ -877,6 +924,92 @@ function renderBrandCards() {
     box.addEventListener('pointerout', e => { const a = e.target.closest('.bc a'); if (a && !a.contains(e.relatedTarget)) a.style.setProperty('--mx', 0); });
   }
 }
+/* Videos "En acción": el video centrado se reproduce solo (sin sonido) y pasa al siguiente al terminar */
+function renderReel() {
+  const sec = $('videos'), box = $('reel');
+  const list = (Array.isArray(CFG.videos) ? CFG.videos : []).filter(x => x && x.src);
+  sec.hidden = !list.length;
+  if (!list.length) return;
+  const ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+  const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  sec.querySelectorAll('[data-reel]').forEach(b => { b.innerHTML = b.dataset.reel < 0 ? CHEV_L : CHEV_R; });
+  const posterOf = src => /^fotos\//.test(src) ? src.replace(/\.(mp4|webm|mov)(\?.*)?$/i, '.webp') : '';
+  box.innerHTML = list.map((x, i) => {
+    const p = x.producto ? products.find(q => q.id === x.producto) : null, poster = x.poster || posterOf(x.src);
+    return `<li class="vr" style="--i:${i};--ar:${x.ancho ? x.ancho : '9/16'}" data-i="${i}">
+      <video muted playsinline preload="none" src="${esc(x.src)}"${poster ? ` poster="${esc(poster)}"` : ''} aria-label="${esc(x.titulo || 'Video')}"></video>
+      <button type="button" class="vr-snd" aria-label="Activar sonido" aria-pressed="false">${ICON_MUTE}</button>
+      <span class="vr-bar" aria-hidden="true"><i></i></span>
+      <div class="vr-cap">${x.titulo ? `<b>${esc(x.titulo)}</b>` : ''}${p ? `<a class="vr-go" href="#p-${p._key}">Ver producto${ICON_ARROW}</a>` : ''}</div>
+    </li>`;
+  }).join('');
+  const items = [...box.children], vids = items.map(li => li.querySelector('video'));
+  // Ancho según el formato real de cada video (vertical u horizontal)
+  vids.forEach((v, i) => {
+    const set = () => { if (v.videoWidth) items[i].style.setProperty('--ar', (v.videoWidth / v.videoHeight).toFixed(4)); };
+    v.addEventListener('loadedmetadata', set);
+    const pi = new Image(); pi.onload = () => { if (!v.videoWidth && pi.naturalWidth) items[i].style.setProperty('--ar', (pi.naturalWidth / pi.naturalHeight).toFixed(4)); }; if (v.poster) pi.src = v.poster;
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = -1, visible = false, userAt = 0;
+  const center = () => {
+    const mid = box.getBoundingClientRect().left + box.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    items.forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    // Al inicio y al final del carrusel manda el borde
+    if (box.scrollLeft < 8) best = 0;
+    else if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 8) best = items.length - 1;
+    return best;
+  };
+  function activate(i) {
+    if (i === cur) { if (visible && vids[i].paused && !reduce) vids[i].play().catch(() => {}); return; }
+    cur = i;
+    items.forEach((li, k) => {
+      li.classList.toggle('on', k === i);
+      const v = vids[k];
+      if (k === i) { if (v.preload !== 'auto') { v.preload = 'auto'; } if (visible && !reduce) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+    // Precarga el siguiente
+    const nx = vids[i + 1]; if (nx && nx.preload === 'none') nx.preload = 'metadata';
+  }
+  function go(i, smooth) {
+    i = (i + items.length) % items.length;
+    const li = items[i], pad = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0;
+    box.scrollTo({ left: li.offsetLeft - pad, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    activate(i);
+  }
+  let t = 0;
+  box.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => activate(center()), 120); }, { passive: true });
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => box.addEventListener(ev, () => { userAt = Date.now(); }, { passive: true }));
+  vids.forEach((v, i) => {
+    v.addEventListener('timeupdate', () => { if (v.duration) items[i].style.setProperty('--p', (v.currentTime / v.duration).toFixed(3)); });
+    v.addEventListener('ended', () => {
+      if (i !== cur) return;
+      // Si la persona está mirando con sonido o tocó el carrusel hace poco, repite; si no, pasa al siguiente
+      if (!v.muted || Date.now() - userAt < 4000) { v.currentTime = 0; v.play().catch(() => {}); }
+      else go(i + 1, true);
+    });
+    v.addEventListener('click', () => { if (i !== cur) return go(i, true); v.paused ? v.play().catch(() => {}) : v.pause(); });
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.vr-snd'); if (!b) return;
+    const i = Number(b.closest('.vr').dataset.i), v = vids[i], on = v.muted;
+    vids.forEach((x, k) => { x.muted = true; const bb = items[k].querySelector('.vr-snd'); bb.innerHTML = ICON_MUTE; bb.setAttribute('aria-pressed', 'false'); bb.setAttribute('aria-label', 'Activar sonido'); });
+    v.muted = !on; b.innerHTML = on ? ICON_SOUND : ICON_MUTE; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Silenciar' : 'Activar sonido');
+    if (i !== cur) go(i, true); else if (v.paused) v.play().catch(() => {});
+    if (on) PX.custom('VerVideo', { content_name: (list[i] || {}).titulo || '' });
+  });
+  sec.addEventListener('click', e => { const b = e.target.closest('[data-reel]'); if (b) { userAt = Date.now(); go(cur + Number(b.dataset.reel), true); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { box.classList.add('in'); activate(cur < 0 ? 0 : cur); }
+      else vids.forEach(v => { if (!v.paused) v.pause(); });
+    }, { threshold: 0.35 }).observe(box);
+  } else { box.classList.add('in'); visible = true; activate(0); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) vids.forEach(v => v.pause()); else if (visible && cur >= 0 && !reduce) vids[cur].play().catch(() => {}); });
+}
 function renderBrands() {
   const box = $('brands');
   box.hidden = !multiBrand;
@@ -944,12 +1077,12 @@ function renderSheet() {
   const altOf = i => `${name}${v.color ? ', color ' + v.color : ''}, foto ${i + 1} de ${n}`;
   const slides = n
     ? media.map((src, i) => isVideo(src)
-        ? `<div class="slide"><video src="${esc(src)}" controls playsinline preload="metadata"></video></div>`
+        ? `<div class="slide"><video src="${esc(src)}"${posterOfVideo(src) ? ` poster="${esc(posterOfVideo(src))}"` : ''} controls playsinline preload="metadata"></video></div>`
         : `<div class="slide"><button type="button" class="zoom-hit" data-zoom="${i}" aria-label="Ampliar foto ${i + 1} de ${n}"><img src="${esc(src)}" alt="${esc(altOf(i))}" ${i ? 'loading="lazy"' : ''} draggable="false" data-ph="Foto no encontrada"></button></div>`).join('')
     : `<div class="slide">${brandPh(p, 'Foto próximamente')}</div>`;
   const nav = n > 1 ? `<button class="gal-nav prev" type="button" data-step="-1" aria-label="Foto anterior">${CHEV_L}</button><button class="gal-nav next" type="button" data-step="1" aria-label="Foto siguiente">${CHEV_R}</button><span class="gal-count" id="galCount">1 / ${n}</span>` : '';
   const zoom = media.some(s => !isVideo(s)) ? `<button class="gal-zoom" type="button" data-zoom-cur>${ICON_ZOOM}Ampliar</button>` : '';
-  const thumbs = n > 1 ? `<div class="thumbs" role="group" aria-label="Miniaturas">${media.map((src, i) => `<button type="button" class="thumb" data-thumb="${i}" aria-label="Ver ${isVideo(src) ? 'video' : 'foto'} ${i + 1}" aria-current="${i === 0}">${isVideo(src) ? `<span class="vthumb">${ICON_PLAY}</span>` : `<img src="${esc(src)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : '';
+  const thumbs = n > 1 ? `<div class="thumbs" role="group" aria-label="Miniaturas">${media.map((src, i) => `<button type="button" class="thumb" data-thumb="${i}" aria-label="Ver ${isVideo(src) ? 'video' : 'foto'} ${i + 1}" aria-current="${i === 0}">${isVideo(src) ? `${posterOfVideo(src) ? `<img class="vposter" src="${esc(posterOfVideo(src))}" alt="" loading="lazy">` : ''}<span class="vthumb">${ICON_PLAY}</span>` : `<img src="${esc(src)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : '';
 
   const vers = versionsOf(p), ver = v.version || '';
   const verHtml = vers.length > 1 ? `<fieldset class="opts"><legend>Versión: <strong>${esc(ver)}</strong></legend><div class="sw-row">${vers.map(x => {
@@ -1483,6 +1616,7 @@ document.addEventListener('click', e => {
 }
 
 renderBrandCards();
+renderReel();
 renderBrands();
 renderChips();
 renderGrid();
