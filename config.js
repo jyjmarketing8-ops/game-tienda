@@ -41,7 +41,7 @@ window.GAME_CONFIG = {
     // Una foto ("fotos/portada.jpg") o varias recortadas en lista, como ahora
     foto: ["fotos/aion/aion-28l-dark-slate-1.webp", "fotos/aion/aion-28l-nutria-1.webp", "fotos/aion/aion-28l-negro-1.webp"],
     textoFoto: "Mochilas Thule Aion en tres colores",   // descripción breve, para accesibilidad
-    texto: "Mochilas, bolsos y organizadores originales para el día a día y los viajes. Elegí tu color, pedí por WhatsApp y te lo enviamos por Correos de Costa Rica."
+    texto: "Mochilas Thule, vasos y hieleras Yukon y equipo de camping KOP, originales, para el día a día y la aventura. Elegí tu color, pedí por WhatsApp y te lo enviamos por Correos de Costa Rica."
   },
 
   // Frases que pasan en la franja negra bajo la portada

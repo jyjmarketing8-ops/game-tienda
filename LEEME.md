@@ -142,3 +142,10 @@ Cada vez que un cliente toca **Enviar cotización por WhatsApp**, llega un corre
 > Sin dominio propio, Resend solo deja enviar al correo con el que creaste la cuenta. Para mandar a otros correos, verificá tu dominio en Resend → *Domains* y poné `AVISO_DE` = `GAMÉ <avisos@tudominio.com>`.
 > Solo se avisan las cotizaciones guardadas en la base de datos (no las del catálogo de respaldo).
 
+## 8. Marcas Yukon Outfitters y KOP
+
+- Logos en `marca/` (`thule.webp`, `yukon.webp`, `kop.webp`). Se muestran en la sección **Nuestras marcas** (animada) y en el filtro del catálogo.
+- Productos del inventario del 2/12/2026 en `catalogo.js`. Para cargarlos en la base de datos: Supabase → **SQL Editor** → pegá `supabase/yukon_kop.sql` completo → **Run**. No duplica nada si se ejecuta dos veces.
+- Las fotos van en `fotos/yukon/…` y `fotos/kop/…`; después se asignan a cada color desde el panel.
+- Vista previa sin tocar la base de datos: `tusitio.com/?vista=archivo`.
+

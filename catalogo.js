@@ -40,28 +40,24 @@
 window.GAME_CATALOGO = {
 
   marcas: [
-    { "id": "thule", "nombre": "Thule", "logo": "" },
-    { "id": "kop", "nombre": "KOP", "logo": "" }
+    { "id": "thule", "nombre": "Thule", "logo": "marca/thule.webp" },
+    { "id": "yukon", "nombre": "Yukon Outfitters", "logo": "marca/yukon.webp" },
+    { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" }
   ],
 
   categorias: [
-    {
-      "id": "mochilas",
-      "nombre": "Mochilas"
-    },
-    {
-      "id": "bolsos",
-      "nombre": "Bolsos"
-    },
-    {
-      "id": "organizadores",
-      "nombre": "Organizadores"
-    },
-    { "id": "sillas", "nombre": "Sillas" },
+    { "id": "mochilas", "nombre": "Mochilas" },
+    { "id": "bolsos", "nombre": "Bolsos" },
+    { "id": "organizadores", "nombre": "Organizadores" },
+    { "id": "vasos", "nombre": "Vasos y botellas" },
     { "id": "hieleras", "nombre": "Hieleras" },
-    { "id": "parrillas", "nombre": "Parrillas" },
-    { "id": "iluminacion", "nombre": "Iluminación" },
-    { "id": "cajas", "nombre": "Cajas" }
+    { "id": "sillas", "nombre": "Sillas" },
+    { "id": "camping", "nombre": "Camping" },
+    { "id": "parrillas", "nombre": "Cocina y parrillas" },
+    { "id": "cajas", "nombre": "Cajas tácticas" },
+    { "id": "overland", "nombre": "Techo y vehículo" },
+    { "id": "proteccion", "nombre": "Protección solar" },
+    { "id": "accesorios", "nombre": "Accesorios" }
   ],
 
   productos: [
@@ -1453,62 +1449,1310 @@ window.GAME_CATALOGO = {
         }
       ]
     },
-    /* =====================  KOP · CAMPING  =====================
-       Solo los nombres confirmados. Precio, existencias, colores,
-       fotos y características se agregan cuando estén disponibles. */
+    /* =====================  YUKON OUTFITTERS  =====================
+       Inventario del 2/12/2026. Fotos pendientes: agregalas en "fotos". */
 
-    // ---------- Silla plegable KOP ----------
+    // ---------- Yukon Freedom Tumbler 20 oz ----------
     {
-      "id": "kop-silla-plegable",
-      "marca": "kop",
-      "categoria": "sillas",
-      "modelo": "Silla plegable KOP",
+      "id": "yukon-freedom-tumbler-20oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Freedom Tumbler 20 oz",
+      "subtitulo": "Vaso térmico de acero inoxidable con tapa deslizante",
+      "detalles": [
+        ["Capacidad", "20 oz (591 ml)"],
+        ["Material", "Acero inoxidable"],
+        ["Tapa", "Deslizante, tinte UV"]
+      ],
       "variantes": [
-        { "precio": null, "existencias": null, "fotos": [] }
+        {
+          "color": "Negro brillante PVD",
+          "muestra": "#1c1c1e",
+          "sku": "MGYT20BLKG-PVD",
+          "precio": 14800,
+          "existencias": 11,
+          "fotos": []
+        },
+        {
+          "color": "Marigold",
+          "muestra": "#e9a23b",
+          "sku": "MGYT20MG",
+          "precio": 14500,
+          "existencias": 5,
+          "fotos": []
+        },
+        {
+          "color": "Soft Pink",
+          "muestra": "#efc3c9",
+          "sku": "MGYT2008",
+          "precio": 14500,
+          "existencias": 2,
+          "fotos": []
+        },
+        {
+          "color": "Morado",
+          "muestra": "#6c4f8c",
+          "sku": "MGYT2004",
+          "precio": 14000,
+          "existencias": 1,
+          "fotos": []
+        }
       ]
     },
 
-    // ---------- Hielera KOP Kamut 70 QT ----------
+    // ---------- Yukon Freedom Tumbler 30 oz ----------
     {
-      "id": "kop-hielera-kamut-70qt",
-      "marca": "kop",
+      "id": "yukon-freedom-tumbler-30oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Freedom Tumbler 30 oz",
+      "subtitulo": "Vaso térmico grande con tapa deslizante",
+      "detalles": [
+        ["Capacidad", "30 oz (887 ml)"],
+        ["Material", "Acero inoxidable"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "MGYT3004",
+          "precio": 16000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Double Pint 32 oz ----------
+    {
+      "id": "yukon-double-pint-32oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Double Pint 32 oz",
+      "subtitulo": "Vaso térmico de 32 oz con tapa deslizante",
+      "detalles": [
+        ["Capacidad", "32 oz (946 ml)"],
+        ["Material", "Acero inoxidable"]
+      ],
+      "variantes": [
+        {
+          "color": "Teal PVD",
+          "muestra": "#1d7377",
+          "sku": "YDP32TB-PVD",
+          "precio": 23000,
+          "existencias": 6,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Fit Forty 40 oz ----------
+    {
+      "id": "yukon-fit-forty-40oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Fit Forty 40 oz",
+      "subtitulo": "Vaso térmico de 40 oz con manija",
+      "detalles": [
+        ["Capacidad", "40 oz (1.18 L)"],
+        ["Material", "Acero inoxidable"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YH40BLKG-PVD",
+          "precio": 25000,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Freedom Coffee Mug 16 oz ----------
+    {
+      "id": "yukon-freedom-mug-16oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Freedom Coffee Mug 16 oz",
+      "subtitulo": "Taza térmica para café con agarradera",
+      "detalles": [
+        ["Capacidad", "16 oz (473 ml)"],
+        ["Material", "Acero inoxidable"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YOMG16OD",
+          "precio": 18000,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Freedom Wine 10 oz ----------
+    {
+      "id": "yukon-freedom-wine-10oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Freedom Wine 10 oz",
+      "subtitulo": "Copa térmica sin tallo con tapa deslizante",
+      "detalles": [
+        ["Capacidad", "10 oz (296 ml)"],
+        ["Tapa", "Deslizante, tinte UV"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YOWT1003",
+          "precio": 14000,
+          "existencias": 10,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Fiesta Cup 591 ml ----------
+    {
+      "id": "yukon-fiesta-cup",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Fiesta Cup 591 ml",
+      "subtitulo": "Vaso de acero inoxidable con tapa transparente",
+      "detalles": [
+        ["Capacidad", "591 ml"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YFC20NB",
+          "precio": 16000,
+          "existencias": 2,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Drink Cooler 4 en 1 ----------
+    {
+      "id": "yukon-drink-cooler-4en1",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Drink Cooler 4 en 1",
+      "subtitulo": "Enfriador para lata o botella que también es vaso de 12 oz",
+      "detalles": [
+        ["Compatible con", "Latas regulares, latas delgadas y botellas"],
+        ["Incluye", "Vaso de 12 oz"]
+      ],
+      "variantes": [
+        {
+          "color": "Leopardo",
+          "muestra": "#b8874f",
+          "sku": "Y41GDL",
+          "precio": 17000,
+          "existencias": 2,
+          "fotos": []
+        },
+        {
+          "color": "Colores surtidos",
+          "sku": "Y41NS",
+          "precio": 17000,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Highliner Flask 9 oz ----------
+    {
+      "id": "yukon-highliner-flask-9oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Highliner Flask 9 oz",
+      "subtitulo": "Petaca de acero inoxidable con tapa de rosca",
+      "detalles": [
+        ["Capacidad", "9 oz (266 ml)"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YF09BLK",
+          "precio": 16000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Surge Water Bottle 32 oz ----------
+    {
+      "id": "yukon-surge-32oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Surge Water Bottle 32 oz",
+      "subtitulo": "Botella térmica de acero inoxidable con tapa de rosca",
+      "detalles": [
+        ["Capacidad", "32 oz (946 ml)"],
+        ["Material", "Acero inoxidable"]
+      ],
+      "variantes": [
+        {
+          "color": "Blanco",
+          "muestra": "#f1f0ec",
+          "sku": "YSB32WHT",
+          "precio": 26000,
+          "existencias": 4,
+          "fotos": []
+        },
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "YWB24BLK",
+          "precio": 26000,
+          "existencias": 0,
+          "fotos": []
+        },
+        {
+          "color": "Colores surtidos",
+          "sku": "YSB32NS",
+          "precio": 26000,
+          "existencias": 5,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Water Bottle 24 oz ----------
+    {
+      "id": "yukon-botella-24oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Water Bottle 24 oz",
+      "subtitulo": "Botella térmica con tapa negra de rosca",
+      "detalles": [
+        ["Capacidad", "24 oz (710 ml)"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YWB24GOLD",
+          "precio": 22000,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Botella para niños 16 oz ----------
+    {
+      "id": "yukon-botella-ninos-16oz",
+      "marca": "yukon",
+      "categoria": "vasos",
+      "modelo": "Yukon Botella para niños 16 oz",
+      "subtitulo": "Tapa con pajilla y base de silicona",
+      "detalles": [
+        ["Capacidad", "16 oz (473 ml)"],
+        ["Material", "Acero inoxidable"]
+      ],
+      "variantes": [
+        {
+          "sku": "YKB16NB",
+          "precio": 16000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Lunch Box Cooler ----------
+    {
+      "id": "yukon-lunch-box-cooler",
+      "marca": "yukon",
       "categoria": "hieleras",
-      "modelo": "Hielera KOP Kamut 70 QT",
+      "modelo": "Yukon Lunch Box Cooler",
+      "subtitulo": "Lonchera térmica para 8 latas",
+      "detalles": [
+        ["Capacidad", "8 latas"]
+      ],
       "variantes": [
-        { "precio": null, "existencias": null, "fotos": [] }
+        {
+          "color": "OD / Earth",
+          "muestra": "#6b6847",
+          "sku": "MGDYC84",
+          "precio": 27000,
+          "existencias": 2,
+          "fotos": []
+        }
       ]
     },
 
-    // ---------- Parrilla KOP ----------
+    // ---------- Yukon 30 Can Tech Cooler ----------
     {
-      "id": "kop-parrilla",
-      "marca": "kop",
+      "id": "yukon-30-can-tech-cooler",
+      "marca": "yukon",
+      "categoria": "hieleras",
+      "modelo": "Yukon 30 Can Tech Cooler",
+      "subtitulo": "Bolso térmico para 30 latas",
+      "detalles": [
+        ["Capacidad", "30 latas"]
+      ],
+      "variantes": [
+        {
+          "color": "Mossy Oak Bottomland",
+          "muestra": "#6f5d42",
+          "sku": "MG30CTSCMOB",
+          "precio": 110800,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Cooler Bucket 20 ----------
+    {
+      "id": "yukon-cooler-bucket-20",
+      "marca": "yukon",
+      "categoria": "hieleras",
+      "modelo": "Yukon Cooler Bucket 20",
+      "subtitulo": "Hielera cilíndrica tipo balde",
+      "detalles": [
+        ["Capacidad", "20 cuartos"]
+      ],
+      "variantes": [
+        {
+          "sku": "MGYRHC2005",
+          "precio": 135600,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Alpha Backpack ----------
+    {
+      "id": "yukon-alpha-backpack",
+      "marca": "yukon",
+      "categoria": "mochilas",
+      "modelo": "Yukon Alpha Backpack",
+      "subtitulo": "Mochila táctica",
+      "variantes": [
+        {
+          "version": "MG-5033",
+          "color": "Coyote / Foliage",
+          "muestra": "#8a7457",
+          "sku": "MG-5033TT",
+          "precio": 67800,
+          "existencias": 1,
+          "detalles": [
+            ["Carga", "Hasta 30 kg"]
+          ],
+          "fotos": []
+        },
+        {
+          "version": "MG-5033",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "MG-5033",
+          "precio": 63000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "version": "MG-5032",
+          "color": "Coyote / Foliage",
+          "muestra": "#8a7457",
+          "sku": "MG-5032TT",
+          "precio": 60000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Camp Chair ----------
+    {
+      "id": "yukon-camp-chair",
+      "marca": "yukon",
+      "categoria": "sillas",
+      "modelo": "Yukon Camp Chair",
+      "subtitulo": "Silla plegable para acampar",
+      "detalles": [
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "YCC8104BG",
+          "precio": 40000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Sherpa Lodge Blanket ----------
+    {
+      "id": "yukon-sherpa-blanket",
+      "marca": "yukon",
+      "categoria": "camping",
+      "modelo": "Yukon Sherpa Lodge Blanket",
+      "subtitulo": "Cobija forrada en sherpa",
+      "detalles": [
+        [
+          "Medidas",
+          "50\" x 60\" (127 x 152 cm)"
+        ]
+      ],
+      "variantes": [
+        {
+          "color": "Maya Festival",
+          "muestra": "#a0473a",
+          "sku": "MGYSB8029",
+          "precio": 32000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Pour Over Coffee ----------
+    {
+      "id": "yukon-pour-over",
+      "marca": "yukon",
       "categoria": "parrillas",
-      "modelo": "Parrilla KOP",
+      "modelo": "Yukon Pour Over Coffee",
+      "subtitulo": "Chorreador de café para el campo o la casa",
       "variantes": [
-        { "precio": null, "existencias": null, "fotos": [] }
+        {
+          "sku": "YPC23DRB",
+          "precio": 14800,
+          "existencias": 1,
+          "fotos": []
+        }
       ]
     },
 
-    // ---------- Luces KOP String Light ----------
+    // ---------- Yukon Charcoal Starter ----------
     {
-      "id": "kop-string-light",
-      "marca": "kop",
-      "categoria": "iluminacion",
-      "modelo": "Luces KOP String Light",
+      "id": "yukon-charcoal-starter",
+      "marca": "yukon",
+      "categoria": "parrillas",
+      "modelo": "Yukon Charcoal Starter",
+      "subtitulo": "Chimenea para encender carbón",
       "variantes": [
-        { "precio": null, "existencias": null, "fotos": [] }
+        {
+          "sku": "MGBBQCS1",
+          "precio": 16500,
+          "existencias": 1,
+          "fotos": []
+        }
       ]
     },
 
-    // ---------- Caja táctica KOP ----------
+    // ---------- Yukon Neck Gaiter Aztec ----------
     {
-      "id": "kop-caja-tactica",
+      "id": "yukon-neck-gaiter",
+      "marca": "yukon",
+      "categoria": "proteccion",
+      "modelo": "Yukon Neck Gaiter Aztec",
+      "subtitulo": "Cuello multiuso con protección solar SPF 50",
+      "detalles": [
+        ["Protección", "SPF 50"],
+        ["Material", "Poli-Spandex Polar Tech PowerDry"]
+      ],
+      "variantes": [
+        {
+          "color": "Aztec",
+          "sku": "MGYNG816",
+          "precio": 6000,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Arm Sleeves ----------
+    {
+      "id": "yukon-arm-sleeves",
+      "marca": "yukon",
+      "categoria": "proteccion",
+      "modelo": "Yukon Arm Sleeves",
+      "subtitulo": "Mangas para brazos con protección solar SPF 50",
+      "detalles": [
+        ["Protección", "SPF 50"],
+        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Colores surtidos",
+          "sku": "MGYAS804",
+          "precio": 6000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Dog Bowl 64 oz ----------
+    {
+      "id": "yukon-dog-bowl-64oz",
+      "marca": "yukon",
+      "categoria": "accesorios",
+      "modelo": "Yukon Dog Bowl 64 oz",
+      "subtitulo": "Plato de acero inoxidable para mascota",
+      "detalles": [
+        ["Capacidad", "64 oz (1.9 L)"]
+      ],
+      "variantes": [
+        {
+          "color": "Olive Drab",
+          "muestra": "#5a5a3b",
+          "sku": "MG64DB-DRB",
+          "precio": 21000,
+          "existencias": 2,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Repuestos para vasos ----------
+    {
+      "id": "yukon-repuestos-vasos",
+      "marca": "yukon",
+      "categoria": "accesorios",
+      "modelo": "Yukon Repuestos para vasos",
+      "subtitulo": "Agarraderas y tapas de repuesto",
+      "variantes": [
+        {
+          "version": "Agarradera 20 oz",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "MGTH201",
+          "precio": 6400,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "version": "Agarradera 30 oz",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "MGTH301",
+          "precio": 6400,
+          "existencias": 2,
+          "fotos": []
+        },
+        {
+          "version": "Tapa 20 oz",
+          "color": "Smoke",
+          "muestra": "#4a4a4a",
+          "sku": "MGL2001SM",
+          "precio": 6400,
+          "existencias": 3,
+          "fotos": []
+        },
+        {
+          "version": "Tapa 16 · 30 · 32 oz",
+          "color": "Smoke",
+          "muestra": "#4a4a4a",
+          "sku": "MGL3001SM",
+          "precio": 6400,
+          "existencias": 1,
+          "detalles": [
+            ["Compatible con", "Coffee Mug 16 oz, Tumbler 30 oz y Double Pint 32 oz"]
+          ],
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Set de cepillos ----------
+    {
+      "id": "yukon-cepillos",
+      "marca": "yukon",
+      "categoria": "accesorios",
+      "modelo": "Yukon Set de cepillos",
+      "subtitulo": "Para limpiar botellas y pajillas",
+      "variantes": [
+        {
+          "color": "Azul / Gris",
+          "muestra": "#5b7a99",
+          "sku": "YBS12BG",
+          "precio": 5950,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Yukon Parches con velcro ----------
+    {
+      "id": "yukon-parches",
+      "marca": "yukon",
+      "categoria": "accesorios",
+      "modelo": "Yukon Parches con velcro",
+      "subtitulo": "Diseños variados",
+      "variantes": [
+        {
+          "sku": "519",
+          "precio": 3500,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- Grabado láser de nombre ----------
+    {
+      "id": "yukon-grabado-laser",
+      "marca": "yukon",
+      "categoria": "accesorios",
+      "modelo": "Grabado láser de nombre",
+      "subtitulo": "Personalizá tu vaso Yukon con tu nombre",
+      "secciones": [
+        {
+          "titulo": "Descripción",
+          "texto": "Agregalo junto a tu vaso o botella Yukon y escribinos por WhatsApp el nombre que querés grabar."
+        }
+      ],
+      "variantes": [
+        {
+          "sku": "GRABNOM",
+          "precio": 3500,
+          "existencias": null,
+          "fotos": []
+        }
+      ]
+    },
+
+    /* =====================  KOP · CAMPING Y OVERLAND  =====================
+       Inventario del 2/12/2026. Fotos pendientes: agregalas en "fotos". */
+
+    // ---------- KOP Tactical Box 105 L ----------
+    {
+      "id": "kop-tactical-box-105l",
       "marca": "kop",
       "categoria": "cajas",
-      "modelo": "Caja táctica KOP",
+      "modelo": "KOP Tactical Box 105 L",
+      "subtitulo": "Caja hermética con cerradura bloqueable",
+      "detalles": [
+        ["Capacidad", "105 L"],
+        ["Cierre", "Hermético, con tapón de drenaje"],
+        ["Seguridad", "Cerradura bloqueable"]
+      ],
       "variantes": [
-        { "precio": null, "existencias": null, "fotos": [] }
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPTB-000712",
+          "precio": 152900,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Arena",
+          "muestra": "#c8b48f",
+          "sku": "KPTB-000736",
+          "precio": 152900,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Tactical Box 95 L ----------
+    {
+      "id": "kop-tactical-box-95l",
+      "marca": "kop",
+      "categoria": "cajas",
+      "modelo": "KOP Tactical Box 95 L",
+      "subtitulo": "Caja táctica para equipo y viajes",
+      "detalles": [
+        ["Capacidad", "95 L"],
+        ["Medidas", "120 x 48 x 29 cm"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPTB-000798",
+          "precio": 180900,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Olive",
+          "muestra": "#5d6046",
+          "sku": "KPTB-000774",
+          "precio": 180900,
+          "existencias": 0,
+          "fotos": []
+        },
+        {
+          "color": "Arena",
+          "muestra": "#c8b48f",
+          "sku": "KPTB-000781",
+          "precio": 180900,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Lid Pockets Tactical Box 95 L ----------
+    {
+      "id": "kop-tactical-box-lid-pockets",
+      "marca": "kop",
+      "categoria": "cajas",
+      "modelo": "KOP Lid Pockets Tactical Box 95 L",
+      "subtitulo": "Bolsos organizadores para la tapa de la caja",
+      "variantes": [
+        {
+          "sku": "KPTB-000811",
+          "precio": 80000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Durika 45 QT ----------
+    {
+      "id": "kop-durika-45qt",
+      "marca": "kop",
+      "categoria": "hieleras",
+      "modelo": "KOP Durika 45 QT",
+      "subtitulo": "Hielera rígida",
+      "detalles": [
+        ["Capacidad", "45 QT (42.6 L)"]
+      ],
+      "variantes": [
+        {
+          "color": "Ocean",
+          "muestra": "#2f6f8f",
+          "sku": "KPCL-002655",
+          "precio": 145000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Naranja",
+          "muestra": "#e86a2b",
+          "sku": "KPCL-002662",
+          "precio": 145000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Arena",
+          "muestra": "#c8b48f",
+          "sku": "KPCL-002679",
+          "precio": 145000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Amarillo",
+          "muestra": "#f2c230",
+          "sku": "KPCL-002686",
+          "precio": 145000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Durika 20 QT ----------
+    {
+      "id": "kop-durika-20qt",
+      "marca": "kop",
+      "categoria": "hieleras",
+      "modelo": "KOP Durika 20 QT",
+      "subtitulo": "Hielera rígida compacta",
+      "detalles": [
+        ["Capacidad", "20 QT (18.9 L)"]
+      ],
+      "variantes": [
+        {
+          "color": "Naranja",
+          "muestra": "#e86a2b",
+          "sku": "KPCL-002617",
+          "precio": 99000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Amarillo",
+          "muestra": "#f2c230",
+          "sku": "KPCL-002648",
+          "precio": 99000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Durika Slim 20 QT ----------
+    {
+      "id": "kop-durika-slim-20qt",
+      "marca": "kop",
+      "categoria": "hieleras",
+      "modelo": "KOP Durika Slim 20 QT",
+      "subtitulo": "Hielera rígida de perfil delgado",
+      "detalles": [
+        ["Capacidad", "20 QT (18.9 L)"]
+      ],
+      "variantes": [
+        {
+          "color": "Ocean",
+          "muestra": "#2f6f8f",
+          "sku": "KPCL-002624",
+          "precio": 95000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Naranja",
+          "muestra": "#e86a2b",
+          "sku": "KPCL-002587",
+          "precio": 95000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Kamuk AT 70 QT ----------
+    {
+      "id": "kop-kamuk-70qt",
+      "marca": "kop",
+      "categoria": "hieleras",
+      "modelo": "KOP Kamuk AT 70 QT",
+      "subtitulo": "Hielera rígida de 70 cuartos",
+      "detalles": [
+        ["Capacidad", "70 QT (66 L)"]
+      ],
+      "variantes": [
+        {
+          "color": "Amarillo",
+          "muestra": "#f2c230",
+          "sku": "1486",
+          "precio": 195000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Chair Comfort ----------
+    {
+      "id": "kop-chair-comfort",
+      "marca": "kop",
+      "categoria": "sillas",
+      "modelo": "KOP Chair Comfort",
+      "subtitulo": "Silla plegable acolchada",
+      "detalles": [
+        ["Soporta", "Hasta 150 kg"],
+        ["Garantía", "6 meses"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPCH-002105",
+          "precio": 55000,
+          "existencias": 3,
+          "fotos": []
+        },
+        {
+          "color": "Vino",
+          "muestra": "#7a2433",
+          "sku": "KPCH-0001",
+          "precio": 55000,
+          "existencias": 3,
+          "fotos": []
+        },
+        {
+          "color": "Azul marino",
+          "muestra": "#22304f",
+          "sku": "KPCH-0002",
+          "precio": 58000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Chair Vortex ----------
+    {
+      "id": "kop-chair-vortex",
+      "marca": "kop",
+      "categoria": "sillas",
+      "modelo": "KOP Chair Vortex",
+      "subtitulo": "Silla de campamento",
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPCH-002488",
+          "precio": 65000,
+          "existencias": 3,
+          "fotos": []
+        },
+        {
+          "color": "Olive",
+          "muestra": "#5d6046",
+          "sku": "KPCH-002495",
+          "precio": 65000,
+          "existencias": 4,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Chair Terra ----------
+    {
+      "id": "kop-chair-terra",
+      "marca": "kop",
+      "categoria": "sillas",
+      "modelo": "KOP Chair Terra",
+      "subtitulo": "Silla baja con brazos de madera",
+      "variantes": [
+        {
+          "sku": "KPCH-002471",
+          "precio": 64900,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Grill Firebox ----------
+    {
+      "id": "kop-firebox",
+      "marca": "kop",
+      "categoria": "parrillas",
+      "modelo": "KOP Grill Firebox",
+      "subtitulo": "Parrilla portátil",
+      "variantes": [
+        {
+          "version": "Carbón",
+          "sku": "KPGR-002501",
+          "precio": 30000,
+          "existencias": 3,
+          "fotos": []
+        },
+        {
+          "version": "Gas butano",
+          "sku": "KPGR-002518",
+          "precio": 35000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Cook Set ----------
+    {
+      "id": "kop-cook-set",
+      "marca": "kop",
+      "categoria": "parrillas",
+      "modelo": "KOP Cook Set",
+      "subtitulo": "Set de ollas para camping",
+      "variantes": [
+        {
+          "version": "2 personas",
+          "sku": "KPCG-002525",
+          "precio": 22900,
+          "existencias": 2,
+          "fotos": []
+        },
+        {
+          "version": "4 personas",
+          "sku": "KPCG-002532",
+          "precio": 29900,
+          "existencias": 2,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Eolic Camping Fan ----------
+    {
+      "id": "kop-camping-fan-eolic",
+      "marca": "kop",
+      "categoria": "camping",
+      "modelo": "KOP Eolic Camping Fan",
+      "subtitulo": "Ventilador recargable para acampar",
+      "detalles": [
+        ["Batería", "20 Ah"]
+      ],
+      "variantes": [
+        {
+          "sku": "KPAC-03003",
+          "precio": 34900,
+          "existencias": 5,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Mesa plegable Ditkevi ----------
+    {
+      "id": "kop-ditkevi-table",
+      "marca": "kop",
+      "categoria": "camping",
+      "modelo": "KOP Mesa plegable Ditkevi",
+      "subtitulo": "Mesa de aluminio con patas ajustables",
+      "detalles": [
+        ["Medidas", "67 x 121 cm"],
+        ["Material", "Aluminio"],
+        ["Incluye", "Bolso de viaje"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPFT-002204",
+          "precio": 79900,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Hammock ----------
+    {
+      "id": "kop-hammock",
+      "marca": "kop",
+      "categoria": "camping",
+      "modelo": "KOP Hammock",
+      "subtitulo": "Hamaca para camping",
+      "variantes": [
+        {
+          "color": "Azul / Amarillo",
+          "muestra": "#2f6f8f",
+          "sku": "1443",
+          "precio": 16900,
+          "existencias": 2,
+          "fotos": []
+        },
+        {
+          "color": "Rosado / Gris",
+          "muestra": "#d98ea0",
+          "sku": "KPAC-002402",
+          "precio": 16900,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Inflatable Pillow ----------
+    {
+      "id": "kop-inflatable-pillow",
+      "marca": "kop",
+      "categoria": "camping",
+      "modelo": "KOP Inflatable Pillow",
+      "subtitulo": "Almohada inflable",
+      "variantes": [
+        {
+          "color": "Azul",
+          "muestra": "#2f6f8f",
+          "sku": "KPAC-000088",
+          "precio": 14900,
+          "existencias": 3,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Golf Umbrella ----------
+    {
+      "id": "kop-golf-umbrella",
+      "marca": "kop",
+      "categoria": "camping",
+      "modelo": "KOP Golf Umbrella",
+      "subtitulo": "Sombrilla grande de 1.3 m",
+      "detalles": [
+        ["Diámetro", "1.3 m"]
+      ],
+      "variantes": [
+        {
+          "color": "Amarillo",
+          "muestra": "#f2c230",
+          "sku": "KPMR-002969",
+          "precio": 9000,
+          "existencias": 4,
+          "fotos": []
+        },
+        {
+          "color": "Azul",
+          "muestra": "#2f6f8f",
+          "sku": "KPMR-000262",
+          "precio": 9000,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Nomadic Vacuum Backpack ----------
+    {
+      "id": "kop-nomadic-vacuum-backpack",
+      "marca": "kop",
+      "categoria": "mochilas",
+      "modelo": "KOP Nomadic Vacuum Backpack",
+      "subtitulo": "Mochila expandible al vacío con bomba de aire",
+      "detalles": [
+        ["Capacidad", "30 a 60 L"],
+        ["Material", "Repelente al agua"],
+        ["Incluye", "Bomba de aire"]
+      ],
+      "variantes": [
+        {
+          "color": "Índigo",
+          "muestra": "#33407a",
+          "sku": "KPBP-900001",
+          "precio": 69900,
+          "existencias": 2,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Tienda de techo Chirripó ----------
+    {
+      "id": "kop-chirripo-hardshell",
+      "marca": "kop",
+      "categoria": "overland",
+      "modelo": "KOP Tienda de techo Chirripó",
+      "subtitulo": "Hardshell para 1 a 2 personas",
+      "detalles": [
+        ["Capacidad", "1 a 2 personas"],
+        ["Ancho", "1.33 m"],
+        ["Peso", "83 kg"],
+        ["Incluye", "Colchón de alta densidad, escalera telescópica y zapatera"]
+      ],
+      "variantes": [
+        {
+          "color": "Caramel",
+          "muestra": "#b0814f",
+          "sku": "KPRT-001191",
+          "precio": 1299900,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Tienda de techo Irazú ----------
+    {
+      "id": "kop-irazu-tent",
+      "marca": "kop",
+      "categoria": "overland",
+      "modelo": "KOP Tienda de techo Irazú",
+      "subtitulo": "Para 3 a 4 personas",
+      "detalles": [
+        ["Capacidad", "3 a 4 personas"],
+        ["Ancho", "1.65 m"],
+        ["Estructura", "Aluminio"],
+        ["Incluye", "Colchón, escalera telescópica y zapatera"]
+      ],
+      "variantes": [
+        {
+          "color": "Azul",
+          "muestra": "#2f6f8f",
+          "sku": "KPTN-00006",
+          "precio": 849900,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Toldo lateral SS 2.0 x 2.5 m ----------
+    {
+      "id": "kop-awning-ss",
+      "marca": "kop",
+      "categoria": "overland",
+      "modelo": "KOP Toldo lateral SS 2.0 x 2.5 m",
+      "subtitulo": "Toldo para vehículo con luz LED",
+      "detalles": [
+        ["Medidas", "2.0 x 2.5 m"],
+        ["Lona", "100 % impermeable, protección UV"],
+        ["Incluye", "Luz LED y bolso de lona negro"]
+      ],
+      "variantes": [
+        {
+          "sku": "KPAW-000903",
+          "precio": 145000,
+          "existencias": 0,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Water Tank Hydro-Go 36 L ----------
+    {
+      "id": "kop-hydro-go-36l",
+      "marca": "kop",
+      "categoria": "overland",
+      "modelo": "KOP Water Tank Hydro-Go 36 L",
+      "subtitulo": "Tanque de agua portátil con bomba 12 V",
+      "detalles": [
+        ["Capacidad", "36 L"],
+        ["Bomba", "12 V"],
+        ["Manguera", "5 m"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KPWT-002549",
+          "precio": 239900,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Verde",
+          "muestra": "#4f6b3a",
+          "sku": "KPWT-002563",
+          "precio": 239900,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Arena",
+          "muestra": "#c8b48f",
+          "sku": "KPWT-002556",
+          "precio": 239900,
+          "existencias": 1,
+          "fotos": []
+        }
+      ]
+    },
+
+    // ---------- KOP Cover Front Seat ----------
+    {
+      "id": "kop-cover-front-seat",
+      "marca": "kop",
+      "categoria": "overland",
+      "modelo": "KOP Cover Front Seat",
+      "subtitulo": "Cobertores para asientos delanteros (par)",
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "KCOF-0001",
+          "precio": 97000,
+          "existencias": 0,
+          "fotos": []
+        }
       ]
     }
 

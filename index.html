@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GAMÉ · Mochilas Thule y camping KOP</title>
-<meta name="description" content="Mochilas, bolsos y organizadores Thule y equipo de camping KOP en GAMÉ, la tienda en línea de Parabrisas Joan. Cotizaciones por WhatsApp y envíos por Correos de Costa Rica.">
+<title>GAMÉ · Thule, Yukon Outfitters y KOP</title>
+<meta name="description" content="Mochilas Thule, vasos y hieleras Yukon Outfitters y equipo de camping y overland KOP en GAMÉ, la tienda en línea de Parabrisas Joan. Cotizaciones por WhatsApp y envíos por Correos de Costa Rica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -320,7 +320,8 @@ body.consent-open .fab{display:none}
 .mks::-webkit-scrollbar{display:none}
 .mk{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:58px;min-width:104px;padding:0 22px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:900 22px/1 var(--serif);letter-spacing:-.02em;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
 .mk:hover{border-color:var(--ink);transform:translateY(-2px)}
-.mk img{display:block;height:28px;width:auto;max-width:130px;object-fit:contain}
+.mk img.tall{height:48px}
+.mk img{display:block;height:34px;width:auto;max-width:130px;object-fit:contain}
 .mk.all{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:0}
 .mk[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .mk.all[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -396,7 +397,7 @@ body.consent-open .fab{display:none}
 body.cart-open .fab{display:none}
 /* Precios con descuento */
 .price s,.p-price s,.ci-price s{color:var(--soft);font-weight:400;font-size:.72em;margin-left:6px}
-.off{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1.5;vertical-align:middle;font-family:inherit}
+.pct-off{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1.5;vertical-align:middle;font-family:inherit}
 .tag.sale{left:auto;right:10px;background:var(--accent);color:#fff}
 /* Ficha: comprar */
 .buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -419,10 +420,73 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .skel span+span{width:40%}
 @keyframes shimmer{to{background-position:-200% 0}}
 
+/* ---------- Marcas: logos animados (whip pan con motion blur) ---------- */
+.brands-band{padding-bottom:clamp(8px,2vw,24px)}
+.bh{display:grid;gap:10px;margin-bottom:clamp(20px,3vw,34px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+.bh h2{font-size:clamp(34px,6vw,60px);letter-spacing:-.035em}
+.bh h2 em{font-style:italic;font-weight:700;color:var(--accent)}
+.bgrid{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+@media(min-width:780px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.bc{--bg:#efedea;--fg:#151515;--hl:var(--accent);--sub:rgba(21,21,21,.62)}
+.bc-yukon{--bg:#232a21;--fg:#efe7d4;--hl:#c9a96a;--sub:rgba(239,231,212,.68)}
+.bc-kop{--bg:#111a27;--fg:#fff;--hl:#f3b322;--sub:rgba(255,255,255,.66)}
+.bc a{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;gap:22px;min-height:clamp(250px,30vw,330px);padding:clamp(22px,2.6vw,30px);border-radius:24px;overflow:hidden;background:var(--bg);color:var(--fg);text-decoration:none;
+  clip-path:inset(0 100% 0 0 round 24px);transition:clip-path 1s cubic-bezier(.77,0,.18,1) calc(var(--i,0) * 140ms),transform .5s var(--ease),box-shadow .5s var(--ease)}
+.bc.in a{clip-path:inset(0 0 0 0 round 24px)}
+.bc a:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.55)}
+.bc-ridge{position:absolute;inset:auto -6% -2px;z-index:-1;height:62%;color:var(--fg);pointer-events:none}
+.bc-ridge svg{position:absolute;inset:0;width:100%;height:100%;transform:translate3d(var(--px,0px),0,0)}
+.bc-ridge svg:nth-child(1){opacity:.06;--px:calc(var(--mx,0) * 10px)}
+.bc-ridge svg:nth-child(2){opacity:.09;--px:calc(var(--mx,0) * 22px)}
+.bc-ridge svg{transition:transform .9s var(--ease)}
+.bc.in .bc-ridge{animation:ridge 1.6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 140ms + .25s)}
+.bc-logo{align-self:center;justify-self:center;width:min(86%,var(--lw,300px));aspect-ratio:var(--ar,3);background:var(--fg);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:0;will-change:transform,filter}
+.bc.in .bc-logo{animation:whip 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 140ms + .35s)}
+.bc.done .bc-logo{animation:none;opacity:1}
+.bc.done a:hover .bc-logo{animation:nudge .7s cubic-bezier(.16,1,.3,1) both}
+.bc-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 140ms + .75s)}
+.bc.in .bc-meta{opacity:1;transform:none}
+.bc-meta b{display:block;font:800 22px/1.1 var(--serif);letter-spacing:-.02em}
+.bc-meta small{display:block;margin-top:4px;font-size:14px;color:var(--sub)}
+.bc-go{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--hl);color:var(--bg);transition:transform .45s var(--ease)}
+.bc-go svg{width:20px;height:20px}
+.bc a:hover .bc-go{transform:translateX(4px) rotate(-45deg)}
+@keyframes whip{
+  0%{opacity:0;transform:translate3d(-70%,0,0) skewX(-18deg) scaleX(1.6);filter:blur(18px)}
+  45%{opacity:1;filter:blur(3px)}
+  70%{transform:translate3d(3%,0,0) skewX(4deg) scaleX(.97);filter:blur(0)}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes nudge{
+  0%{opacity:1;transform:none;filter:none}
+  30%{opacity:1;transform:translate3d(7%,0,0) skewX(-8deg) scaleX(1.08);filter:blur(4px)}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes ridge{from{transform:translate3d(-18%,30%,0)}to{transform:none}}
+
+/* Productos sin foto: tarjeta con el logo de la marca */
+.ph-brand{position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;align-content:center;gap:14px;padding:22% 24% 30%;background:var(--pb,var(--card));color:var(--pf,#8a857d);text-align:center;overflow:hidden}
+.ph-brand i{display:block;width:100%;aspect-ratio:var(--ar,3);background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:.9;transition:transform .7s var(--ease)}
+.ph-brand .bc-ridge{height:38%;color:var(--pf)}
+.ph-brand>span:not(.bc-ridge){white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.ph-brand::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);transition:transform .9s var(--ease)}
+.ph-brand.b-thule{--pb:#efedea;--pf:#2a2a2a}
+.ph-brand.b-yukon{--pb:#232a21;--pf:#efe7d4}
+.ph-brand.b-kop{--pb:#111a27;--pf:#fff}
+@media(hover:hover){.card:hover .ph-brand::after{transform:translateX(100%)}.card:hover .ph-brand i{transform:scale(1.06)}}
+.slide .ph-brand,.ci-ph .ph-brand{position:relative;height:100%;width:100%;border-radius:inherit}
+.ci-ph .ph-brand{padding:14%}.ci-ph .ph-brand .bc-ridge{display:none}
+
+/* Tarjetas del catálogo: entrada con motion blur */
+.grid .rv{filter:blur(8px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.grid .rv.in{filter:none}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
+  .grid .rv{filter:none}
+  .bc a{clip-path:none}.bc-logo,.bc-meta{opacity:1;transform:none}
   .ticker-track{width:auto;flex-wrap:wrap}.ticker ul[aria-hidden]{display:none}.ticker ul{flex-wrap:wrap;padding:14px max(5vw,16px)}
 }
 </style>
@@ -438,7 +502,7 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
    <div class="wrap hero">
     <div class="hero-text">
       <p class="kick"><i></i>Parabrisas Joan · Distribuidor oficial Thule</p>
-      <h1>Mochilas Thule y camping KOP</h1>
+      <h1>Thule, Yukon y KOP</h1>
       <p class="lead" id="heroText"></p>
       <div class="hero-cta">
         <a class="btn btn-dark" href="#catalogo">Ver catálogo</a>
@@ -450,6 +514,16 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   </section>
 
   <div class="ticker" id="ticker" aria-label="Lo que ofrece GAMÉ"></div>
+
+  <section class="band brands-band" id="marcas" aria-labelledby="mTitle" hidden>
+    <div class="wrap">
+      <div class="bh">
+        <p class="eyebrow">Nuestras marcas</p>
+        <h2 id="mTitle">Equipo para la ciudad, <em>la montaña</em> y la ruta</h2>
+      </div>
+      <ul class="bgrid" id="brandCards"></ul>
+    </div>
+  </section>
 
   <section class="band" id="catalogo" aria-labelledby="catTitle">
     <div class="wrap">
@@ -487,7 +561,7 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
       <div><h3>Devoluciones</h3><div id="polDevoluciones"></div></div>
     </div>
   </div>
-  <div class="legal"><img src="marca/parabrisas-joan.webp" alt="Parabrisas Joan Autodecoración" width="64" height="64"><p>GAMÉ es la tienda en línea de <strong>Parabrisas Joan</strong>, distribuidor oficial Thule. Thule y KOP son marcas registradas de sus respectivos propietarios. © <span id="yr"></span> GAMÉ · <button type="button" class="privacy-link" id="privacyLink" hidden>Preferencias de privacidad</button></p></div>
+  <div class="legal"><img src="marca/parabrisas-joan.webp" alt="Parabrisas Joan Autodecoración" width="64" height="64"><p>GAMÉ es la tienda en línea de <strong>Parabrisas Joan</strong>, distribuidor oficial Thule. Thule, Yukon Outfitters y KOP son marcas registradas de sus respectivos propietarios. © <span id="yr"></span> GAMÉ · <button type="button" class="privacy-link" id="privacyLink" hidden>Preferencias de privacidad</button></p></div>
 </footer>
 
 <a class="fab" id="fab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir a GAMÉ por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>¿Dudas? Escribinos</span></a>
@@ -555,9 +629,33 @@ const finalOf = v => GD.precioFinal(v), dOf = v => GD.precioLista(v) ? GD.descue
 const priceHtml = v => {
   const list = GD.precioLista(v), d = dOf(v);
   if (!list) return '<span class="ask">Precio a consultar</span>';
-  return d ? `${fmt(finalOf(v))}<s aria-label="Precio anterior ${fmt(list)}">${fmt(list)}</s><span class="off">-${d}%</span>` : fmt(list);
+  return d ? `${fmt(finalOf(v))}<s aria-label="Precio anterior ${fmt(list)}">${fmt(list)}</s><span class="pct-off">-${d}%</span>` : fmt(list);
 };
 const placeholder = txt => `<div class="ph-empty">${ICON_BAG}<span>${esc(txt)}</span></div>`;
+/* Logos de marca como máscara CSS (se pueden colorear y animar) */
+const LOGO_AR = {};
+const cssUrl = src => String(src).replace(/["'()\\\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+const logoAttrs = src => `data-logo="${esc(src)}" style="--logo:url('${esc(cssUrl(src))}');--ar:${LOGO_AR[src] || 3}"`;
+function measureLogo(src) {
+  if (!src || LOGO_AR[src] !== undefined) return;
+  LOGO_AR[src] = 0;
+  const im = new Image();
+  im.onload = () => {
+    LOGO_AR[src] = +(im.naturalWidth / im.naturalHeight).toFixed(3) || 3;
+    document.querySelectorAll('[data-logo]').forEach(el => { if (el.dataset.logo === src) el.style.setProperty('--ar', LOGO_AR[src]); });
+  };
+  im.src = src;
+}
+/* Producto sin foto: tarjeta con el logo de su marca */
+const brandPh = (p, txt) => {
+  const b = p && p.marca ? brandOf(p.marca) : null;
+  if (!b || !b.logo) return placeholder(txt);
+  measureLogo(b.logo);
+  return `<div class="ph-brand b-${esc(String(b.id).replace(/[^a-z0-9-]/gi, ''))}"><span class="bc-ridge" aria-hidden="true">${RIDGE}</span><i ${logoAttrs(b.logo)}></i>${txt ? `<span>${esc(txt)}</span>` : ''}</div>`;
+};
+const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const RIDGE = ['M0 120 L0 70 L60 38 L110 62 L170 20 L230 58 L290 30 L350 66 L400 44 L400 120Z', 'M0 120 L0 88 L50 66 L120 92 L180 58 L250 90 L320 62 L400 86 L400 120Z']
+  .map(d => `<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`).join('');
 const BASE_TITLE = document.title;
 
 /* ---------- Datos ---------- */
@@ -710,7 +808,7 @@ function cardInner(p) {
   const imgs = mediaOf(p, v).filter(s => !isVideo(s));
   const src = imgs[0] || p.variantes.map(x => firstImg(p, x)).find(Boolean);
   const alt = nameOf(p, v) + (v.color ? ', color ' + v.color : '');
-  const ph = src ? `<img class="im1" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-ph="Foto no encontrada">${imgs[1] ? `<img class="im2" src="${esc(imgs[1])}" alt="" loading="lazy">` : ''}` : placeholder('Foto pendiente');
+  const ph = src ? `<img class="im1" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-ph="Foto no encontrada">${imgs[1] ? `<img class="im2" src="${esc(imgs[1])}" alt="" loading="lazy">` : ''}` : brandPh(p, 'Foto próximamente');
   const groups = colorGroups(p), vers = versionsOf(p);
   const sw = groups.length > 1 ? `<div class="csw" role="group" aria-label="Colores de ${esc(p.modelo)}">${groups.map(g => {
       const rep = g.idx.includes(i) ? i : bestIdx(p, g.idx), x = p.variantes[rep], hex = hexOf(x);
@@ -738,12 +836,46 @@ function refreshCard(key, focusSel, swap) {
   if (swap) { const ph = li.querySelector('.ph'); if (ph) ph.classList.add('swap'); }
   if (focusSel) { const b = li.querySelector(focusSel); if (b) b.focus({ preventScroll: true }); }
 }
+/* Sección "Nuestras marcas" */
+function renderBrandCards() {
+  const sec = $('marcas'), box = $('brandCards');
+  const list = usedBrands.map(id => brandOf(id)).filter(b => b && b.logo);
+  sec.hidden = list.length < 2;
+  if (sec.hidden) return;
+  box.innerHTML = list.map((b, i) => {
+    const ps = products.filter(p => p.marca === b.id);
+    const cats = [...new Set(ps.map(p => p.categoria).filter(Boolean))].sort((a, c) => ps.filter(p => p.categoria === c).length - ps.filter(p => p.categoria === a).length).slice(0, 3).map(catName);
+    measureLogo(b.logo);
+    return `<li class="bc bc-${esc(String(b.id).replace(/[^a-z0-9-]/gi, ''))}" style="--i:${i}">
+      <a href="#marca-${esc(b.id)}" aria-label="Ver productos ${esc(b.nombre)}">
+        <span class="bc-ridge" aria-hidden="true">${RIDGE}</span>
+        <span class="bc-logo" role="img" aria-label="${esc(b.nombre)}" ${logoAttrs(b.logo)}></span>
+        <span class="bc-meta"><span><b>${ps.length} ${ps.length === 1 ? 'producto' : 'productos'}</b><small>${esc(cats.join(' · '))}</small></span><span class="bc-go">${ICON_ARROW}</span></span>
+      </a></li>`;
+  }).join('');
+  const cards = box.querySelectorAll('.bc');
+  box.addEventListener('animationend', e => { if (e.animationName === 'whip') e.target.closest('.bc').classList.add('done'); });
+  if ('IntersectionObserver' in window) {
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: 0.25 });
+    cards.forEach(c => o.observe(c));
+  } else cards.forEach(c => c.classList.add('in'));
+  // Parallax suave de las montañas con el cursor
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    box.addEventListener('pointermove', e => {
+      const a = e.target.closest('.bc a'); if (!a) return;
+      const r = a.getBoundingClientRect();
+      a.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    });
+    box.addEventListener('pointerout', e => { const a = e.target.closest('.bc a'); if (a && !a.contains(e.relatedTarget)) a.style.setProperty('--mx', 0); });
+  }
+}
 function renderBrands() {
   const box = $('brands');
   box.hidden = !multiBrand;
   if (!multiBrand) return;
   box.innerHTML = `<button type="button" class="mk all" data-brand="todas" aria-pressed="${state.marca === 'todas'}" aria-label="Todas las marcas">Todas</button>` +
     usedBrands.map(id => { const b = brandOf(id); return `<button type="button" class="mk" data-brand="${esc(id)}" aria-pressed="${state.marca === id}" aria-label="${esc(b.nombre)}" title="${esc(b.nombre)}">${b.logo ? `<img src="${esc(b.logo)}" alt="">` : esc(b.nombre)}</button>`; }).join('');
+  box.querySelectorAll('img').forEach(im => { const f = () => im.classList.toggle('tall', im.naturalWidth / im.naturalHeight < 2); if (im.complete) f(); else im.addEventListener('load', f); });
 }
 function setBrand(id, track) {
   if (id !== 'todas' && !usedBrands.includes(id)) id = 'todas';
@@ -806,7 +938,7 @@ function renderSheet() {
     ? media.map((src, i) => isVideo(src)
         ? `<div class="slide"><video src="${esc(src)}" controls playsinline preload="metadata"></video></div>`
         : `<div class="slide"><button type="button" class="zoom-hit" data-zoom="${i}" aria-label="Ampliar foto ${i + 1} de ${n}"><img src="${esc(src)}" alt="${esc(altOf(i))}" ${i ? 'loading="lazy"' : ''} draggable="false" data-ph="Foto no encontrada"></button></div>`).join('')
-    : `<div class="slide">${placeholder('Foto pendiente')}</div>`;
+    : `<div class="slide">${brandPh(p, 'Foto próximamente')}</div>`;
   const nav = n > 1 ? `<button class="gal-nav prev" type="button" data-step="-1" aria-label="Foto anterior">${CHEV_L}</button><button class="gal-nav next" type="button" data-step="1" aria-label="Foto siguiente">${CHEV_R}</button><span class="gal-count" id="galCount">1 / ${n}</span>` : '';
   const zoom = media.some(s => !isVideo(s)) ? `<button class="gal-zoom" type="button" data-zoom-cur>${ICON_ZOOM}Ampliar</button>` : '';
   const thumbs = n > 1 ? `<div class="thumbs" role="group" aria-label="Miniaturas">${media.map((src, i) => `<button type="button" class="thumb" data-thumb="${i}" aria-label="Ver ${isVideo(src) ? 'video' : 'foto'} ${i + 1}" aria-current="${i === 0}">${isVideo(src) ? `<span class="vthumb">${ICON_PLAY}</span>` : `<img src="${esc(src)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : '';
@@ -1116,7 +1248,7 @@ function renderCart() {
     const { p, v, it, max } = l, name = nameOf(p, v), img = firstImg(p, v), st = stockOf(v), sub = finalOf(v) * it.qty;
     const vtxt = [v.version, v.color].filter(Boolean).join(' · ') + (v.sku ? ` · Cód. ${v.sku}` : '');
     return `<li class="ci" data-ref="${esc(it.ref)}">
-      <a class="ci-ph" href="#p-${p._key}" data-cart-open tabindex="-1" aria-hidden="true">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : placeholder('')}</a>
+      <a class="ci-ph" href="#p-${p._key}" data-cart-open tabindex="-1" aria-hidden="true">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : brandPh(p, '')}</a>
       <div>
         <a class="ci-name" href="#p-${p._key}" data-cart-open>${esc(name)}</a>
         ${vtxt ? `<p class="ci-var">${esc(vtxt)}</p>` : ''}
@@ -1340,6 +1472,7 @@ document.addEventListener('click', e => {
   }
 }
 
+renderBrandCards();
 renderBrands();
 renderChips();
 renderGrid();

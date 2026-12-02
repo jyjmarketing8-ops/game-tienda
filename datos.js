@@ -94,7 +94,9 @@
   function cargarCatalogo() {
     if (cache) return cache;
     var local = Object.assign({ fuente: 'archivo' }, window.GAME_CATALOGO || { categorias: [], productos: [] });
-    if (!configured) return (cache = Promise.resolve(local));
+    // Vista previa: tusitio.com/?vista=archivo muestra catalogo.js sin tocar la base de datos
+    var previa = /[?&]vista=archivo\b/.test(location.search);
+    if (!configured || previa) return (cache = Promise.resolve(local));
     return (cache = Promise.all([
       DB.rest('categorias?select=id,nombre&order=orden,nombre', { timeout: 8000 }),
       DB.rest('productos?select=id,marca,categoria,modelo,subtitulo,secciones,detalles,orden,variantes(id,orden,version,modelo,subtitulo,color,muestra,sku,precio,descuento,existencias,fotos,detalles)&order=orden,modelo', { timeout: 8000 }),
