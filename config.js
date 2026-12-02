@@ -22,7 +22,7 @@ window.GAME_CONFIG = {
   // Si queda vacío, la página usa catalogo.js y el carrito igual funciona,
   // pero las cotizaciones no se guardan y no hay panel de administrador.
   supabase: {
-    url: "priytviibemxietkkekp",
+    url: "https://priytviibemxietkkekp.supabase.co",
     clave: "us-west-2"  
   },
 
