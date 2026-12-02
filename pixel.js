@@ -1,7 +1,7 @@
 /* =========================================================
    Meta Pixel · conjunto de datos "Game Thule" (ID en config.js)
-   El código base oficial se carga solo cuando la persona acepta
-   el aviso de privacidad. No se envían datos personales.
+   Se activa automáticamente al entrar (sin aviso de aceptar/rechazar).
+   No se envían datos personales; el pie de página lo informa.
    ========================================================= */
 (function () {
   var C = (window.GAME_CONFIG && window.GAME_CONFIG.metaPixel) || {};
@@ -12,7 +12,7 @@
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function eventId() { return 'gm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
-  function granted() { return read() === 'granted'; }
+  function granted() { return true; }
   /* Identificador anónimo del navegador (no es un dato personal); permite unir
      la cotización del sitio con la venta que se confirma después en el panel. */
   function externalId() {
@@ -64,5 +64,5 @@
     /* Purchase NO se envía desde el navegador: se envía desde el servidor
        (api/compra.js) cuando un administrador marca el pedido como vendido. */
   };
-  if (granted()) load();
+  load();
 })();

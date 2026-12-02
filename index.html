@@ -343,6 +343,15 @@ body.consent-open .fab{display:none}
 @keyframes bump{40%{transform:scale(1.12)}}
 @media(max-width:430px){.top nav a{padding:0 8px}.cart-lbl{display:none}.cart-btn{padding:0 11px}}
 .sheet-bar .cart-btn{min-height:40px}
+.bar-r{display:flex;align-items:center;gap:8px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 18px -10px var(--accent);transition:transform .2s var(--ease),background .2s}
+.share-btn:hover{background:var(--accent-d);transform:translateY(-1px)}
+.share-btn:active{transform:scale(.96)}
+.share-btn svg{width:18px;height:18px}
+@media(max-width:430px){.share-btn{padding:0 12px}.sheet-bar .brand{display:none}}
+.p-share{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .2s}
+.p-share:hover{border-color:var(--ink)}
+.p-share svg{width:17px;height:17px}
 .cart{position:fixed;inset:0;z-index:60}
 .cart[hidden]{display:none}
 .cart-scrim{position:absolute;inset:0;background:rgba(12,12,12,.45);animation:fade .3s both}
@@ -561,16 +570,11 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
       <div><h3>Devoluciones</h3><div id="polDevoluciones"></div></div>
     </div>
   </div>
-  <div class="legal"><img src="marca/parabrisas-joan.webp" alt="Parabrisas Joan Autodecoración" width="64" height="64"><p>GAMÉ es la tienda en línea de <strong>Parabrisas Joan</strong>, distribuidor oficial Thule. Thule, Yukon Outfitters y KOP son marcas registradas de sus respectivos propietarios. © <span id="yr"></span> GAMÉ · <button type="button" class="privacy-link" id="privacyLink" hidden>Preferencias de privacidad</button></p></div>
+  <div class="legal"><img src="marca/parabrisas-joan.webp" alt="Parabrisas Joan Autodecoración" width="64" height="64"><p>GAMÉ es la tienda en línea de <strong>Parabrisas Joan</strong>, distribuidor oficial Thule. Thule, Yukon Outfitters y KOP son marcas registradas de sus respectivos propietarios. © <span id="yr"></span> GAMÉ · Usamos el píxel de Meta para medir visitas y mejorar nuestros anuncios.</p></div>
 </footer>
 
 <a class="fab" id="fab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir a GAMÉ por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>¿Dudas? Escribinos</span></a>
 
-<div class="consent" id="consent" role="dialog" aria-labelledby="consentTitle" aria-describedby="consentText" hidden>
-  <strong id="consentTitle">Tu privacidad</strong>
-  <p id="consentText">Usamos el píxel de Meta para medir visitas y mostrar anuncios relevantes de GAMÉ. Solo se activa si lo aceptás, y podés cambiar tu elección en el pie de página.</p>
-  <div><button type="button" class="btn sm btn-ghost" data-consent="deny">Rechazar</button><button type="button" class="btn sm btn-dark" data-consent="grant">Aceptar</button></div>
-</div>
 
 <div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
   <div class="cart-scrim" data-close-cart></div>
@@ -586,7 +590,8 @@ body.sheet-open .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="sheet-bar">
     <button class="back" id="closeSheet" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Catálogo</button>
     <span class="brand" aria-hidden="true">GAMÉ</span>
-    <button type="button" class="cart-btn" id="cartBtn2" aria-haspopup="dialog" aria-controls="cart" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-lbl">Carrito</span><span class="cart-n" hidden>0</span></button>
+    <div class="bar-r"><button type="button" class="share-btn" id="shareBtn" aria-label="Compartir este producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
+    <button type="button" class="cart-btn" id="cartBtn2" aria-haspopup="dialog" aria-controls="cart" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-lbl">Carrito</span><span class="cart-n" hidden>0</span></button></div>
   </div>
   <div id="sheetBody"></div>
 </div>
@@ -653,6 +658,7 @@ const brandPh = (p, txt) => {
   measureLogo(b.logo);
   return `<div class="ph-brand b-${esc(String(b.id).replace(/[^a-z0-9-]/gi, ''))}"><span class="bc-ridge" aria-hidden="true">${RIDGE}</span><i ${logoAttrs(b.logo)}></i>${txt ? `<span>${esc(txt)}</span>` : ''}</div>`;
 };
+const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const RIDGE = ['M0 120 L0 70 L60 38 L110 62 L170 20 L230 58 L290 30 L350 66 L400 44 L400 120Z', 'M0 120 L0 88 L50 66 L120 92 L180 58 L250 90 L320 62 L400 86 L400 120Z']
   .map(d => `<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`).join('');
@@ -989,6 +995,7 @@ function renderSheet() {
       ${verHtml}${colHtml}
       ${statusLine(v)}
       <div class="cta">${cta}</div>
+      <button type="button" class="p-share" data-share>${ICON_SHARE}Compartir este producto</button>
       ${(CFG.envio || CFG.retiro) ? `<ul class="ship ship-box">${shipHtml()}</ul>` : ''}
       ${v.sku ? `<p class="sku">Código: ${esc(v.sku)}</p>` : ''}
       ${specs.length ? `<div class="quick"><h3>Resumen rápido</h3><dl class="specs">${specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></div>` : ''}
@@ -1205,6 +1212,23 @@ function updateBadge() {
   });
 }
 function bump() { ['cartBtn', 'cartBtn2'].forEach(id => { const b = $(id); if (!b) return; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }); }
+/* Compartir el enlace directo del producto abierto */
+async function shareProduct() {
+  if (!cur) return;
+  const v = cur.variantes[vi], name = nameOf(cur, v);
+  const url = location.origin + location.pathname + '#p-' + cur._key;
+  const pr = plain(fmt(finalOf(v)));
+  const text = `${name}${pr ? ' · ' + pr : ''} en GAMÉ`;
+  PX.custom('CompartirProducto', { content_name: name, content_ids: [contentId(cur, v)] });
+  if (navigator.share) {
+    try { await navigator.share({ title: name, text, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Enlace copiado. Pegalo donde quieras compartirlo.'); }
+  catch (e) { window.prompt('Copiá este enlace:', url); }
+}
+$('shareBtn').addEventListener('click', shareProduct);
+document.addEventListener('click', e => { if (e.target.closest('[data-share]')) shareProduct(); });
 function toast(msg, withCart) {
   clearTimeout(toastT);
   toastEl.innerHTML = `<span>${esc(msg)}</span>${withCart ? '<button type="button" data-open-cart>Ver carrito</button>' : ''}`;
@@ -1454,22 +1478,6 @@ document.addEventListener('click', e => {
     marks.forEach(m => { if (pct >= m && !done.has(m) && PX.custom('ScrollDepth', { percent: m })) done.add(m); });
   };
   window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
-}
-/* Aviso de privacidad */
-{
-  const box = $('consent'), link = $('privacyLink');
-  const show = on => { box.hidden = !on; document.body.classList.toggle('consent-open', on); };
-  if (PX.enabled()) {
-    link.hidden = false;
-    if (!PX.choice()) show(true);
-    link.addEventListener('click', () => show(true));
-    box.addEventListener('click', e => {
-      const b = e.target.closest('[data-consent]'); if (!b) return;
-      if (b.dataset.consent === 'grant') PX.grant(); else PX.deny();
-      show(false);
-      if (b.dataset.consent === 'grant' && cur && !sheet.hidden) PX.track('ViewContent', pxProduct(cur, cur.variantes[vi]));
-    });
-  }
 }
 
 renderBrandCards();
