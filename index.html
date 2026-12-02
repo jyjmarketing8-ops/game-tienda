@@ -368,6 +368,8 @@ body.consent-open .fab{display:none}
 .ci{display:grid;grid-template-columns:76px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .ci-ph{display:block;width:76px;height:76px;border-radius:12px;background:var(--card);overflow:hidden}
 .ci-ph img{width:100%;height:100%;object-fit:contain}
+/* Fotos con fondo blanco (p. ej. Yukon): se funden con el gris de la tarjeta */
+.ph img,.slide img,.thumb img,.ci-ph img{mix-blend-mode:multiply}
 .ci-ph .ph-empty{height:100%}
 .ci-name{font-weight:700;text-decoration:none;line-height:1.2}
 .ci-name:hover{text-decoration:underline}
