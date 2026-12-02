@@ -1472,11 +1472,7 @@ window.GAME_CATALOGO = {
           "precio": 14800,
           "existencias": 11,
           "fotos": [
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-1.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-2.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-3.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-4.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-5.webp"
+            "fotos/yukon/freedom-tumbler-20oz/mgyt20blkgpvd-1.webp"
           ]
         },
         {
@@ -1486,11 +1482,7 @@ window.GAME_CATALOGO = {
           "precio": 14500,
           "existencias": 5,
           "fotos": [
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-1.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-2.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-3.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-4.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-5.webp"
+            "fotos/yukon/freedom-tumbler-20oz/mgyt20mg-1.webp"
           ]
         },
         {
@@ -1500,11 +1492,7 @@ window.GAME_CATALOGO = {
           "precio": 14500,
           "existencias": 2,
           "fotos": [
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-1.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-2.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-3.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-4.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-5.webp"
+            "fotos/yukon/freedom-tumbler-20oz/mgyt2008-1.webp"
           ]
         },
         {
@@ -1514,11 +1502,7 @@ window.GAME_CATALOGO = {
           "precio": 14000,
           "existencias": 1,
           "fotos": [
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-1.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-2.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-3.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-4.webp",
-            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-5.webp"
+            "fotos/yukon/freedom-tumbler-20oz/mgyt2004-1.webp"
           ]
         }
       ]
@@ -1533,19 +1517,27 @@ window.GAME_CATALOGO = {
       "subtitulo": "Vaso térmico grande con tapa deslizante",
       "detalles": [
         ["Capacidad", "30 oz (887 ml)"],
-        ["Material", "Acero inoxidable"],
-        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+        ["Material", "Acero inoxidable"]
       ],
       "variantes": [
         {
-          "color": "Maroon o Kings XK7 Camo",
+          "color": "Maroon",
+          "muestra": "#6b1f2a",
           "sku": "MGYT3004",
           "precio": 16000,
           "existencias": 0,
           "fotos": [
-            "fotos/yukon/freedom-tumbler-30oz/mgyt3004-1.webp",
-            "fotos/yukon/freedom-tumbler-30oz/mgyt3004-2.webp",
-            "fotos/yukon/freedom-tumbler-30oz/mgyt3004-3.webp"
+            "fotos/yukon/freedom-tumbler-30oz/mgyt3004-1.webp"
+          ]
+        },
+        {
+          "color": "Kings XK7 Camo",
+          "muestra": "#8a8064",
+          "sku": "MGYT30XK7",
+          "precio": 16000,
+          "existencias": 0,
+          "fotos": [
+            "fotos/yukon/freedom-tumbler-30oz/mgyt30xk7-1.webp"
           ]
         }
       ]
@@ -1572,9 +1564,7 @@ window.GAME_CATALOGO = {
           "fotos": [
             "fotos/yukon/double-pint-32oz/ydp32tbpvd-1.webp",
             "fotos/yukon/double-pint-32oz/ydp32tbpvd-2.webp",
-            "fotos/yukon/double-pint-32oz/ydp32tbpvd-3.webp",
-            "fotos/yukon/double-pint-32oz/ydp32tbpvd-4.webp",
-            "fotos/yukon/double-pint-32oz/ydp32tbpvd-5.webp"
+            "fotos/yukon/double-pint-32oz/ydp32tbpvd-3.webp"
           ]
         }
       ]
@@ -1589,20 +1579,36 @@ window.GAME_CATALOGO = {
       "subtitulo": "Vaso térmico de 40 oz con manija",
       "detalles": [
         ["Capacidad", "40 oz (1.18 L)"],
-        ["Material", "Acero inoxidable"],
-        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+        ["Material", "Acero inoxidable"]
       ],
       "variantes": [
         {
-          "color": "Negro con dorado PVD, dorado o Neon Splatter",
+          "color": "Negro con dorado PVD",
+          "muestra": "#1c1c1e",
           "sku": "YH40BLKG-PVD",
           "precio": 25000,
-          "existencias": 3,
+          "existencias": null,
           "fotos": [
             "fotos/yukon/fit-forty-40oz/yh40blkgpvd-1.webp",
             "fotos/yukon/fit-forty-40oz/yh40blkgpvd-2.webp",
             "fotos/yukon/fit-forty-40oz/yh40blkgpvd-3.webp"
           ]
+        },
+        {
+          "color": "Dorado",
+          "muestra": "#d4a937",
+          "sku": "YH40GLD",
+          "precio": 25000,
+          "existencias": null,
+          "fotos": []
+        },
+        {
+          "color": "Neon Splatter",
+          "muestra": "#f4f1ea",
+          "sku": "YH40NS",
+          "precio": 25000,
+          "existencias": null,
+          "fotos": ["fotos/yukon/fit-forty-40oz/yh40ns-1.webp", "fotos/yukon/fit-forty-40oz/yh40ns-2.webp"]
         }
       ]
     },
@@ -1620,24 +1626,32 @@ window.GAME_CATALOGO = {
       ],
       "variantes": [
         {
-          "color": "Olive Drab o negro",
+          "color": "Olive Drab",
           "muestra": "#5a5a3b",
           "sku": "YOMG16OD",
           "precio": 18000,
-          "existencias": 2,
+          "existencias": null,
           "fotos": [
-            "fotos/yukon/freedom-mug-16oz/yomg16od-1.webp",
-            "fotos/yukon/freedom-mug-16oz/yomg16od-2.webp",
-            "fotos/yukon/freedom-mug-16oz/yomg16od-3.webp"
+            "fotos/yukon/freedom-mug-16oz/yomg16od-1.webp"
           ]
         },
         {
-          "color": "Azul marino",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "YOMG16BLK",
+          "precio": 18000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/freedom-mug-16oz/yomg16blk-1.webp"
+          ]
+        },
+        {
+          "color": "Navy",
           "muestra": "#22304f",
           "sku": "YOMG16NB",
           "precio": 17500,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/yukon/freedom-mug-16oz/yomg16nb-1.webp", "fotos/yukon/freedom-mug-16oz/yomg16nb-2.webp"]
         }
       ]
     },
@@ -1663,17 +1677,16 @@ window.GAME_CATALOGO = {
           "fotos": [
             "fotos/yukon/freedom-wine-10oz/yowt1003-1.webp",
             "fotos/yukon/freedom-wine-10oz/yowt1003-2.webp",
-            "fotos/yukon/freedom-wine-10oz/yowt1003-3.webp",
-            "fotos/yukon/freedom-wine-10oz/yowt1003-4.webp",
-            "fotos/yukon/freedom-wine-10oz/yowt1003-5.webp"
+            "fotos/yukon/freedom-wine-10oz/yowt1003-3.webp"
           ]
         },
         {
-          "color": "Colores surtidos",
+          "color": "Seafoam",
+          "muestra": "#8fcfbf",
           "sku": "YOWT10SF",
           "precio": 14000,
           "existencias": 2,
-          "fotos": []
+          "fotos": ["fotos/yukon/freedom-wine-10oz/yowt10sf-1.webp", "fotos/yukon/freedom-wine-10oz/yowt10sf-2.webp"]
         }
       ]
     },
@@ -1686,21 +1699,36 @@ window.GAME_CATALOGO = {
       "modelo": "Yukon Fiesta Cup 591 ml",
       "subtitulo": "Vaso de acero inoxidable con tapa transparente",
       "detalles": [
-        ["Capacidad", "591 ml (20 oz)"],
-        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+        ["Capacidad", "591 ml (20 oz)"]
       ],
       "variantes": [
         {
-          "color": "Navy, Shocking Pink o Neon Splatter",
+          "color": "Navy",
+          "muestra": "#22304f",
           "sku": "YFC20NB",
           "precio": 16000,
-          "existencias": 2,
+          "existencias": null,
           "fotos": [
-            "fotos/yukon/fiesta-cup/yfc20nb-1.webp",
-            "fotos/yukon/fiesta-cup/yfc20nb-2.webp",
-            "fotos/yukon/fiesta-cup/yfc20nb-3.webp",
-            "fotos/yukon/fiesta-cup/yfc20nb-4.webp"
+            "fotos/yukon/fiesta-cup/yfc20nb-1.webp"
           ]
+        },
+        {
+          "color": "Shocking Pink",
+          "muestra": "#e0368a",
+          "sku": "YFC20SP",
+          "precio": 16000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/fiesta-cup/yfc20sp-1.webp"
+          ]
+        },
+        {
+          "color": "Neon Splatter",
+          "muestra": "#f4f1ea",
+          "sku": "YFC20NS",
+          "precio": 16000,
+          "existencias": null,
+          "fotos": ["fotos/yukon/fiesta-cup/yfc20ns-1.webp", "fotos/yukon/fiesta-cup/yfc20ns-2.webp"]
         }
       ]
     },
@@ -1718,20 +1746,38 @@ window.GAME_CATALOGO = {
       ],
       "variantes": [
         {
-          "color": "Neon Splatter, negro o UV Black Leopard",
+          "color": "Neon Splatter",
+          "muestra": "#f4f1ea",
           "sku": "Y41NS",
           "precio": 17000,
-          "existencias": 3,
+          "existencias": null,
           "fotos": [
-            "fotos/yukon/drink-cooler-4en1/y41ns-1.webp",
-            "fotos/yukon/drink-cooler-4en1/y41ns-2.webp",
-            "fotos/yukon/drink-cooler-4en1/y41ns-3.webp",
-            "fotos/yukon/drink-cooler-4en1/y41ns-4.webp"
+            "fotos/yukon/drink-cooler-4en1/y41ns-1.webp"
           ]
         },
         {
-          "color": "Leopardo",
-          "muestra": "#b8874f",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "Y41BLK",
+          "precio": 17000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/drink-cooler-4en1/y41blk-1.webp"
+          ]
+        },
+        {
+          "color": "UV Black Leopard",
+          "muestra": "#3a3536",
+          "sku": "Y41UVBL",
+          "precio": 17000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/drink-cooler-4en1/y41uvbl-1.webp"
+          ]
+        },
+        {
+          "color": "Gold Leopard",
+          "muestra": "#c9a050",
           "sku": "Y41GDL",
           "precio": 17000,
           "existencias": 2,
@@ -1752,15 +1798,29 @@ window.GAME_CATALOGO = {
       ],
       "variantes": [
         {
-          "color": "Negro, Olive Drab o negro con cobre PVD",
+          "color": "Negro",
+          "muestra": "#1c1c1e",
           "sku": "YF09BLK",
           "precio": 16000,
           "existencias": 0,
+          "fotos": ["fotos/yukon/highliner-flask-9oz/yf09blk-1.webp", "fotos/yukon/highliner-flask-9oz/yf09blk-2.webp"]
+        },
+        {
+          "color": "Olive Drab",
+          "muestra": "#5a5a3b",
+          "sku": "YF09GB",
+          "precio": 16000,
+          "existencias": 0,
+          "fotos": ["fotos/yukon/highliner-flask-9oz/yf09gb-1.webp", "fotos/yukon/highliner-flask-9oz/yf09gb-2.webp"]
+        },
+        {
+          "color": "Negro con cobre PVD",
+          "muestra": "#2b2420",
+          "sku": "YF09BLKC-PVD",
+          "precio": 16000,
+          "existencias": 0,
           "fotos": [
-            "fotos/yukon/highliner-flask-9oz/yf09blk-1.webp",
-            "fotos/yukon/highliner-flask-9oz/yf09blk-2.webp",
-            "fotos/yukon/highliner-flask-9oz/yf09blk-3.webp",
-            "fotos/yukon/highliner-flask-9oz/yf09blk-4.webp"
+            "fotos/yukon/highliner-flask-9oz/yf09blkcpvd-1.webp"
           ]
         }
       ]
@@ -1785,28 +1845,46 @@ window.GAME_CATALOGO = {
           "precio": 26000,
           "existencias": 4,
           "fotos": [
-            "fotos/yukon/surge-32oz/ysb32wht-1.webp",
-            "fotos/yukon/surge-32oz/ysb32wht-2.webp",
-            "fotos/yukon/surge-32oz/ysb32wht-3.webp"
+            "fotos/yukon/surge-32oz/ysb32wht-1.webp"
           ]
         },
         {
-          "color": "Neon Splatter o Navy",
+          "color": "Neon Splatter",
+          "muestra": "#f4f1ea",
           "sku": "YSB32NS",
           "precio": 26000,
-          "existencias": 4,
+          "existencias": null,
+          "fotos": ["fotos/yukon/surge-32oz/ysb32ns-1.webp", "fotos/yukon/surge-32oz/ysb32ns-2.webp"]
+        },
+        {
+          "color": "Navy",
+          "muestra": "#22304f",
+          "sku": "YSB32NB",
+          "precio": 26000,
+          "existencias": null,
           "fotos": [
-            "fotos/yukon/surge-32oz/ysb32ns-1.webp",
-            "fotos/yukon/surge-32oz/ysb32ns-2.webp",
-            "fotos/yukon/surge-32oz/ysb32ns-3.webp"
+            "fotos/yukon/surge-32oz/ysb32nb-1.webp"
           ]
         },
         {
-          "color": "Colores surtidos",
+          "color": "UV Black Leopard",
+          "muestra": "#3a3536",
           "sku": "YSB32UVBL",
           "precio": 26000,
-          "existencias": 1,
-          "fotos": []
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/surge-32oz/ysb32uvbl-1.webp"
+          ]
+        },
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "YSB32BLK",
+          "precio": 26000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/surge-32oz/ysb32blk-1.webp"
+          ]
         }
       ]
     },
@@ -1823,14 +1901,33 @@ window.GAME_CATALOGO = {
       ],
       "variantes": [
         {
-          "color": "Dorado, blanco o Shocking Pink",
+          "color": "Dorado",
+          "muestra": "#d4a937",
           "sku": "YWB24GOLD",
           "precio": 22000,
-          "existencias": 3,
+          "existencias": null,
           "fotos": [
-            "fotos/yukon/botella-24oz/ywb24gold-1.webp",
-            "fotos/yukon/botella-24oz/ywb24gold-2.webp",
-            "fotos/yukon/botella-24oz/ywb24gold-3.webp"
+            "fotos/yukon/botella-24oz/ywb24gold-1.webp"
+          ]
+        },
+        {
+          "color": "Blanco",
+          "muestra": "#f1f0ec",
+          "sku": "YWB24WHT",
+          "precio": 22000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/botella-24oz/ywb24wht-1.webp"
+          ]
+        },
+        {
+          "color": "Shocking Pink",
+          "muestra": "#e0368a",
+          "sku": "YWB24SP",
+          "precio": 22000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/botella-24oz/ywb24sp-1.webp"
           ]
         },
         {
@@ -1859,7 +1956,7 @@ window.GAME_CATALOGO = {
       ],
       "variantes": [
         {
-          "color": "Azul marino",
+          "color": "Navy",
           "muestra": "#22304f",
           "sku": "YKB16NB",
           "precio": 16000,
@@ -1867,9 +1964,7 @@ window.GAME_CATALOGO = {
           "fotos": [
             "fotos/yukon/botella-ninos-16oz/ykb16nb-1.webp",
             "fotos/yukon/botella-ninos-16oz/ykb16nb-2.webp",
-            "fotos/yukon/botella-ninos-16oz/ykb16nb-3.webp",
-            "fotos/yukon/botella-ninos-16oz/ykb16nb-4.webp",
-            "fotos/yukon/botella-ninos-16oz/ykb16nb-5.webp"
+            "fotos/yukon/botella-ninos-16oz/ykb16nb-3.webp"
           ]
         }
       ]
@@ -1883,20 +1978,43 @@ window.GAME_CATALOGO = {
       "modelo": "Yukon Lunch Box Cooler",
       "subtitulo": "Lonchera térmica para 8 latas",
       "detalles": [
-        ["Capacidad", "8 latas"],
-        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
+        ["Capacidad", "8 latas"]
       ],
       "variantes": [
         {
-          "color": "Olive Drab/Earth, gris/negro o Navy",
+          "color": "Olive Drab / Earth",
+          "muestra": "#6b6847",
           "sku": "MGDYC84",
           "precio": 27000,
-          "existencias": 2,
+          "existencias": null,
           "fotos": [
             "fotos/yukon/lunch-box-cooler/mgdyc84-1.webp",
             "fotos/yukon/lunch-box-cooler/mgdyc84-2.webp",
             "fotos/yukon/lunch-box-cooler/mgdyc84-3.webp",
             "fotos/yukon/lunch-box-cooler/mgdyc84-4.webp"
+          ]
+        },
+        {
+          "color": "Gris / negro",
+          "muestra": "#6b6b6b",
+          "sku": "MGDYC83",
+          "precio": 27000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/lunch-box-cooler/mgdyc83-1.webp"
+          ]
+        },
+        {
+          "color": "Navy",
+          "muestra": "#22304f",
+          "sku": "MGDYC85",
+          "precio": 27000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/lunch-box-cooler/mgdyc85-1.webp",
+            "fotos/yukon/lunch-box-cooler/mgdyc85-2.webp",
+            "fotos/yukon/lunch-box-cooler/mgdyc85-3.webp",
+            "fotos/yukon/lunch-box-cooler/mgdyc85-4.webp"
           ]
         }
       ]
@@ -1947,13 +2065,7 @@ window.GAME_CATALOGO = {
           "sku": "MGYRHC2005",
           "precio": 135600,
           "existencias": 0,
-          "fotos": [
-            "fotos/yukon/cooler-bucket-20/mgyrhc2005-1.webp",
-            "fotos/yukon/cooler-bucket-20/mgyrhc2005-2.webp",
-            "fotos/yukon/cooler-bucket-20/mgyrhc2005-3.webp",
-            "fotos/yukon/cooler-bucket-20/mgyrhc2005-4.webp",
-            "fotos/yukon/cooler-bucket-20/mgyrhc2005-5.webp"
-          ]
+          "fotos": ["fotos/yukon/cooler-bucket-20/mgyrhc2005-1.webp", "fotos/yukon/cooler-bucket-20/mgyrhc2005-2.webp"]
         }
       ]
     },
@@ -2015,11 +2127,7 @@ window.GAME_CATALOGO = {
           "precio": 60000,
           "existencias": 0,
           "fotos": [
-            "fotos/yukon/overwatch-sling/mg5032tt-1.webp",
-            "fotos/yukon/overwatch-sling/mg5032tt-2.webp",
-            "fotos/yukon/overwatch-sling/mg5032tt-3.webp",
-            "fotos/yukon/overwatch-sling/mg5032tt-4.webp",
-            "fotos/yukon/overwatch-sling/mg5032tt-5.webp"
+            "fotos/yukon/overwatch-sling/mg5032tt-1.webp"
           ]
         }
       ]
@@ -2032,19 +2140,33 @@ window.GAME_CATALOGO = {
       "categoria": "sillas",
       "modelo": "Yukon Folding Camp Chair",
       "subtitulo": "Silla plegable para acampar",
-      "detalles": [
-        ["Colores", "Te confirmamos los colores disponibles por WhatsApp"]
-      ],
       "variantes": [
         {
-          "color": "Azul/gris o Vintage Camo",
+          "color": "Azul / gris",
+          "muestra": "#3e6aa8",
           "sku": "YCC8104BG",
           "precio": 40000,
           "existencias": 0,
           "fotos": [
             "fotos/yukon/camp-chair/ycc8104bg-1.webp",
             "fotos/yukon/camp-chair/ycc8104bg-2.webp",
-            "fotos/yukon/camp-chair/ycc8104bg-3.webp"
+            "fotos/yukon/camp-chair/ycc8104bg-3.webp",
+            "fotos/yukon/camp-chair/ycc8104bg-4.webp",
+            "fotos/yukon/camp-chair/ycc8104bg-5.webp"
+          ]
+        },
+        {
+          "color": "Vintage Camo",
+          "muestra": "#6f6a4e",
+          "sku": "YCC8103VC",
+          "precio": 40000,
+          "existencias": 0,
+          "fotos": [
+            "fotos/yukon/camp-chair/ycc8103vc-1.webp",
+            "fotos/yukon/camp-chair/ycc8103vc-2.webp",
+            "fotos/yukon/camp-chair/ycc8103vc-3.webp",
+            "fotos/yukon/camp-chair/ycc8103vc-4.webp",
+            "fotos/yukon/camp-chair/ycc8103vc-5.webp"
           ]
         }
       ]
@@ -2093,8 +2215,7 @@ window.GAME_CATALOGO = {
             "fotos/yukon/pour-over/ypc23drb-1.webp",
             "fotos/yukon/pour-over/ypc23drb-2.webp",
             "fotos/yukon/pour-over/ypc23drb-3.webp",
-            "fotos/yukon/pour-over/ypc23drb-4.webp",
-            "fotos/yukon/pour-over/ypc23drb-5.webp"
+            "fotos/yukon/pour-over/ypc23drb-4.webp"
           ]
         }
       ]
@@ -2117,12 +2238,12 @@ window.GAME_CATALOGO = {
       ]
     },
 
-    // ---------- Yukon Neck Gaiter Aztec ----------
+    // ---------- Yukon Neck Gaiter ----------
     {
       "id": "yukon-neck-gaiter",
       "marca": "yukon",
       "categoria": "proteccion",
-      "modelo": "Yukon Neck Gaiter Aztec",
+      "modelo": "Yukon Neck Gaiter",
       "subtitulo": "Cuello multiuso con protección solar SPF 50",
       "detalles": [
         ["Protección", "SPF 50"],
@@ -2131,9 +2252,10 @@ window.GAME_CATALOGO = {
       "variantes": [
         {
           "color": "Aztec",
+          "muestra": "#a0473a",
           "sku": "MGYNG816",
           "precio": 6000,
-          "existencias": 3,
+          "existencias": null,
           "fotos": [
             "fotos/yukon/neck-gaiter/mgyng816-1.webp",
             "fotos/yukon/neck-gaiter/mgyng816-2.webp",
@@ -2141,6 +2263,27 @@ window.GAME_CATALOGO = {
             "fotos/yukon/neck-gaiter/mgyng816-4.webp",
             "fotos/yukon/neck-gaiter/mgyng816-5.webp"
           ]
+        },
+        {
+          "color": "Olive Drab",
+          "muestra": "#5a5a3b",
+          "sku": "MGYNG813",
+          "precio": 6000,
+          "existencias": null,
+          "fotos": [
+            "fotos/yukon/neck-gaiter/mgyng813-1.webp",
+            "fotos/yukon/neck-gaiter/mgyng813-2.webp",
+            "fotos/yukon/neck-gaiter/mgyng813-3.webp",
+            "fotos/yukon/neck-gaiter/mgyng813-4.webp",
+            "fotos/yukon/neck-gaiter/mgyng813-5.webp"
+          ]
+        },
+        {
+          "color": "Otro diseño",
+          "sku": "MGYNG820",
+          "precio": 6000,
+          "existencias": 1,
+          "fotos": []
         }
       ]
     },
@@ -2187,9 +2330,7 @@ window.GAME_CATALOGO = {
           "fotos": [
             "fotos/yukon/dog-bowl-64oz/mg64dbdrb-1.webp",
             "fotos/yukon/dog-bowl-64oz/mg64dbdrb-2.webp",
-            "fotos/yukon/dog-bowl-64oz/mg64dbdrb-3.webp",
-            "fotos/yukon/dog-bowl-64oz/mg64dbdrb-4.webp",
-            "fotos/yukon/dog-bowl-64oz/mg64dbdrb-5.webp"
+            "fotos/yukon/dog-bowl-64oz/mg64dbdrb-3.webp"
           ]
         }
       ]
@@ -2211,9 +2352,7 @@ window.GAME_CATALOGO = {
           "precio": 6400,
           "existencias": 1,
           "fotos": [
-            "fotos/yukon/repuestos-vasos/mgth201-1.webp",
-            "fotos/yukon/repuestos-vasos/mgth201-2.webp",
-            "fotos/yukon/repuestos-vasos/mgth201-3.webp"
+            "fotos/yukon/repuestos-vasos/mgth201-1.webp"
           ]
         },
         {
@@ -2224,9 +2363,7 @@ window.GAME_CATALOGO = {
           "precio": 6400,
           "existencias": 2,
           "fotos": [
-            "fotos/yukon/repuestos-vasos/mgth301-1.webp",
-            "fotos/yukon/repuestos-vasos/mgth301-2.webp",
-            "fotos/yukon/repuestos-vasos/mgth301-3.webp"
+            "fotos/yukon/repuestos-vasos/mgth301-1.webp"
           ]
         },
         {
@@ -2237,9 +2374,7 @@ window.GAME_CATALOGO = {
           "precio": 6400,
           "existencias": 3,
           "fotos": [
-            "fotos/yukon/repuestos-vasos/mgl2001sm-1.webp",
-            "fotos/yukon/repuestos-vasos/mgl2001sm-2.webp",
-            "fotos/yukon/repuestos-vasos/mgl2001sm-3.webp"
+            "fotos/yukon/repuestos-vasos/mgl2001sm-1.webp"
           ]
         },
         {
@@ -2253,9 +2388,7 @@ window.GAME_CATALOGO = {
             ["Compatible con", "Coffee Mug 16 oz, Tumbler 30 oz y Double Pint 32 oz"]
           ],
           "fotos": [
-            "fotos/yukon/repuestos-vasos/mgl3001sm-1.webp",
-            "fotos/yukon/repuestos-vasos/mgl3001sm-2.webp",
-            "fotos/yukon/repuestos-vasos/mgl3001sm-3.webp"
+            "fotos/yukon/repuestos-vasos/mgl3001sm-1.webp"
           ]
         }
       ]
@@ -2270,7 +2403,7 @@ window.GAME_CATALOGO = {
       "subtitulo": "Para limpiar botellas y pajillas",
       "variantes": [
         {
-          "color": "Azul / Gris",
+          "color": "Azul / gris",
           "muestra": "#5b7a99",
           "sku": "YBS12BG",
           "precio": 5950,
