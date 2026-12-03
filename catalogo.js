@@ -42,7 +42,8 @@ window.GAME_CATALOGO = {
   marcas: [
     { "id": "thule", "nombre": "Thule", "logo": "marca/thule.webp" },
     { "id": "yukon", "nombre": "Yukon Outfitters", "logo": "marca/yukon.webp" },
-    { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" }
+    { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" },
+    { "id": "pioneer", "nombre": "Pioneer", "logo": "" }
   ],
 
   categorias: [
@@ -57,7 +58,8 @@ window.GAME_CATALOGO = {
     { "id": "cajas", "nombre": "Cajas tácticas" },
     { "id": "overland", "nombre": "Techo y vehículo" },
     { "id": "proteccion", "nombre": "Protección solar" },
-    { "id": "accesorios", "nombre": "Accesorios" }
+    { "id": "accesorios", "nombre": "Accesorios" },
+    { "id": "parlantes", "nombre": "Parlantes" }
   ],
 
   productos: [
@@ -3279,5 +3281,30 @@ window.GAME_CATALOGO = {
       ]
     }
 
+    /* =====================  PIONEER · PARLANTES  =====================
+       Audio para el carro. Foto tomada de la caja en tienda. */
+    ,{
+      "id": "pioneer-ts-f1034r",
+      "marca": "pioneer",
+      "categoria": "parlantes",
+      "modelo": "Pioneer TS-F1034R",
+      "subtitulo": "Parlantes de 4\" (10 cm) de 2 vías para el carro",
+      "detalles": [
+        ["Tamaño", "4\" (10 cm)"],
+        ["Tipo", "Coaxial de 2 vías"],
+        ["Potencia máxima", "150 W"],
+        ["Contenido", "Par de parlantes"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "TS-F1034R",
+          "precio": 22500,
+          "existencias": 20,
+          "fotos": ["fotos/pioneer/ts-f1034r/ts-f1034r-1.webp"]
+        }
+      ]
+    }
   ]
 };
