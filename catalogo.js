@@ -43,7 +43,8 @@ window.GAME_CATALOGO = {
     { "id": "thule", "nombre": "Thule", "logo": "marca/thule.webp" },
     { "id": "yukon", "nombre": "Yukon Outfitters", "logo": "marca/yukon.webp" },
     { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" },
-    { "id": "pioneer", "nombre": "Pioneer", "logo": "" }
+    { "id": "pioneer", "nombre": "Pioneer", "logo": "" },
+    { "id": "focal", "nombre": "Focal", "logo": "" }
   ],
 
   categorias: [
@@ -3282,7 +3283,7 @@ window.GAME_CATALOGO = {
     }
 
     /* =====================  PIONEER · PARLANTES  =====================
-       Audio para el carro. Foto tomada de la caja en tienda. */
+       Audio para el carro. */
     ,{
       "id": "pioneer-ts-f1034r",
       "marca": "pioneer",
@@ -3302,7 +3303,58 @@ window.GAME_CATALOGO = {
           "sku": "TS-F1034R",
           "precio": 22500,
           "existencias": 20,
-          "fotos": ["fotos/pioneer/ts-f1034r/ts-f1034r-1.webp"]
+          "fotos": []
+        }
+      ]
+    }
+
+    /* =====================  FOCAL · PARLANTES  =====================
+       Fotos oficiales de focal.com (fotos/focal/). */
+    ,{
+      "id": "focal-acx-100",
+      "marca": "focal",
+      "categoria": "parlantes",
+      "modelo": "Focal Auditor ACX 100",
+      "subtitulo": "Kit coaxial de 2 vías de 4\" (100 mm)",
+      "detalles": [
+        ["Diámetro del woofer", "100 mm (4\")"],
+        ["Tipo", "Coaxial de 2 vías"],
+        ["Potencia máxima", "60 W"],
+        ["Tweeter", "Domo invertido"],
+        ["Canasta", "Acero"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "ACX100",
+          "precio": null,
+          "existencias": 2,
+          "fotos": ["fotos/focal/acx-100/acx-100-1.webp", "fotos/focal/acx-100/acx-100-2.webp", "fotos/focal/acx-100/acx-100-3.webp"]
+        }
+      ]
+    }
+    ,{
+      "id": "focal-ase-130",
+      "marca": "focal",
+      "categoria": "parlantes",
+      "modelo": "Focal Auditor ASE 130",
+      "subtitulo": "Kit de componentes de 2 vías de 5.25\" (130 mm)",
+      "detalles": [
+        ["Diámetro del woofer", "130 mm (5.25\")"],
+        ["Tipo", "Componentes separados de 2 vías (woofers, tweeters y crossover)"],
+        ["Potencia máxima", "100 W"],
+        ["Tweeter", "Domo invertido"],
+        ["Canasta", "Acero"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "FCL-ASE130",
+          "precio": 75000,
+          "existencias": 3,
+          "fotos": ["fotos/focal/ase-130/ase-130-1.webp", "fotos/focal/ase-130/ase-130-2.webp", "fotos/focal/ase-130/ase-130-3.webp"]
         }
       ]
     }
