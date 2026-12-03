@@ -80,7 +80,7 @@ h1{font:900 clamp(38px,8vw,64px)/1.02 var(--serif);letter-spacing:-.02em;margin:
     <li><p><strong>Te confirmamos disponibilidad y envío</strong><span>Revisamos el inventario y te decimos el costo del envío por Correos de Costa Rica.</span></p></li>
     <li><p><strong>Coordinamos el pago y la entrega</strong><span>Te lo enviamos o lo retirás en Parabrisas Joan, 1 km al norte del Hospital San Carlos.</span></p></li>
   </ol>
-  <p class="legal">Esta cotización no es una compra ni una reserva. GAMÉ es la tienda en línea de Parabrisas Joan, distribuidor oficial Thule.</p>
+  <p class="legal" id="legal">Esta cotización no es una compra. GAMÉ es la tienda en línea de Parabrisas Joan, distribuidor oficial Thule.</p>
 </main>
 <script>
 (function () {
@@ -114,6 +114,10 @@ h1{font:900 clamp(38px,8vw,64px)/1.02 var(--serif);letter-spacing:-.02em;margin:
   }).join('');
   $('total').textContent = d.total ? fmt(d.total) + (d.ask ? ' +' : '') : 'A consultar';
   $('ent').textContent = 'Entrega: ' + (d.entrega || '');
+  if (d.apartado_hasta) {
+    var h = ''; try { h = new Date(d.apartado_hasta).toLocaleTimeString('es-CR', { timeZone: 'America/Costa_Rica', hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+    if (h) $('ent').textContent += ' · Tus unidades quedan apartadas hasta las ' + h + '.';
+  }
 
   /* Meta Pixel: Lead (cotización), una sola vez por número de cotización.
      La compra (Purchase) se envía después, cuando GAMÉ la confirma en el panel. */

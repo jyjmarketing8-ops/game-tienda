@@ -31,6 +31,8 @@ function armarCorreo(ped, sitio) {
   const items = Array.isArray(ped.items) ? ped.items : [];
   const unidades = items.reduce((a, it) => a + (Number(it.cantidad) || 0), 0);
   const fecha = new Date(ped.creado).toLocaleString('es-CR', { timeZone: 'America/Costa_Rica', dateStyle: 'medium', timeStyle: 'short' });
+  const hasta = ped.apartado_hasta ? new Date(ped.apartado_hasta).toLocaleTimeString('es-CR', { timeZone: 'America/Costa_Rica', hour: 'numeric', minute: '2-digit' }) : '';
+  const apartado = hasta ? `Stock apartado hasta las ${hasta}. Si no la marcás como vendida antes, esas unidades se liberan para otros clientes.` : '';
   const filas = items.map(it => {
     const det = [it.version, it.color].filter(Boolean).join(' · ');
     const sub = it.precio ? colones(it.precio * it.cantidad) : 'Por confirmar';
@@ -47,12 +49,13 @@ function armarCorreo(ped, sitio) {
       ${filas}
       <tr><td colspan="2" style="padding-top:10px"><b>Total</b></td><td style="padding-top:10px;text-align:right"><b>${colones(ped.total)}</b></td></tr>
     </table>
+    ${apartado ? `<p style="margin:16px 0 0;padding:10px 12px;background:#fff6e0;border-radius:8px;color:#8a5a00">${esc(apartado)}</p>` : ''}
     <p style="margin:20px 0 0;color:#444">El cliente fue enviado a WhatsApp con este mismo número de cotización.
     Cuando cierres la venta, marcala como vendida en el panel${sitio ? `: <a href="${esc(sitio)}/admin">${esc(sitio)}/admin</a>` : '.'}</p>
   </div>`;
   const texto = [`Nueva cotización ${ped.numero}`, fecha + (ped.entrega ? ' · ' + ped.entrega : ''), '',
     ...items.map(it => `${it.cantidad} × ${it.nombre}${[it.version, it.color].filter(Boolean).length ? ' (' + [it.version, it.color].filter(Boolean).join(', ') + ')' : ''} — ${it.precio ? colones(it.precio * it.cantidad) : 'Por confirmar'}`),
-    '', 'Total: ' + colones(ped.total)].join('\n');
+    '', 'Total: ' + colones(ped.total)].concat(apartado ? ['', apartado] : []).join('\n');
   return { asunto: `Nueva cotización ${ped.numero} · ${colones(ped.total)}`, html, texto };
 }
 

@@ -9,6 +9,7 @@ catalogo.js         catálogo de respaldo (se usa mientras no haya base de datos
 datos.js, pixel.js  funciones internas (no hace falta tocarlas)
 api/compra.js       envía las ventas confirmadas a Meta (corre en Vercel)
 supabase/schema.sql base de datos: se pega una vez en Supabase
+supabase/apartados.sql apartado de stock 2 horas (se ejecuta después de schema.sql)
 fotos/, marca/      fotos de productos y logo
 vercel.json         configuración de Vercel
 ```
@@ -149,3 +150,13 @@ Cada vez que un cliente toca **Enviar cotización por WhatsApp**, llega un corre
 - Las fotos van en `fotos/yukon/…` y `fotos/kop/…`; después se asignan a cada color desde el panel.
 - Vista previa sin tocar la base de datos: `tusitio.com/?vista=archivo`.
 
+
+## Apartado de stock (2 horas)
+
+Cuando un cliente envía su cotización, las unidades que pidió quedan **apartadas 2 horas**: la tienda deja de ofrecerlas a otros clientes (se ven como “Apartado”) y la base de datos rechaza cotizaciones que superen lo libre. Si en ese tiempo no se toca **Marcar vendido**, se liberan solas; no hace falta ningún proceso programado.
+
+- Las existencias reales solo bajan al marcar vendido, igual que antes.
+- En **Pedidos**, cada cotización muestra hasta qué hora tiene el stock apartado y un botón **Liberar ahora**. Cancelar la cotización también lo libera.
+- En **Precios y stock** se ve cuántas unidades de cada color están apartadas.
+- Los productos con disponibilidad “por confirmar” (existencias vacías) no se apartan.
+- Se instala ejecutando `supabase/apartados.sql` en el SQL Editor de Supabase (después de `schema.sql`). Para cambiar las 2 horas, editá `interval '2 hours'` en ese archivo.

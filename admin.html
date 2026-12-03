@@ -123,6 +123,7 @@ details.more[open]>summary{margin-bottom:12px}
 .tbl .pct{width:70px}
 .stk{display:inline-flex;align-items:center;gap:4px}
 .stk button{width:32px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:17px}
+.apt{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff6e0;color:var(--amber);font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.apt.off{background:var(--soft-bg);color:var(--soft)}
 .b-out{color:var(--red);font-weight:700;font-size:12px}.b-low{color:var(--amber);font-weight:700;font-size:12px}.b-ask{color:var(--soft);font-size:12px}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:12px max(3vw,14px) calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(0,0,0,.3)}
 .savebar span{margin-right:auto;font-weight:700}
@@ -187,6 +188,15 @@ const $ = id => document.getElementById(id), app = $('app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => { n = Number(n); return n > 0 ? '₡' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '—'; };
 const fecha = d => d ? new Date(d).toLocaleString('es-CR', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const hora = d => d ? new Date(d).toLocaleTimeString('es-CR', { hour: 'numeric', minute: '2-digit' }) : '';
+/* Estado del apartado de 2 horas de una cotización */
+function apartadoHtml(o) {
+  if (o.estado !== 'cotizacion' || !o.apartado_hasta) return '';
+  const ms = new Date(o.apartado_hasta) - Date.now();
+  if (ms <= 0) return `<p class="apt off">Apartado vencido a las ${esc(hora(o.apartado_hasta))}: las unidades ya están libres para otros clientes. Si vendés esta cotización, el sistema revisa que todavía haya stock.</p>`;
+  const min = Math.ceil(ms / 60000), resta = min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`;
+  return `<p class="apt">Stock apartado hasta las <strong>${esc(hora(o.apartado_hasta))}</strong> (quedan ${resta}). Si no la marcás vendida antes, se libera sola. <button type="button" class="btn ghost sm" data-act="liberar" data-id="${o.id}">Liberar ahora</button></p>`;
+}
 const isImg = s => !/\.(mp4|webm|mov)(\?|$)/i.test(String(s));
 const clone = o => JSON.parse(JSON.stringify(o));
 const S = { tab: 'inicio', pend: [], pq: '', fPend: false, aj: null, ajDirty: false, prods: [], cats: [], marcas: [], fMarca: '', pedidos: [], fPed: 'cotizacion', q: '', fInv: 'todos', dirty: new Map(), edit: null, sell: null };
@@ -232,12 +242,14 @@ async function rpc(fn, args) { return DB.rpc(fn, args, { token: await token() })
 
 /* ---------- Datos ---------- */
 async function loadCatalog() {
-  const [cats, prods, marcas] = await Promise.all([
+  const [cats, prods, marcas, apart] = await Promise.all([
     api('categorias?select=*&order=orden,nombre'),
     api('productos?select=*,variantes(*)&order=orden,modelo'),
-    api('marcas?select=*&order=orden,nombre')
+    api('marcas?select=*&order=orden,nombre'),
+    rpc('stock_apartado', {}).catch(() => [])
   ]);
   S.cats = cats || []; S.marcas = marcas || [];
+  S.apart = new Map((apart || []).map(a => [a.variante_id, a]));
   S.prods = (prods || []).map(p => Object.assign(p, { variantes: (p.variantes || []).sort((a, b) => (a.orden - b.orden) || (a.id - b.id)) }));
 }
 async function loadPend() {
@@ -395,7 +407,7 @@ async function ajSave(btn) {
 function renderPedidos() {
   const F = [['cotizacion', 'Cotizaciones'], ['vendido', 'Vendidos'], ['cancelado', 'Cancelados'], ['todos', 'Todos']];
   const list = S.pedidos;
-  app.innerHTML = `<h1>Pedidos</h1><p class="sub">Las cotizaciones llegan desde el carrito. Cuando el cliente paga, tocá <strong>Marcar vendido</strong>: se descuenta el inventario y se envía la compra (Purchase) a Meta.</p>
+  app.innerHTML = `<h1>Pedidos</h1><p class="sub">Las cotizaciones llegan desde el carrito. Cuando el cliente paga, tocá <strong>Marcar vendido</strong>: se descuenta el inventario y se envía la compra (Purchase) a Meta. Cada cotización aparta sus unidades por 2 horas; si no la marcás vendida en ese tiempo, se liberan solas.</p>
   <div class="filters">${F.map(([id, t]) => `<button type="button" data-fped="${id}" aria-pressed="${S.fPed === id}">${t}</button>`).join('')}<span class="spacer"></span><button type="button" class="btn ghost sm" data-act="reload-ped">Actualizar</button></div>
   <div class="orders">${list.length ? list.map(orderHtml).join('') : `<div class="panel muted">No hay pedidos en esta lista.</div>`}</div>`;
 }
@@ -408,7 +420,7 @@ function orderHtml(o) {
     acts = sell ? `<div class="sell"><h3>Confirmar venta de ${esc(o.numero)}</h3>
         <label class="f">Monto final cobrado (₡), sin envío<input type="number" min="0" step="1" id="sellTotal" value="${esc(sell.total)}"></label>
         <p class="muted">Se descuenta del inventario lo que trae la cotización. ${ras.consent ? 'Se enviará Purchase a Meta con este monto.' : 'Este cliente no aceptó la medición de Meta: la venta se registra, pero no se envía a Meta.'}</p>
-        ${sell.faltan ? `<div class="msg warn"><strong>No alcanza el inventario registrado:</strong><br>${sell.faltan.map(f => `${esc(f.nombre)}${f.color ? ' · ' + esc(f.color) : ''}: pedidas ${f.pedidas}, en inventario ${f.disponibles}`).join('<br>')}<br>Si sí tenés las unidades, podés vender igual y el inventario queda en 0.</div>` : ''}
+        ${sell.faltan ? `<div class="msg warn"><strong>No alcanza el inventario registrado:</strong><br>${sell.faltan.map(f => `${esc(f.nombre)}${f.color ? ' · ' + esc(f.color) : ''}: pedidas ${f.pedidas}, disponibles ${f.disponibles}${f.apartadas ? ` (hay ${f.existencias} en inventario, pero ${f.apartadas === 1 ? 'una está apartada' : f.apartadas + ' están apartadas'} por otra cotización vigente)` : ''}`).join('<br>')}<br>Si sí tenés las unidades, podés vender igual y el inventario queda en 0.</div>` : ''}
         <div class="row"><button type="button" class="btn ok" data-act="sell-ok" data-id="${o.id}">${sell.faltan ? 'Vender igual' : 'Confirmar venta'}</button><button type="button" class="btn ghost" data-act="sell-cancel">Volver</button></div>
         <p class="err" role="alert">${esc(sell.err || '')}</p></div>`
       : `<div class="row"><button type="button" class="btn ok" data-act="sell" data-id="${o.id}">Marcar vendido</button><button type="button" class="btn danger sm" data-act="cancel-ped" data-id="${o.id}">Cancelar cotización</button></div>`;
@@ -421,6 +433,7 @@ function orderHtml(o) {
     <ul class="oi">${items.map(i => `<li><span>${esc(i.cantidad)} × ${esc(i.nombre)}${i.version ? ' ' + esc(i.version) : ''}${i.color ? ' · ' + esc(i.color) : ''}${i.sku ? ` <span class="muted">(cód. ${esc(i.sku)})</span>` : ''}${i.por_confirmar ? ' <span class="muted">· disponibilidad por confirmar</span>' : ''}${i.descuento ? ` <span class="muted">· -${esc(i.descuento)}%</span>` : ''}</span><b>${i.precio ? fmt(i.precio * i.cantidad) : 'A consultar'}</b></li>`).join('')}</ul>
     <div class="ot"><span>Total cotizado (${n} ${n === 1 ? 'artículo' : 'artículos'})</span><span>${fmt(o.total)}</span></div>
     <p class="muted">Medición de Meta: ${ras.consent ? 'aceptada por el cliente' : 'el cliente no la aceptó'}</p>
+    ${apartadoHtml(o)}
     ${acts}
   </article>`;
 }
@@ -477,7 +490,9 @@ function renderInventario() {
   <table class="tbl"><thead><tr><th></th><th>Producto</th><th>Código</th><th>Existencias</th><th>Precio ₡</th><th>Desc. %</th><th>Precio final</th><th>Visible</th></tr></thead>
   <tbody>${rows.map(({ p, v, d }) => {
     const ex = d.existencias, img = firstPhoto(p, v);
-    const badge = ex === null || ex === undefined ? '<span class="b-ask">Por confirmar</span>' : ex === 0 ? '<span class="b-out">Agotado</span>' : ex <= 1 ? '<span class="b-low">Última unidad</span>' : '';
+    const ap = S.apart && S.apart.get(v.id);
+    const badge = (ex === null || ex === undefined ? '<span class="b-ask">Por confirmar</span>' : ex === 0 ? '<span class="b-out">Agotado</span>' : ex <= 1 ? '<span class="b-low">Última unidad</span>' : '')
+      + (ap && ex > 0 ? ` <span class="b-low" title="Cotizaciones de menos de 2 horas. Se liberan solas si no se marcan vendidas.">${ap.cantidad} apartada${ap.cantidad === 1 ? '' : 's'} hasta ${esc(hora(ap.libera))}</span>` : '');
     return `<tr data-vid="${v.id}" class="${S.dirty.has(v.id) ? 'dirty' : ''}${!p.activo || !d.activo ? ' off' : ''}">
       <td>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="noimg"></span>'}</td>
       <td data-l="Producto"><div class="nm">${esc(v.modelo || p.modelo)}</div><div class="muted">${p.marca ? esc(brandName(p.marca)) + ' · ' : ''}${esc(varLabel(v))}${!p.activo ? ' · producto oculto' : ''}</div></td>
@@ -813,8 +828,12 @@ app.addEventListener('click', async e => {
       case 'sell': { const o = S.pedidos.find(x => x.id === Number(t.dataset.id)); S.sell = { id: o.id, total: o.total || '' }; renderPedidos(); const inp = $('sellTotal'); if (inp) inp.focus(); break; }
       case 'sell-cancel': S.sell = null; renderPedidos(); break;
       case 'sell-ok': await sellOrder(Number(t.dataset.id), t); break;
+      case 'liberar':
+        if (!confirm('¿Liberar el stock apartado por esta cotización? La cotización sigue abierta y la podés vender después si todavía hay stock.')) break;
+        await api(`pedidos?id=eq.${t.dataset.id}`, { method: 'PATCH', body: { apartado_hasta: new Date().toISOString() }, headers: { Prefer: 'return=minimal' } });
+        await loadPedidos(); renderPedidos(); toast('Stock liberado.'); break;
       case 'cancel-ped':
-        if (!confirm('¿Cancelar esta cotización? No cambia el inventario.')) break;
+        if (!confirm('¿Cancelar esta cotización? No cambia el inventario y libera lo que tenía apartado.')) break;
         await api(`pedidos?id=eq.${t.dataset.id}`, { method: 'PATCH', body: { estado: 'cancelado' }, headers: { Prefer: 'return=minimal' } });
         await loadPedidos(); renderPedidos(); toast('Cotización cancelada.'); break;
       case 'void':

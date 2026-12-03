@@ -715,6 +715,10 @@ const BASE_TITLE = document.title;
 /* ---------- Datos ---------- */
 const stockOf = v => (v.existencias === undefined || v.existencias === null || v.existencias === '') ? 'consultar' : (Number(v.existencias) > 0 ? 'disponible' : 'agotado');
 const notOut = v => stockOf(v) !== 'agotado';
+/* Sin unidades libres porque otro cliente las tiene apartadas (cotización de menos de 2 horas) */
+const isHeld = v => stockOf(v) === 'agotado' && v._apartadas > 0;
+const outTxt = v => isHeld(v) ? 'Apartado' : 'Agotado';
+const horaCR = t => { try { return new Date(t).toLocaleTimeString('es-CR', { timeZone: 'America/Costa_Rica', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
 const RANK = { disponible: 0, consultar: 1, agotado: 2 };
 const nameOf = (p, v) => (v && v.modelo) || p.modelo;
 const versionsOf = p => [...new Set(p.variantes.map(v => v.version || ''))].filter(Boolean);
@@ -764,6 +768,7 @@ function msgOrder(p, v) {
 function msgRestock(p, v) {
   let s = `¡Hola, GAMÉ! Vi que ${nameOf(p, v)}`;
   if (v.color) s += `, color ${v.color},`;
+  if (isHeld(v)) return s + ' está apartado por otro cliente. ¿Me avisan si se libera?';
   return s + ' está agotado. ¿Tienen fecha de reposición?';
 }
 
@@ -872,12 +877,12 @@ function cardInner(p) {
       return `<button type="button" class="cs${out ? ' off' : ''}" data-cv="${rep}" aria-pressed="${g.idx.includes(i)}" aria-label="${esc(lbl)}" title="${esc(lbl)}"><i${hex ? ` style="background:${hex}"` : ''}></i></button>`;
     }).join('')}</div>` : '';
   const cat = [multiBrand ? brandName(p.marca) : '', p.categoria ? catName(p.categoria) : '', vers.length > 1 ? vers.join(' · ') : ''].filter(Boolean).join(' · ');
-  return `<a class="card-link" href="#p-${p._key}" data-open tabindex="-1" aria-hidden="true"><div class="ph${imgs[1] ? ' has2' : ''}">${ph}${st === 'agotado' ? '<span class="tag out">Agotado</span>' : ''}${st !== 'agotado' && dOf(v) ? `<span class="tag sale">-${dOf(v)}%</span>` : ''}${p.demo ? '<span class="badge">Demostración</span>' : ''}</div></a>
+  return `<a class="card-link" href="#p-${p._key}" data-open tabindex="-1" aria-hidden="true"><div class="ph${imgs[1] ? ' has2' : ''}">${ph}${st === 'agotado' ? `<span class="tag out">${outTxt(v)}</span>` : ''}${st !== 'agotado' && dOf(v) ? `<span class="tag sale">-${dOf(v)}%</span>` : ''}${p.demo ? '<span class="badge">Demostración</span>' : ''}</div></a>
     <div class="meta">
       ${cat ? `<p class="c-cat">${esc(cat)}</p>` : ''}
       <h3><a href="#p-${p._key}" data-open>${esc(p.modelo)}</a></h3>
       ${sw}
-      <p class="c-sel">${v.color ? `${esc(v.color)} · ` : ''}<span class="s-${st}">${ST_TXT[st]}</span></p>
+      <p class="c-sel">${v.color ? `${esc(v.color)} · ` : ''}<span class="s-${st}">${st === 'agotado' ? outTxt(v) : ST_TXT[st]}</span></p>
       <p class="price">${priceHtml(v)}</p>
       ${ctaFor(p, v, true)}
     </div>`;
@@ -1069,6 +1074,7 @@ let cur = null, vi = 0, gi = 0, fromCat = false, savedY = 0;
 function statusLine(v) {
   const st = stockOf(v), c = v.color ? ` en ${esc(v.color)}` : '';
   if (st === 'disponible') return `<p class="p-st"><span class="dot"></span>Disponible${c}</p>`;
+  if (st === 'agotado' && isHeld(v)) { const h = v._libera ? horaCR(v._libera) : ''; return `<p class="p-st out"><span class="dot off"></span>Apartado${c} por otro cliente${h ? ` · se libera a las ${esc(h)} si no se confirma la compra` : ''}</p>`; }
   if (st === 'agotado') return `<p class="p-st out"><span class="dot off"></span>Agotado${c}</p>`;
   return '<p class="p-st ask-st"><span class="dot half"></span>Disponibilidad por confirmar</p>';
 }
@@ -1087,21 +1093,21 @@ function renderSheet() {
   const vers = versionsOf(p), ver = v.version || '';
   const verHtml = vers.length > 1 ? `<fieldset class="opts"><legend>Versión: <strong>${esc(ver)}</strong></legend><div class="sw-row">${vers.map(x => {
       const all = p.variantes.filter(y => (y.version || '') === x), out = all.every(y => stockOf(y) === 'agotado');
-      return `<button type="button" class="pill${out ? ' off' : ''}" data-ver="${esc(x)}" aria-pressed="${x === ver}">${esc(x)}${out ? ' <small>Agotado</small>' : ''}</button>`;
+      return `<button type="button" class="pill${out ? ' off' : ''}" data-ver="${esc(x)}" aria-pressed="${x === ver}">${esc(x)}${out ? ` <small>${all.some(isHeld) ? 'Apartado' : 'Agotado'}</small>` : ''}</button>`;
     }).join('')}</div></fieldset>` : '';
   const same = p.variantes.map((x, i) => [x, i]).filter(([x]) => (x.version || '') === ver);
   const anyImg = true;
-  const colHtml = (same.length > 1 || v.color) ? `<fieldset class="opts"><legend>Color: <strong>${esc(v.color || '—')}</strong>${st === 'agotado' ? ' <span class="out-txt">· Agotado</span>' : ''}</legend><div class="sw-row">${same.map(([x, i]) => {
+  const colHtml = (same.length > 1 || v.color) ? `<fieldset class="opts"><legend>Color: <strong>${esc(v.color || '—')}</strong>${st === 'agotado' ? ` <span class="out-txt">· ${outTxt(v)}</span>` : ''}</legend><div class="sw-row">${same.map(([x, i]) => {
       const out = stockOf(x) === 'agotado', im = firstImg(p, x);
       const hex = /^#[0-9a-f]{3,8}$/i.test(x.muestra || '') ? ` style="background:${x.muestra}"` : '';
-      const lbl = esc((x.color || 'Opción ' + (i + 1)) + (out ? ', agotado' : ''));
+      const lbl = esc((x.color || 'Opción ' + (i + 1)) + (out ? ', ' + outTxt(x).toLowerCase() : ''));
       return (im || anyImg)
         ? `<button type="button" class="psw${out ? ' off' : ''}" data-v="${i}" aria-pressed="${i === vi}" aria-label="${lbl}" title="${lbl}">${im ? `<img src="${esc(im)}" alt="" loading="lazy"><span class="cdot"${hex}></span>` : `<span class="bigdot"${hex}></span>`}</button>`
-        : `<button type="button" class="sw${out ? ' off' : ''}" data-v="${i}" aria-pressed="${i === vi}"><span class="sq"${hex}></span>${esc(x.color || 'Opción ' + (i + 1))}${out ? ' <small>Agotado</small>' : ''}</button>`;
+        : `<button type="button" class="sw${out ? ' off' : ''}" data-v="${i}" aria-pressed="${i === vi}"><span class="sq"${hex}></span>${esc(x.color || 'Opción ' + (i + 1))}${out ? ` <small>${outTxt(x)}</small>` : ''}</button>`;
     }).join('')}</div></fieldset>` : '';
 
   const price = fmt(finalOf(v));
-  const label = st === 'agotado' ? 'Consultar reposición' : 'Pedir por WhatsApp';
+  const label = st === 'agotado' ? (isHeld(v) ? 'Avisarme si se libera' : 'Consultar reposición') : 'Pedir por WhatsApp';
   const msg = st === 'agotado' ? msgRestock(p, v) : msgOrder(p, v);
   const cls = st === 'agotado' ? ' wa-out' : '';
   const max = GD.maximo(v), inCart = cartQty(p, v), room = Math.max(0, max - inCart);
@@ -1110,7 +1116,7 @@ function renderSheet() {
     <p class="buy-note" id="buyNote">${room ? left : `Ya tenés en el carrito todas las unidades disponibles (${inCart}).`}${inCart && room ? ` Ya tenés ${inCart} en el carrito.` : ''}</p>
     ${waNumber() ? `<a class="wa-link" href="${waLink(msg)}" target="_blank" rel="noopener" ${waAttrs(p, v, 'ficha')}>${ICON_CHAT}¿Preferís consultar antes? Escribinos por WhatsApp</a>` : ''}`;
   const cta = st !== 'agotado' ? buy : waNumber()
-    ? `<a class="btn wa${cls}" href="${waLink(msg)}" target="_blank" rel="noopener" ${waAttrs(p, v, 'ficha')}>${ICON_CHAT}${label}</a><p class="note">Se abre un chat de WhatsApp con GAMÉ para consultar la reposición.</p>`
+    ? `<a class="btn wa${cls}" href="${waLink(msg)}" target="_blank" rel="noopener" ${waAttrs(p, v, 'ficha')}>${ICON_CHAT}${label}</a><p class="note">${isHeld(v) ? 'Se abre un chat de WhatsApp con GAMÉ: te avisamos si el apartado vence sin compra.' : 'Se abre un chat de WhatsApp con GAMÉ para consultar la reposición.'}</p>`
     : `<button class="btn wa${cls}" type="button" disabled>${ICON_CHAT}${label}</button><div class="pending"><p><strong>Configuración pendiente:</strong> falta el número de WhatsApp en <code>config.js</code>. El botón se activa al agregarlo. Este es el mensaje que se enviará:</p><blockquote>${esc(msg)}</blockquote></div>`;
   const specs = detailsOf(p, v), sub = v.subtitulo || p.subtitulo;
   const secs = (Array.isArray(p.secciones) ? p.secciones : []).filter(s => s && (s.titulo || s.texto || s.lista));
@@ -1425,7 +1431,7 @@ function renderCart() {
     ${t.ask && t.total ? '<p class="cart-note">Más los artículos con precio a consultar.</p>' : ''}
     <button type="button" class="btn wa" id="sendQuote"${waNumber() ? '' : ' disabled'}>${ICON_CHAT}Enviar cotización por WhatsApp</button>
     <p class="cart-err" id="cartErr" role="alert"></p>
-    <p class="cart-note">${waNumber() ? 'Te abrimos WhatsApp con el detalle de tu pedido. Enviar la cotización no es una compra: te confirmamos disponibilidad, envío y forma de pago.' : 'Configuración pendiente: falta el número de WhatsApp en config.js.'}</p>`;
+    <p class="cart-note">${waNumber() ? 'Te abrimos WhatsApp con el detalle de tu pedido. Al enviarla, te apartamos las unidades por 2 horas mientras te confirmamos disponibilidad, envío y forma de pago. Enviar la cotización no es una compra.' : 'Configuración pendiente: falta el número de WhatsApp en config.js.'}</p>`;
 }
 function openCart() {
   cartLastFocus = document.activeElement;
@@ -1475,12 +1481,13 @@ async function sendQuote(btn) {
   if (!r || !r.ok) {
     (r && r.errores || []).forEach(x => {
       const l = lines.find(y => String(y.v._vid) === String(x.variante_id)); if (!l) return;
-      if (l.v.existencias !== null && l.v.existencias !== undefined) l.v.existencias = x.disponibles;
+      if (l.v.existencias !== null && l.v.existencias !== undefined) { l.v.existencias = x.disponibles; if (x.apartadas) l.v._apartadas = x.apartadas; }
     });
+    const held = (r && r.errores || []).some(x => x.apartadas > 0);
     cartNotes = [];
     if (w) try { w.close(); } catch (e) {}
     renderCart(); updateBadge();
-    const ce = $('cartErr'); if (ce) ce.textContent = 'El inventario cambió mientras armabas el pedido. Ajustamos tu carrito: revisalo y volvé a enviarlo.';
+    const ce = $('cartErr'); if (ce) ce.textContent = held ? 'Otro cliente acaba de apartar unidades de tu pedido. Ajustamos tu carrito a lo que queda libre: revisalo y volvé a enviarlo.' : 'El inventario cambió mientras armabas el pedido. Ajustamos tu carrito: revisalo y volvé a enviarlo.';
     return;
   }
   // Aviso por correo a la tienda (api/aviso.js). No frena al cliente si falla.
@@ -1488,7 +1495,7 @@ async function sendQuote(btn) {
   const link = waLink(cartMessage(r.numero, lines));
   try {
     sessionStorage.setItem('game-cotizacion', JSON.stringify({
-      numero: r.numero, guardada: !!r.guardada, entrega: ENTREGAS.find(x => x[0] === entrega)[1], total: t.total, ask: t.ask, num_items: t.n, wa: link, fecha: Date.now(),
+      numero: r.numero, guardada: !!r.guardada, apartado_hasta: r.apartado_hasta || null, entrega: ENTREGAS.find(x => x[0] === entrega)[1], total: t.total, ask: t.ask, num_items: t.n, wa: link, fecha: Date.now(),
       items: lines.map(({ p, v, it }) => ({ id: contentId(p, v), nombre: nameOf(p, v), version: v.version || '', color: v.color || '', sku: v.sku || '', cantidad: it.qty, precio: finalOf(v), foto: firstImg(p, v) || '', categoria: p.categoria ? catName(p.categoria) : '' }))
     }));
   } catch (e) {}
