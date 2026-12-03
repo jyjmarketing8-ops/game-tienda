@@ -1345,7 +1345,7 @@ window.GAME_CATALOGO = {
           "muestra": "#a98c45",
           "sku": "3204722",
           "precio": 169500,
-          "existencias": 0,
+          "existencias": 1,
           "detalles": [
             [
               "Peso",
@@ -1449,6 +1449,190 @@ window.GAME_CATALOGO = {
         }
       ]
     },
+    /* =====================  THULE · TECHO Y VEHÍCULO  =====================
+       Productos en tienda que no estaban en el Excel. Fotos de thule.com (fotos/thule-techo/). */
+
+    // ---------- Thule WingBar Evo ----------
+    {
+      "id": "thule-wingbar-evo",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule WingBar Evo",
+      "subtitulo": "Barras de techo aerodinámicas de aluminio",
+      "detalles": [
+        ["Material", "Aluminio"],
+        ["Largo", "Te confirmamos la medida para tu vehículo por WhatsApp"]
+      ],
+      "variantes": [
+        {
+          "color": "Plata",
+          "muestra": "#c9ccd0",
+          "sku": "711xxx",
+          "existencias": null,
+          "fotos": ["fotos/thule-techo/wingbar-evo/plata-1.webp", "fotos/thule-techo/wingbar-evo/plata-2.webp"]
+        },
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "711xxxb",
+          "existencias": null,
+          "fotos": ["fotos/thule-techo/wingbar-evo/negro-1.webp", "fotos/thule-techo/wingbar-evo/negro-2.webp"]
+        }
+      ]
+    },
+
+    // ---------- Thule Evo Flush Rail ----------
+    {
+      "id": "thule-evo-flush-rail",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule Evo Flush Rail",
+      "subtitulo": "Pies para barras Thule Evo en vehículos con rieles al ras del techo",
+      "detalles": [
+        ["Código Thule", "710600"]
+      ],
+      "variantes": [
+        {
+          "sku": "710600",
+          "existencias": null,
+          "fotos": ["fotos/thule-techo/evo-flush-rail/710600-1.webp", "fotos/thule-techo/evo-flush-rail/710600-2.webp"]
+        }
+      ]
+    },
+
+    // ---------- Thule Evo Clamp ----------
+    {
+      "id": "thule-evo-clamp",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule Evo Clamp",
+      "subtitulo": "Pies para barras Thule Evo en vehículos sin puntos de fijación en el techo",
+      "detalles": [
+        ["Código Thule", "710500"]
+      ],
+      "variantes": [
+        {
+          "sku": "710500",
+          "existencias": null,
+          "fotos": ["fotos/thule-techo/evo-clamp/710500-1.webp", "fotos/thule-techo/evo-clamp/710500-2.webp"]
+        }
+      ]
+    },
+
+    // ---------- Thule Oversize Rail Foot ----------
+    {
+      "id": "thule-oversize-rail-foot",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule Oversize Rail Foot",
+      "subtitulo": "Pies para vehículos con rieles elevados grandes o de forma irregular",
+      "detalles": [
+        ["Código Thule", "710800"]
+      ],
+      "variantes": [
+        {
+          "sku": "710800",
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/oversize-rail-foot/710800-1.webp",
+            "fotos/thule-techo/oversize-rail-foot/710800-2.webp",
+            "fotos/thule-techo/oversize-rail-foot/710800-3.webp"
+          ]
+        }
+      ]
+    },
+
+    // ---------- Thule Rain Gutter Low 9512 ----------
+    {
+      "id": "thule-rain-gutter-9512",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule Rain Gutter Low 9512",
+      "subtitulo": "Pies para vehículos con canaletas de lluvia en el techo",
+      "detalles": [
+        ["Código Thule", "951200"]
+      ],
+      "variantes": [
+        {
+          "sku": "951200",
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/rain-gutter-9512/951200-1.webp"
+          ]
+        }
+      ]
+    },
+
+    // ---------- Thule Surf Pads Wide 20" ----------
+    {
+      "id": "thule-surf-pads-wide-20",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Thule Surf Pads Wide 20\"",
+      "subtitulo": "Almohadillas para llevar tablas de surf o SUP sobre barras anchas",
+      "detalles": [
+        [
+          "Largo",
+          "20\" (51 cm)"
+        ],
+        ["Código Thule", "845000"]
+      ],
+      "variantes": [
+        {
+          "sku": "845000",
+          "precio": 43000,
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/surf-pads/845000-1.webp",
+            "fotos/thule-techo/surf-pads/845000-2.webp",
+            "fotos/thule-techo/surf-pads/845000-3.webp"
+          ]
+        }
+      ]
+    },
+
+    // ---------- Espumas protectoras Thule ----------
+    {
+      "id": "thule-espumas-genericas",
+      "marca": "thule",
+      "categoria": "overland",
+      "modelo": "Espumas protectoras Thule",
+      "subtitulo": "Juego de 2 espumas para barras de techo",
+      "detalles": [
+        ["Incluye", "2 piezas"]
+      ],
+      "variantes": [
+        {
+          "sku": "CC-111",
+          "precio": 19500,
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/espumas/cc-111-1.webp"
+          ]
+        }
+      ]
+    },
+
+    // ---------- Thule Bike Frame Adapter ----------
+    {
+      "id": "thule-bike-frame-adapter",
+      "marca": "thule",
+      "categoria": "accesorios",
+      "modelo": "Thule Bike Frame Adapter",
+      "subtitulo": "Adaptador para llevar bicicletas de cuadro no estándar en portabicicletas",
+      "detalles": [
+        ["Ideal para", "Bicicletas de cuadro no estándar: de mujer, BMX y de descenso"],
+        ["Código Thule", "982"]
+      ],
+      "variantes": [
+        {
+          "sku": "982",
+          "existencias": null,
+          "fotos": ["fotos/thule-techo/bike-frame-adapter/982-1.webp", "fotos/thule-techo/bike-frame-adapter/982-2.webp"]
+        }
+      ]
+    },
+
     /* =====================  YUKON OUTFITTERS  =====================
        Inventario del 2/12/2026. Fotos de yukon-outfitters.com (fotos/yukon/). */
 
@@ -2483,7 +2667,7 @@ window.GAME_CATALOGO = {
           "sku": "KPTB-000736",
           "precio": 152900,
           "existencias": 1,
-          "fotos": ["fotos/kop/tactical-box-105l/kptb-000736-1.webp", "fotos/kop/tactical-box-105l/kptb-000736-2.webp"]
+          "fotos": []
         }
       ]
     },
@@ -2569,7 +2753,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCL-002662",
           "precio": 145000,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/durika-45qt/kpcl-002662-1.webp"]
         },
         {
           "color": "Arena",
@@ -2615,7 +2799,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCL-002648",
           "precio": 99000,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/durika-20qt/kpcl-002648-1.webp"]
         }
       ]
     },
@@ -2637,7 +2821,7 @@ window.GAME_CATALOGO = {
           "sku": "KPCL-002624",
           "precio": 95000,
           "existencias": 1,
-          "fotos": []
+          "fotos": ["fotos/kop/durika-slim-20qt/kpcl-002624-1.webp"]
         },
         {
           "color": "Naranja",
