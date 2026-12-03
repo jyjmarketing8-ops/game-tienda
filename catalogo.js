@@ -1474,14 +1474,14 @@ window.GAME_CATALOGO = {
         {
           "color": "Plata",
           "muestra": "#c9ccd0",
-          "sku": "711xxx",
+          "sku": null,
           "existencias": null,
           "fotos": ["fotos/thule-techo/wingbar-evo/plata-1.webp", "fotos/thule-techo/wingbar-evo/plata-2.webp"]
         },
         {
           "color": "Negro",
           "muestra": "#1c1c1e",
-          "sku": "711xxxb",
+          "sku": null,
           "existencias": null,
           "fotos": ["fotos/thule-techo/wingbar-evo/negro-1.webp", "fotos/thule-techo/wingbar-evo/negro-2.webp"]
         }
