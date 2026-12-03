@@ -903,7 +903,14 @@ window.GAME_CATALOGO = {
           "sku": "3205067",
           "precio": 47500,
           "existencias": 1,
-          "fotos": []
+          "fotos": [
+            "fotos/subterra-sling/subterra-sling-3l-gris-1.webp",
+            "fotos/subterra-sling/subterra-sling-3l-gris-2.webp",
+            "fotos/subterra-sling/subterra-sling-3l-gris-3.webp",
+            "fotos/subterra-sling/subterra-sling-3l-gris-4.webp",
+            "fotos/subterra-sling/subterra-sling-3l-gris-5.webp",
+            "fotos/subterra-sling/subterra-sling-3l-gris-6.webp"
+          ]
         }
       ]
     },
@@ -2767,6 +2774,14 @@ window.GAME_CATALOGO = {
           "color": "Amarillo",
           "muestra": "#f2c230",
           "sku": "KPCL-002686",
+          "precio": 145000,
+          "existencias": 1,
+          "fotos": []
+        },
+        {
+          "color": "Azul marino",
+          "muestra": "#1f2d4a",
+          "sku": null,
           "precio": 145000,
           "existencias": 1,
           "fotos": []
