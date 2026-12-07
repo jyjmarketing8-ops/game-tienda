@@ -80,6 +80,11 @@ code{background:var(--soft-bg);padding:1px 6px;border-radius:6px;font-size:13px}
 .tabs .cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
 /* Chips de filtro */
 .fchips{display:flex;gap:6px;flex-wrap:wrap}
+.vt-sum b{font:900 34px/1 var(--serif)}.vt-sum .stat{cursor:default}.vt-sum .stat:hover{box-shadow:0 0 0 1px var(--line);transform:none}
+.vt-com{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.vt-com .f{min-width:180px;flex:0 1 220px}.vt-com .f:first-child{flex-basis:290px}
+.vt-warn{margin:0 0 18px}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap}
+.vt-items{margin:0;padding:0;list-style:none;font-size:14px}.vt-items li{margin:2px 0}
 .fchips button{border:0;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;cursor:pointer}
 .fchips button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
 /* Editor simple */
@@ -172,6 +177,7 @@ details.more[open]>summary{margin-bottom:12px}
   <nav class="tabs" id="tabs" hidden aria-label="Secciones">
     <button type="button" data-tab="inicio">Inicio</button>
     <button type="button" data-tab="pedidos">Pedidos<span class="cnt" id="pedCnt" hidden></span></button>
+    <button type="button" data-tab="ventas">Ventas</button>
     <button type="button" data-tab="inventario">Precios y stock</button>
     <button type="button" data-tab="productos">Productos</button>
     <button type="button" data-tab="tienda">Tienda</button>
@@ -199,7 +205,8 @@ function apartadoHtml(o) {
 }
 const isImg = s => !/\.(mp4|webm|mov)(\?|$)/i.test(String(s));
 const clone = o => JSON.parse(JSON.stringify(o));
-const S = { tab: 'inicio', pend: [], pq: '', fPend: false, aj: null, ajDirty: false, prods: [], cats: [], marcas: [], fMarca: '', pedidos: [], fPed: 'cotizacion', q: '', fInv: 'todos', dirty: new Map(), edit: null, sell: null };
+const CR_MES = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 7);
+const S = { vMes: CR_MES(), ventas: [], cotis: [], com: { tipo: 'pct', valor: null }, comOk: true, comDirty: false, tab: 'inicio', pend: [], pq: '', fPend: false, aj: null, ajDirty: false, prods: [], cats: [], marcas: [], fMarca: '', pedidos: [], fPed: 'cotizacion', q: '', fInv: 'todos', dirty: new Map(), edit: null, sell: null };
 
 /* ---------- Avisos ---------- */
 let tT = 0;
@@ -252,6 +259,9 @@ async function loadCatalog() {
   S.apart = new Map((apart || []).map(a => [a.variante_id, a]));
   S.prods = (prods || []).map(p => Object.assign(p, { variantes: (p.variantes || []).sort((a, b) => (a.orden - b.orden) || (a.id - b.id)) }));
 }
+async function loadMesVentas() {
+  try { const [a, b] = mesRango(CR_MES()).map(encodeURIComponent); const r = await api(`pedidos?select=id&estado=eq.vendido&vendido_en=gte.${a}&vendido_en=lt.${b}&limit=5000`); S.mesVentas = (r || []).length; } catch (e) { S.mesVentas = null; }
+}
 async function loadPend() {
   S.pend = await api('pedidos?select=id,numero,creado,total&estado=eq.cotizacion&order=creado.desc&limit=100') || [];
   const c = $('pedCnt'); if (c) { c.hidden = !S.pend.length; c.textContent = S.pend.length; }
@@ -302,6 +312,7 @@ function render() {
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false'));
   if (S.tab === 'inicio') renderInicio();
   else if (S.tab === 'pedidos') renderPedidos();
+  else if (S.tab === 'ventas') renderVentas();
   else if (S.tab === 'inventario') renderInventario();
   else if (S.tab === 'tienda') renderTienda();
   else if (S.edit) renderEditor();
@@ -333,8 +344,9 @@ async function go(tab) {
   app.innerHTML = '<p class="muted"><span class="spin"></span> Cargando…</p>';
   try {
     if (tab === 'pedidos') await Promise.all([loadPedidos(), loadPend()]);
+    else if (tab === 'ventas') await loadVentas();
     else if (tab === 'tienda') await loadAjustes();
-    else if (tab === 'inicio') await Promise.all([loadCatalog(), loadPend()]);
+    else if (tab === 'inicio') await Promise.all([loadCatalog(), loadPend(), loadMesVentas()]);
     else await loadCatalog();
     render();
   } catch (e) { app.innerHTML = `<p class="err">${esc(errMsg(e))}</p>`; }
@@ -348,7 +360,8 @@ const HOW = [
   ['Agregar o cambiar fotos', ['En <strong>Productos</strong>, tocá el producto.', 'En el color que querés, tocá <strong>Agregar fotos</strong> o arrastralas encima.', 'La estrella ★ convierte una foto en la principal; ✕ la quita.', 'Tocá <strong>Guardar producto</strong>.']],
   ['Agregar un producto nuevo', ['En <strong>Productos</strong>, tocá <strong>Nuevo producto</strong> (o abrí uno parecido y usá <strong>Duplicar</strong> en “Opciones avanzadas”).', 'Llená nombre, marca y categoría.', 'Agregá cada color con su precio, stock y fotos.', 'Tocá <strong>Guardar producto</strong>.']],
   ['Esconder un producto sin borrarlo', ['Abrilo en <strong>Productos</strong>.', 'Desmarcá <strong>Mostrar en la tienda</strong> y guardá. Para volver a mostrarlo, marcala otra vez.']],
-  ['Confirmar una venta', ['En <strong>Pedidos</strong>, buscá la cotización (el número viene en el mensaje de WhatsApp).', 'Tocá <strong>Marcar vendido</strong>, revisá el monto cobrado y confirmá.', 'El stock baja solo y la compra se envía a Meta.']],
+  ['Confirmar una venta (¡siempre!)', ['En <strong>Pedidos</strong>, buscá la cotización (el número GM-… viene en el mensaje de WhatsApp y en el correo).', 'Tocá <strong>Marcar vendido</strong>, revisá el monto cobrado y tocá <strong>Confirmar venta</strong>.', 'El stock baja solo, la venta aparece en <strong>Ventas</strong> y la compra se envía a Meta.', 'Si no se marca, la venta no queda registrada y el stock apartado se libera a las 2 horas.']],
+  ['Ver las ventas del mes y la comisión', ['Andá a <strong>Ventas</strong>.', 'Elegí el mes con las flechas.', 'Ahí están las ventas marcadas, el monto y la comisión. Con <strong>Descargar Excel (CSV)</strong> te llevás el detalle por artículo.']],
   ['Cambiar el WhatsApp, los textos o las políticas', ['Andá a <strong>Tienda</strong>.', 'Cambiá lo que necesités y tocá <strong>Guardar cambios</strong>.']],
   ['Agregar una marca o su logo', ['En <strong>Productos</strong>, tocá <strong>Marcas y categorías</strong>.', 'Escribí la marca nueva y tocá Agregar, o tocá <strong>Subir logo</strong>.']]
 ];
@@ -360,6 +373,7 @@ function renderInicio() {
   ${!S.prods.length ? `<div class="panel" style="margin-bottom:22px"><h2>Primer paso: importá tu catálogo</h2><p class="sub" style="margin:6px 0 14px">Carga los ${local.length} productos de la tienda (colores, precios, stock y fotos) para administrarlos desde aquí.</p><button type="button" class="btn pri" data-act="import"${local.length ? '' : ' disabled'}>Importar catálogo actual</button></div>` : ''}
   <div class="cards">
     <button type="button" class="stat${S.pend.length ? ' hot' : ''}" data-go="pedidos"><b>${S.pend.length}</b><span>${S.pend.length === 1 ? 'Cotización por atender' : 'Cotizaciones por atender'}</span><small>Ver pedidos →</small></button>
+    <button type="button" class="stat" data-go="ventas"><b>${S.mesVentas == null ? '…' : S.mesVentas}</b><span>Ventas marcadas este mes</span><small>Ver ventas y comisión →</small></button>
     <button type="button" class="stat" data-go="inventario" data-finv="agotado"><b>${out}</b><span>${out === 1 ? 'Color agotado' : 'Colores agotados'}</span><small>Revisar stock →</small></button>
     <button type="button" class="stat" data-go="productos" data-fpend="1"><b>${inc.length}</b><span>${inc.length === 1 ? 'Producto por completar' : 'Productos por completar'}</span><small>Completar →</small></button>
   </div>
@@ -401,6 +415,86 @@ async function ajSave(btn) {
     await api('ajustes?on_conflict=id', { method: 'POST', body: { id: 1, datos }, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
     S.ajDirty = false; renderTienda(); toast('Listo. La tienda ya muestra los cambios.');
   } catch (e) { busy(btn, false); toast('No se pudo guardar: ' + errMsg(e), true); }
+}
+
+
+/* ---------- Ventas y comisión ---------- */
+/* Mes en hora de Costa Rica (UTC-6, sin horario de verano) */
+const mesRango = m => { const [y, mo] = m.split('-').map(Number), n = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`; return [`${m}-01T00:00:00-06:00`, `${n}-01T00:00:00-06:00`]; };
+const mesNombre = m => { const [y, mo] = m.split('-').map(Number); const t = new Date(Date.UTC(y, mo - 1, 15)).toLocaleDateString('es-CR', { month: 'long', year: 'numeric', timeZone: 'UTC' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+const mesMas = (m, d) => { const [y, mo] = m.split('-').map(Number), t = new Date(Date.UTC(y, mo - 1 + d, 1)); return t.toISOString().slice(0, 7); };
+async function loadVentas() {
+  const [a, b] = mesRango(S.vMes).map(encodeURIComponent);
+  const [ventas, cotis, com] = await Promise.all([
+    api(`pedidos?select=id,numero,creado,vendido_en,items,total,total_venta,entrega&estado=eq.vendido&vendido_en=gte.${a}&vendido_en=lt.${b}&order=vendido_en.desc&limit=1000`),
+    api(`pedidos?select=id,estado,creado&creado=gte.${a}&creado=lt.${b}&limit=5000`),
+    api('ajustes_privados?select=datos&id=eq.1').then(r => ({ ok: true, d: r && r[0] && r[0].datos })).catch(() => ({ ok: false })),
+    S.marcas.length ? null : api('marcas?select=*&order=orden,nombre').then(m => { S.marcas = m || []; }).catch(() => {})
+  ]);
+  S.ventas = ventas || []; S.cotis = cotis || [];
+  S.comOk = com.ok;
+  if (!S.comDirty) S.com = Object.assign({ tipo: 'pct', valor: null }, (com.d && com.d.comision) || {});
+}
+/* Comisión de un pedido y su reparto por artículo */
+function comisionDe(o) {
+  const items = Array.isArray(o.items) ? o.items : [], v = Number(S.com.valor) || 0;
+  const monto = Number(o.total_venta != null ? o.total_venta : o.total) || 0;
+  if (!v) return { total: 0, items: items.map(() => 0) };
+  if (S.com.tipo === 'fijo') { const it = items.map(i => v * (Number(i.cantidad) || 0)); return { total: it.reduce((x, y) => x + y, 0), items: it }; }
+  const total = Math.round(monto * v / 100);
+  const pesos = items.map(i => (Number(i.precio) || 0) * (Number(i.cantidad) || 0)), suma = pesos.reduce((x, y) => x + y, 0);
+  const base = suma ? pesos : items.map(i => Number(i.cantidad) || 0), sb = base.reduce((x, y) => x + y, 0) || 1;
+  return { total, items: base.map(w => Math.round(total * w / sb)) };
+}
+function renderVentas() {
+  const V = S.ventas, unidades = V.reduce((a, o) => a + (o.items || []).reduce((x, i) => x + (Number(i.cantidad) || 0), 0), 0);
+  const monto = V.reduce((a, o) => a + (Number(o.total_venta != null ? o.total_venta : o.total) || 0), 0);
+  const com = V.reduce((a, o) => a + comisionDe(o).total, 0), sinCom = !(Number(S.com.valor) > 0);
+  const cv = S.cotis.filter(c => c.estado === 'vendido').length, cc = S.cotis.filter(c => c.estado === 'cancelado').length;
+  const abiertas = S.cotis.filter(c => c.estado === 'cotizacion'), viejas = abiertas.filter(c => Date.now() - new Date(c.creado) > 24 * 3600e3).length;
+  const marcas = {};
+  V.forEach(o => (o.items || []).forEach(i => { const k = i.marca || 'otras'; marcas[k] = marcas[k] || { u: 0, m: 0 }; marcas[k].u += Number(i.cantidad) || 0; marcas[k].m += (Number(i.precio) || 0) * (Number(i.cantidad) || 0); }));
+  const esEste = S.vMes === CR_MES();
+  app.innerHTML = `<div class="row"><h1>Ventas</h1><span class="spacer"></span>
+      <button type="button" class="btn ghost sm" data-act="v-mes" data-d="-1" aria-label="Mes anterior">←</button>
+      <input type="month" id="vMes" value="${esc(S.vMes)}" max="${CR_MES()}" aria-label="Mes" style="max-width:170px">
+      <button type="button" class="btn ghost sm" data-act="v-mes" data-d="1" aria-label="Mes siguiente"${esEste ? ' disabled' : ''}>→</button>
+      <button type="button" class="btn ghost sm" data-act="v-csv"${V.length ? '' : ' disabled'}>Descargar Excel (CSV)</button></div>
+  <p class="sub">Control de lo vendido en <strong>${esc(mesNombre(S.vMes))}</strong>. Aquí solo cuentan las cotizaciones marcadas como <strong>vendidas</strong> en Pedidos; si una venta no se marca, no aparece ni suma comisión.</p>
+  ${viejas ? `<div class="msg warn vt-warn"><strong>${viejas} ${viejas === 1 ? 'cotización de este mes sigue abierta' : 'cotizaciones de este mes siguen abiertas'} hace más de 24 horas.</strong> Si ya se vendieron, marcalas en <button type="button" class="link" data-go="pedidos">Pedidos → Marcar vendido</button>; si no, cancelalas.</div>` : ''}
+  <div class="cards vt-sum">
+    <div class="stat"><b>${V.length}</b><span>${V.length === 1 ? 'Venta' : 'Ventas'}</span><small>${unidades} ${unidades === 1 ? 'artículo vendido' : 'artículos vendidos'}</small></div>
+    <div class="stat"><b>${fmt(monto)}</b><span>Monto vendido</span><small>Lo cobrado, sin envío</small></div>
+    <div class="stat"><b>${sinCom ? '—' : fmt(com)}</b><span>Comisión</span><small>${sinCom ? 'Configurala abajo' : S.com.tipo === 'fijo' ? fmt(S.com.valor) + ' por artículo' : S.com.valor + ' % del monto vendido'}</small></div>
+    <div class="stat"><b>${S.cotis.length}</b><span>Cotizaciones recibidas</span><small>${cv} ${cv === 1 ? 'vendida' : 'vendidas'} · ${cc} ${cc === 1 ? 'cancelada' : 'canceladas'} · ${abiertas.length} ${abiertas.length === 1 ? 'abierta' : 'abiertas'}</small></div>
+  </div>
+  <section class="panel" style="margin-bottom:22px"><h2>Comisión</h2>
+    ${S.comOk ? '' : '<p class="msg warn">La configuración de comisión se guarda en la base de datos cuando este cambio esté publicado. Mientras tanto podés probar el cálculo aquí, pero no se guarda.</p>'}
+    <div class="vt-com">
+      <label class="f">Cómo se cobra<select id="comTipo"><option value="pct"${S.com.tipo !== 'fijo' ? ' selected' : ''}>Porcentaje del monto vendido</option><option value="fijo"${S.com.tipo === 'fijo' ? ' selected' : ''}>Monto fijo por artículo</option></select></label>
+      <label class="f">${S.com.tipo === 'fijo' ? 'Monto por artículo (₡)' : 'Porcentaje (%)'}<input type="number" id="comValor" min="0" step="${S.com.tipo === 'fijo' ? 50 : 0.5}" value="${S.com.valor ?? ''}" placeholder="${S.com.tipo === 'fijo' ? 'Ej.: 2000' : 'Ej.: 10'}"></label>
+      <button type="button" class="btn pri" data-act="com-save"${S.comDirty && S.comOk ? '' : ' disabled'}>Guardar comisión</button>
+    </div>
+    <p class="hint" style="margin-top:8px">El cálculo usa la comisión configurada hoy para todo el mes mostrado.</p>
+  </section>
+  ${Object.keys(marcas).length ? `<h2>Por marca</h2><table class="tbl" style="margin-bottom:22px"><thead><tr><th>Marca</th><th class="num">Artículos</th><th class="num">Monto cotizado</th></tr></thead><tbody>${Object.entries(marcas).sort((a, b) => b[1].m - a[1].m).map(([k, x]) => `<tr><td data-l="Marca">${esc(k === 'otras' ? 'Sin marca' : brandName(k))}</td><td data-l="Artículos" class="num">${x.u}</td><td data-l="Monto" class="num">${fmt(x.m)}</td></tr>`).join('')}</tbody></table>` : ''}
+  <h2>Detalle de ventas</h2>
+  ${V.length ? `<table class="tbl"><thead><tr><th>Fecha</th><th>Cotización</th><th>Artículos</th><th class="num">Cobrado</th><th class="num">Comisión</th></tr></thead><tbody>${V.map(o => { const c = comisionDe(o); return `<tr><td data-l="Fecha">${esc(fecha(o.vendido_en))}</td><td data-l="Cotización"><strong>${esc(o.numero || '#' + o.id)}</strong></td><td data-l="Artículos"><ul class="vt-items">${(o.items || []).map(i => `<li>${esc(i.cantidad)} × ${esc(i.nombre)}${i.color ? ' · ' + esc(i.color) : ''}</li>`).join('')}</ul></td><td data-l="Cobrado" class="num">${fmt(o.total_venta != null ? o.total_venta : o.total)}</td><td data-l="Comisión" class="num">${sinCom ? '—' : fmt(c.total)}</td></tr>`; }).join('')}</tbody></table>` : `<div class="panel muted">No hay ventas marcadas en ${esc(mesNombre(S.vMes).toLowerCase())}.</div>`}`;
+}
+async function comSave(btn) {
+  const valor = S.com.valor === '' || S.com.valor == null ? null : Math.max(0, Number(S.com.valor));
+  busy(btn, true, 'Guardando…');
+  try {
+    await api('ajustes_privados?on_conflict=id', { method: 'POST', body: { id: 1, datos: { comision: { tipo: S.com.tipo, valor } } }, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    S.comDirty = false; renderVentas(); toast('Comisión guardada.');
+  } catch (e) { busy(btn, false); toast('No se pudo guardar: ' + errMsg(e), true); }
+}
+function ventasCsv() {
+  const q = v => { const t = String(v == null ? '' : v); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const rows = [['Fecha de venta', 'Cotización', 'Producto', 'Marca', 'Color', 'Código', 'Cantidad', 'Precio unitario cotizado', 'Cobrado (pedido completo)', 'Comisión del artículo']];
+  S.ventas.slice().reverse().forEach(o => { const c = comisionDe(o), cobrado = o.total_venta != null ? o.total_venta : o.total; (o.items || []).forEach((i, k) => rows.push([fecha(o.vendido_en), o.numero || o.id, i.nombre, i.marca ? brandName(i.marca) : '', i.color || '', i.sku || '', i.cantidad, i.precio || '', k === 0 ? cobrado : '', Number(S.com.valor) > 0 ? c.items[k] : ''])); });
+  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ventas-game-${S.vMes}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
 /* ---------- Pedidos ---------- */
@@ -828,6 +922,9 @@ app.addEventListener('click', async e => {
       case 'sell': { const o = S.pedidos.find(x => x.id === Number(t.dataset.id)); S.sell = { id: o.id, total: o.total || '' }; renderPedidos(); const inp = $('sellTotal'); if (inp) inp.focus(); break; }
       case 'sell-cancel': S.sell = null; renderPedidos(); break;
       case 'sell-ok': await sellOrder(Number(t.dataset.id), t); break;
+      case 'v-mes': { const n = mesMas(S.vMes, Number(t.dataset.d)); if (n > CR_MES()) break; S.vMes = n; app.innerHTML = '<p class="muted"><span class="spin"></span> Cargando…</p>'; await loadVentas(); renderVentas(); break; }
+      case 'v-csv': ventasCsv(); break;
+      case 'com-save': await comSave(t); break;
       case 'liberar':
         if (!confirm('¿Liberar el stock apartado por esta cotización? La cotización sigue abierta y la podés vender después si todavía hay stock.')) break;
         await api(`pedidos?id=eq.${t.dataset.id}`, { method: 'PATCH', body: { apartado_hasta: new Date().toISOString() }, headers: { Prefer: 'return=minimal' } });
@@ -926,6 +1023,7 @@ function renderInvKeep(input) {
   if (ni) ni.focus();
 }
 app.addEventListener('input', e => {
+  if (e.target.id === 'comValor') { const v = e.target.value; S.com.valor = v === '' ? null : Number(v); S.comDirty = true; renderVentas(); const i = $('comValor'); if (i) { i.focus(); try { const n = i.value.length; i.type = 'text'; i.setSelectionRange(n, n); i.type = 'number'; } catch (x) {} } return; }
   const el = e.target;
   if (el.id === 'prodQ') { S.pq = el.value; const pos = el.selectionStart; renderProductos(); const n = $('prodQ'); n.focus(); n.setSelectionRange(pos, pos); return; }
   if (el.dataset.aj) { S.aj[el.dataset.aj] = el.value; if (!S.ajDirty) { S.ajDirty = true; $('ajState').textContent = 'Cambios sin guardar'; app.querySelector('[data-act=aj-save]').disabled = false; } return; }
@@ -957,6 +1055,8 @@ app.addEventListener('input', e => {
 app.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'invF') { S.fInv = el.value; return renderInventario(); }
+  if (el.id === 'vMes' && /^\d{4}-\d{2}$/.test(el.value)) { S.vMes = el.value > CR_MES() ? CR_MES() : el.value; return loadVentas().then(renderVentas).catch(e => toast(errMsg(e), true)); }
+  if (el.id === 'comTipo') { S.com.tipo = el.value; S.com.valor = null; S.comDirty = true; return renderVentas(); }
   if (el.id === 'fMarca') { S.fMarca = el.value; return S.tab === 'inventario' ? renderInventario() : renderProductos(); }
   if (el.dataset.logo && el.files && el.files[0]) { uploadLogo(el.dataset.logo, el.files[0]); el.value = ''; return; }
   if (el.dataset.inv === 'activo') { const vid = Number(el.closest('tr').dataset.vid); invSet(vid, 'activo', el.checked); return renderInvKeep(el); }

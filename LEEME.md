@@ -10,6 +10,7 @@ datos.js, pixel.js  funciones internas (no hace falta tocarlas)
 api/compra.js       envía las ventas confirmadas a Meta (corre en Vercel)
 supabase/schema.sql base de datos: se pega una vez en Supabase
 supabase/apartados.sql apartado de stock 2 horas (se ejecuta después de schema.sql)
+supabase/ventas.sql    comisión de ventas, solo para administradores (después de schema.sql)
 fotos/, marca/      fotos de productos y logo
 vercel.json         configuración de Vercel
 ```
@@ -160,3 +161,11 @@ Cuando un cliente envía su cotización, las unidades que pidió quedan **aparta
 - En **Precios y stock** se ve cuántas unidades de cada color están apartadas.
 - Los productos con disponibilidad “por confirmar” (existencias vacías) no se apartan.
 - Se instala ejecutando `supabase/apartados.sql` en el SQL Editor de Supabase (después de `schema.sql`). Para cambiar las 2 horas, editá `interval '2 hours'` en ese archivo.
+
+## Ventas y comisión
+
+- La pestaña **Ventas** del panel muestra, por mes (hora de Costa Rica), las cotizaciones marcadas como **vendidas**: cantidad de ventas, artículos, monto cobrado, comisión y el detalle por marca y por venta.
+- Solo cuenta lo que se marca con **Marcar vendido** en Pedidos. Si hay cotizaciones abiertas hace más de 24 horas, aparece un aviso amarillo.
+- La comisión se configura ahí mismo: porcentaje del monto vendido o monto fijo por artículo. Se guarda en la tabla `ajustes_privados`, que solo pueden leer los administradores (la tabla `ajustes` es pública).
+- **Descargar Excel (CSV)** baja el detalle del mes, una fila por artículo.
+- Se instala ejecutando `supabase/ventas.sql` en el SQL Editor de Supabase.
