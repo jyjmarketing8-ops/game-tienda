@@ -177,7 +177,7 @@ details.more[open]>summary{margin-bottom:12px}
   <nav class="tabs" id="tabs" hidden aria-label="Secciones">
     <button type="button" data-tab="inicio">Inicio</button>
     <button type="button" data-tab="pedidos">Pedidos<span class="cnt" id="pedCnt" hidden></span></button>
-    <button type="button" data-tab="ventas">Ventas</button>
+    <button type="button" data-tab="ventas" id="tabVentas" hidden>Ventas</button>
     <button type="button" data-tab="inventario">Precios y stock</button>
     <button type="button" data-tab="productos">Productos</button>
     <button type="button" data-tab="tienda">Tienda</button>
@@ -206,7 +206,7 @@ function apartadoHtml(o) {
 const isImg = s => !/\.(mp4|webm|mov)(\?|$)/i.test(String(s));
 const clone = o => JSON.parse(JSON.stringify(o));
 const CR_MES = () => new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 7);
-const S = { vMes: CR_MES(), ventas: [], cotis: [], com: { tipo: 'pct', valor: null }, comOk: true, comDirty: false, tab: 'inicio', pend: [], pq: '', fPend: false, aj: null, ajDirty: false, prods: [], cats: [], marcas: [], fMarca: '', pedidos: [], fPed: 'cotizacion', q: '', fInv: 'todos', dirty: new Map(), edit: null, sell: null };
+const S = { dueno: false, vMes: CR_MES(), ventas: [], cotis: [], com: { tipo: 'pct', valor: null }, comOk: true, comDirty: false, tab: 'inicio', pend: [], pq: '', fPend: false, aj: null, ajDirty: false, prods: [], cats: [], marcas: [], fMarca: '', pedidos: [], fPed: 'cotizacion', q: '', fInv: 'todos', dirty: new Map(), edit: null, sell: null };
 
 /* ---------- Avisos ---------- */
 let tT = 0;
@@ -327,7 +327,12 @@ function renderLogin(err) {
   app.querySelector('input').focus();
 }
 async function afterLogin() {
-  const rows = await api(`admins?select=user_id&user_id=eq.${ses.uid}`);
+  // dueno: ve Ventas y la comisión. Sin la columna (ventas.sql sin instalar) solo existe el dueño.
+  let rows;
+  try { rows = await api(`admins?select=user_id,dueno&user_id=eq.${ses.uid}`); }
+  catch (e) { rows = await api(`admins?select=user_id&user_id=eq.${ses.uid}`); (rows || []).forEach(r => { r.dueno = true; }); }
+  S.dueno = !!(rows && rows[0] && rows[0].dueno);
+  $('tabVentas').hidden = !S.dueno;
   if (!rows || !rows.length) {
     const mail = ses.email; clearSes();
     renderLogin(`La cuenta ${mail} existe, pero no es administradora. Agregala con el último paso de supabase/schema.sql.`);
@@ -340,13 +345,14 @@ async function go(tab) {
   if (S.edit && S.edit.changed && !confirm('Tenés cambios sin guardar en este producto. ¿Salir sin guardar?')) return;
   if (S.tab === 'tienda' && S.ajDirty && tab !== 'tienda' && !confirm('Tenés cambios sin guardar en los textos de la tienda. ¿Salir sin guardar?')) return;
   if (tab !== 'inventario') S.dirty.clear();
+  if (tab === 'ventas' && !S.dueno) tab = 'inicio';
   S.tab = tab; S.edit = null; S.sell = null;
   app.innerHTML = '<p class="muted"><span class="spin"></span> Cargando…</p>';
   try {
     if (tab === 'pedidos') await Promise.all([loadPedidos(), loadPend()]);
     else if (tab === 'ventas') await loadVentas();
     else if (tab === 'tienda') await loadAjustes();
-    else if (tab === 'inicio') await Promise.all([loadCatalog(), loadPend(), loadMesVentas()]);
+    else if (tab === 'inicio') await Promise.all([loadCatalog(), loadPend(), S.dueno ? loadMesVentas() : null]);
     else await loadCatalog();
     render();
   } catch (e) { app.innerHTML = `<p class="err">${esc(errMsg(e))}</p>`; }
@@ -360,7 +366,7 @@ const HOW = [
   ['Agregar o cambiar fotos', ['En <strong>Productos</strong>, tocá el producto.', 'En el color que querés, tocá <strong>Agregar fotos</strong> o arrastralas encima.', 'La estrella ★ convierte una foto en la principal; ✕ la quita.', 'Tocá <strong>Guardar producto</strong>.']],
   ['Agregar un producto nuevo', ['En <strong>Productos</strong>, tocá <strong>Nuevo producto</strong> (o abrí uno parecido y usá <strong>Duplicar</strong> en “Opciones avanzadas”).', 'Llená nombre, marca y categoría.', 'Agregá cada color con su precio, stock y fotos.', 'Tocá <strong>Guardar producto</strong>.']],
   ['Esconder un producto sin borrarlo', ['Abrilo en <strong>Productos</strong>.', 'Desmarcá <strong>Mostrar en la tienda</strong> y guardá. Para volver a mostrarlo, marcala otra vez.']],
-  ['Confirmar una venta (¡siempre!)', ['En <strong>Pedidos</strong>, buscá la cotización (el número GM-… viene en el mensaje de WhatsApp y en el correo).', 'Tocá <strong>Marcar vendido</strong>, revisá el monto cobrado y tocá <strong>Confirmar venta</strong>.', 'El stock baja solo, la venta aparece en <strong>Ventas</strong> y la compra se envía a Meta.', 'Si no se marca, la venta no queda registrada y el stock apartado se libera a las 2 horas.']],
+  ['Confirmar una venta (¡siempre!)', ['En <strong>Pedidos</strong>, buscá la cotización (el número GM-… viene en el mensaje de WhatsApp y en el correo).', 'Tocá <strong>Marcar vendido</strong>, revisá el monto cobrado y tocá <strong>Confirmar venta</strong>.', 'El stock baja solo, la venta queda registrada y la compra se envía a Meta.', 'Si no se marca, la venta no queda registrada y el stock apartado se libera a las 2 horas.']],
   ['Ver las ventas del mes y la comisión', ['Andá a <strong>Ventas</strong>.', 'Elegí el mes con las flechas.', 'Ahí están las ventas marcadas, el monto y la comisión. Con <strong>Descargar Excel (CSV)</strong> te llevás el detalle por artículo.']],
   ['Cambiar el WhatsApp, los textos o las políticas', ['Andá a <strong>Tienda</strong>.', 'Cambiá lo que necesités y tocá <strong>Guardar cambios</strong>.']],
   ['Agregar una marca o su logo', ['En <strong>Productos</strong>, tocá <strong>Marcas y categorías</strong>.', 'Escribí la marca nueva y tocá Agregar, o tocá <strong>Subir logo</strong>.']]
@@ -373,7 +379,7 @@ function renderInicio() {
   ${!S.prods.length ? `<div class="panel" style="margin-bottom:22px"><h2>Primer paso: importá tu catálogo</h2><p class="sub" style="margin:6px 0 14px">Carga los ${local.length} productos de la tienda (colores, precios, stock y fotos) para administrarlos desde aquí.</p><button type="button" class="btn pri" data-act="import"${local.length ? '' : ' disabled'}>Importar catálogo actual</button></div>` : ''}
   <div class="cards">
     <button type="button" class="stat${S.pend.length ? ' hot' : ''}" data-go="pedidos"><b>${S.pend.length}</b><span>${S.pend.length === 1 ? 'Cotización por atender' : 'Cotizaciones por atender'}</span><small>Ver pedidos →</small></button>
-    <button type="button" class="stat" data-go="ventas"><b>${S.mesVentas == null ? '…' : S.mesVentas}</b><span>Ventas marcadas este mes</span><small>Ver ventas y comisión →</small></button>
+    ${S.dueno ? `<button type="button" class="stat" data-go="ventas"><b>${S.mesVentas == null ? '…' : S.mesVentas}</b><span>Ventas marcadas este mes</span><small>Ver ventas y comisión →</small></button>` : ''}
     <button type="button" class="stat" data-go="inventario" data-finv="agotado"><b>${out}</b><span>${out === 1 ? 'Color agotado' : 'Colores agotados'}</span><small>Revisar stock →</small></button>
     <button type="button" class="stat" data-go="productos" data-fpend="1"><b>${inc.length}</b><span>${inc.length === 1 ? 'Producto por completar' : 'Productos por completar'}</span><small>Completar →</small></button>
   </div>
@@ -387,7 +393,7 @@ function renderInicio() {
   </div>
   ${inc.length ? `<h2>Por completar</h2><ul class="todo">${inc.slice(0, 8).map(({ p, m }) => { const img = firstPhoto(p); return `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="noimg"></span>'}<div><strong>${esc(p.modelo)}</strong><br>${missHtml(m)}</div><button type="button" class="btn sm" data-edit-go="${esc(p.id)}">Completar</button></li>`; }).join('')}</ul>${inc.length > 8 ? `<p class="muted" style="margin:-18px 0 28px">Y ${inc.length - 8} más en <button type="button" class="link" data-go="productos" data-fpend="1">Productos</button>.</p>` : ''}` : ''}
   <h2>¿Cómo hago…?</h2>
-  <div class="how">${HOW.map(([t, steps]) => `<details><summary>${t}</summary><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>`;
+  <div class="how">${HOW.filter(([t]) => S.dueno || !/comisión/.test(t)).map(([t, steps]) => `<details><summary>${t}</summary><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>`;
 }
 
 /* ---------- Tienda (textos y contacto) ---------- */

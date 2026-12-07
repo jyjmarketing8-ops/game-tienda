@@ -169,3 +169,4 @@ Cuando un cliente envía su cotización, las unidades que pidió quedan **aparta
 - La comisión se configura ahí mismo: porcentaje del monto vendido o monto fijo por artículo. Se guarda en la tabla `ajustes_privados`, que solo pueden leer los administradores (la tabla `ajustes` es pública).
 - **Descargar Excel (CSV)** baja el detalle del mes, una fila por artículo.
 - Se instala ejecutando `supabase/ventas.sql` en el SQL Editor de Supabase.
+- **Solo para dueños.** Al instalar `ventas.sql`, los administradores que ya existen quedan como dueños. Para agregar personal que atienda pedidos, precios y productos **sin** ver Ventas ni la comisión: creá el usuario en Supabase (Authentication → Users → Add user) y ejecutá las líneas del final de `supabase/ventas.sql` con su correo.
