@@ -51,7 +51,7 @@ async function enviarPurchase(ped) {
     event_name: 'Purchase',
     event_time: Math.floor(Date.now() / 1000),
     event_id: 'venta-' + ped.numero,
-    action_source: 'chat', // la venta se cierra por WhatsApp
+    action_source: 'website', // el cliente cotizó en la página (con fbp/fbc y user agent); el pago se cierra por WhatsApp
     user_data,
     custom_data: {
       currency: 'CRC', value, order_id: ped.numero, content_type: 'product',
