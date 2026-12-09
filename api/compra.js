@@ -65,7 +65,7 @@ async function enviarPurchase(ped) {
   if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
   const r = await fetch(`${GRAPH}/${pixel}/events`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) return { enviado: false, estado: 'Error de Meta: ' + ((data.error && data.error.message) || r.status) };
+  if (!r.ok) { console.error('[meta] error', r.status, JSON.stringify(data.error || data)); return { enviado: false, estado: 'Error de Meta: ' + ((data.error && data.error.message) || r.status) }; }
   const fecha = new Date().toLocaleString('es-CR', { timeZone: 'America/Costa_Rica' });
   return { enviado: true, estado: `Enviado a Meta ${fecha}${payload.test_event_code ? ' (evento de prueba)' : ''}`, respuesta: data };
 }
@@ -93,6 +93,7 @@ module.exports = async (req, res) => {
         rastreo: { consent: true, eid: 'prueba-panel-game', ua: String(req.headers['user-agent'] || ''), fbp: body.fbp || undefined, url: 'https://game-tienda.vercel.app/' }
       };
       const meta = await enviarPurchase(ped);
+      console.log('[compra-prueba]', meta.estado, JSON.stringify(meta.respuesta || {}));
       return res.status(200).json({ ok: true, prueba: true, meta });
     } catch (e) {
       return res.status(e.status === 401 || e.status === 403 ? e.status : 500).json({ error: e.message });
