@@ -42,7 +42,9 @@ window.GAME_CATALOGO = {
   marcas: [
     { "id": "thule", "nombre": "Thule", "logo": "marca/thule.webp" },
     { "id": "yukon", "nombre": "Yukon Outfitters", "logo": "marca/yukon.webp" },
-    { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" }
+    { "id": "kop", "nombre": "KOP", "logo": "marca/kop.webp" },
+    { "id": "pioneer", "nombre": "Pioneer", "logo": "" },
+    { "id": "focal", "nombre": "Focal", "logo": "" }
   ],
 
   categorias: [
@@ -57,7 +59,8 @@ window.GAME_CATALOGO = {
     { "id": "cajas", "nombre": "Cajas tácticas" },
     { "id": "overland", "nombre": "Techo y vehículo" },
     { "id": "proteccion", "nombre": "Protección solar" },
-    { "id": "accesorios", "nombre": "Accesorios" }
+    { "id": "accesorios", "nombre": "Accesorios" },
+    { "id": "parlantes", "nombre": "Parlantes" }
   ],
 
   productos: [
@@ -98,7 +101,7 @@ window.GAME_CATALOGO = {
           "color": "Negro",
           "muestra": "#232323",
           "sku": "3205497",
-          "precio": 43000,
+          "precio": 42940,
           "existencias": 1,
           "fotos": ["fotos/enroute12/enroute-12l-negro-1.webp", "fotos/enroute12/enroute-12l-negro-2.webp", "fotos/enroute12/enroute-12l-negro-3.webp", "fotos/enroute12/enroute-12l-negro-4.webp"]
         },
@@ -106,7 +109,7 @@ window.GAME_CATALOGO = {
           "color": "Azul suave / azul oscuro",
           "muestra": "#8fa9bd",
           "sku": "3205498",
-          "precio": 43000,
+          "precio": 42940,
           "existencias": 1,
           "fotos": [
             "fotos/enroute12/enroute-12l-azul-1.webp",
@@ -538,7 +541,7 @@ window.GAME_CATALOGO = {
           "color": "Taupe (Tinted Taupe)",
           "muestra": "#8a7d72",
           "sku": "3205205",
-          "precio": 62500,
+          "precio": 62150,
           "existencias": 1,
           "fotos": ["fotos/indago/indago-23l-taupe-1.webp", "fotos/indago/indago-23l-taupe-2.webp", "fotos/indago/indago-23l-taupe-3.webp", "fotos/indago/indago-23l-taupe-4.webp"]
         },
@@ -649,7 +652,7 @@ window.GAME_CATALOGO = {
           "color": "Negro",
           "muestra": "#232323",
           "sku": "3204832",
-          "precio": 51000,
+          "precio": 50850,
           "existencias": 1,
           "fotos": ["fotos/lithos16/lithos-16l-negro-1.webp", "fotos/lithos16/lithos-16l-negro-2.webp", "fotos/lithos16/lithos-16l-negro-3.webp", "fotos/lithos16/lithos-16l-negro-4.webp"]
         },
@@ -657,7 +660,7 @@ window.GAME_CATALOGO = {
           "color": "Verde (Quiet Green)",
           "muestra": "#6f7d6b",
           "sku": "3205451",
-          "precio": 51000,
+          "precio": 50850,
           "existencias": 1,
           "fotos": ["fotos/lithos16/lithos-16l-verde-1.webp", "fotos/lithos16/lithos-16l-verde-2.webp", "fotos/lithos16/lithos-16l-verde-3.webp", "fotos/lithos16/lithos-16l-verde-4.webp"]
         },
@@ -1060,7 +1063,7 @@ window.GAME_CATALOGO = {
           "color": "Gris pizarra (Dark Slate)",
           "muestra": "#4f6071",
           "sku": "3205041",
-          "precio": 21000,
+          "precio": 20340,
           "existencias": 1,
           "fotos": [
             "fotos/powershuttle/powershuttle-medium-gris-pizarra-1.webp",
@@ -1151,7 +1154,7 @@ window.GAME_CATALOGO = {
           "color": "Negro",
           "muestra": "#232323",
           "sku": "3205037",
-          "precio": 17000,
+          "precio": 16950,
           "existencias": 1,
           "fotos": [
             "fotos/powershuttle/powershuttle-small-negro-1.webp",
@@ -1163,7 +1166,7 @@ window.GAME_CATALOGO = {
           "color": "Gris pizarra (Dark Slate)",
           "muestra": "#4f6071",
           "sku": "3205038",
-          "precio": 17000,
+          "precio": 16950,
           "existencias": 1,
           "fotos": [
             "fotos/powershuttle/powershuttle-small-gris-pizarra-1.webp",
@@ -1247,7 +1250,7 @@ window.GAME_CATALOGO = {
           "color": "Gris (Pond Gray)",
           "muestra": "#8e979a",
           "sku": "3205217",
-          "precio": 23050,
+          "precio": 23048,
           "existencias": 1,
           "fotos": [
             "fotos/gearcube/chasm-gear-cube-3l-gris-1.webp",
@@ -1456,143 +1459,91 @@ window.GAME_CATALOGO = {
         }
       ]
     },
-    /* =====================  THULE · TECHO Y VEHÍCULO  =====================
-       Productos en tienda que no estaban en el Excel. Fotos de thule.com (fotos/thule-techo/). */
+    /* =====================  THULE · ACCESORIOS DE CARGA  =====================
+       Solo espumas, surf pads y correas (sin barras, pies ni kits). Factura Thule CR 30/10/2026: precio + 13 % IVA. Fotos y textos de thule.com. */
 
-    // ---------- Thule WingBar Evo ----------
-    {
-      "id": "thule-wingbar-evo",
-      "marca": "thule",
-      "categoria": "overland",
-      "modelo": "Thule WingBar Evo",
-      "subtitulo": "Barras de techo aerodinámicas de aluminio",
-      "detalles": [
-        ["Material", "Aluminio"],
-        ["Largo", "Te confirmamos la medida para tu vehículo por WhatsApp"]
-      ],
-      "variantes": [
-        {
-          "color": "Plata",
-          "muestra": "#c9ccd0",
-          "sku": null,
-          "existencias": null,
-          "fotos": ["fotos/thule-techo/wingbar-evo/plata-1.webp", "fotos/thule-techo/wingbar-evo/plata-2.webp"]
-        },
-        {
-          "color": "Negro",
-          "muestra": "#1c1c1e",
-          "sku": null,
-          "existencias": null,
-          "fotos": ["fotos/thule-techo/wingbar-evo/negro-1.webp", "fotos/thule-techo/wingbar-evo/negro-2.webp"]
-        }
-      ]
-    },
-
-    // ---------- Thule Evo Flush Rail ----------
-    {
-      "id": "thule-evo-flush-rail",
-      "marca": "thule",
-      "categoria": "overland",
-      "modelo": "Thule Evo Flush Rail",
-      "subtitulo": "Pies para barras Thule Evo en vehículos con rieles al ras del techo",
-      "detalles": [
-        ["Código Thule", "710600"]
-      ],
-      "variantes": [
-        {
-          "sku": "710600",
-          "existencias": null,
-          "fotos": ["fotos/thule-techo/evo-flush-rail/710600-1.webp", "fotos/thule-techo/evo-flush-rail/710600-2.webp"]
-        }
-      ]
-    },
-
-    // ---------- Thule Evo Clamp ----------
-    {
-      "id": "thule-evo-clamp",
-      "marca": "thule",
-      "categoria": "overland",
-      "modelo": "Thule Evo Clamp",
-      "subtitulo": "Pies para barras Thule Evo en vehículos sin puntos de fijación en el techo",
-      "detalles": [
-        ["Código Thule", "710500"]
-      ],
-      "variantes": [
-        {
-          "sku": "710500",
-          "existencias": null,
-          "fotos": ["fotos/thule-techo/evo-clamp/710500-1.webp", "fotos/thule-techo/evo-clamp/710500-2.webp"]
-        }
-      ]
-    },
-
-    // ---------- Thule Oversize Rail Foot ----------
-    {
-      "id": "thule-oversize-rail-foot",
-      "marca": "thule",
-      "categoria": "overland",
-      "modelo": "Thule Oversize Rail Foot",
-      "subtitulo": "Pies para vehículos con rieles elevados grandes o de forma irregular",
-      "detalles": [
-        ["Código Thule", "710800"]
-      ],
-      "variantes": [
-        {
-          "sku": "710800",
-          "existencias": null,
-          "fotos": [
-            "fotos/thule-techo/oversize-rail-foot/710800-1.webp",
-            "fotos/thule-techo/oversize-rail-foot/710800-2.webp",
-            "fotos/thule-techo/oversize-rail-foot/710800-3.webp"
-          ]
-        }
-      ]
-    },
-
-    // ---------- Thule Rain Gutter Low 9512 ----------
-    {
-      "id": "thule-rain-gutter-9512",
-      "marca": "thule",
-      "categoria": "overland",
-      "modelo": "Thule Rain Gutter Low 9512",
-      "subtitulo": "Pies para vehículos con canaletas de lluvia en el techo",
-      "detalles": [
-        ["Código Thule", "951200"]
-      ],
-      "variantes": [
-        {
-          "sku": "951200",
-          "existencias": null,
-          "fotos": [
-            "fotos/thule-techo/rain-gutter-9512/951200-1.webp"
-          ]
-        }
-      ]
-    },
-
-    // ---------- Thule Surf Pads Wide 20" ----------
+    // ---------- Thule Surf Pads Wide ----------
     {
       "id": "thule-surf-pads-wide-20",
       "marca": "thule",
       "categoria": "overland",
-      "modelo": "Thule Surf Pads Wide 20\"",
+      "modelo": "Thule Surf Pads Wide",
       "subtitulo": "Almohadillas para llevar tablas de surf o SUP sobre barras anchas",
+      "secciones": [
+        {
+          "titulo": "Descripción",
+          "texto": "Una manera rápida y fácil de transportar todo tipo de equipo de deportes acuáticos con seguridad y protección."
+        },
+        {
+          "titulo": "Características",
+          "lista": [
+            "Espuma de alta densidad que protege tablas y botes durante el transporte",
+            "Superficie antideslizante integrada que mantiene la carga en su lugar",
+            "Cubierta de nailon 600D duradera y resistente a los rayos UV",
+            "Fácil de poner y quitar con cierre de gancho y bucle",
+            "Ideal para tablas de surf, SUP y windsurf",
+            "Para usar con correas Thule"
+          ]
+        }
+      ],
       "detalles": [
-        [
-          "Largo",
-          "20\" (51 cm)"
-        ],
-        ["Código Thule", "845000"]
+        ["Capacidad", "2 tablas"],
+        ["Se ajusta a", "Thule WingBar Evo, SquareBar Evo y SlideBar"]
       ],
       "variantes": [
         {
+          "version": "20\" (51 cm)",
           "sku": "845000",
-          "precio": 43000,
+          "precio": 42940,
           "existencias": null,
           "fotos": [
             "fotos/thule-techo/surf-pads/845000-1.webp",
             "fotos/thule-techo/surf-pads/845000-2.webp",
             "fotos/thule-techo/surf-pads/845000-3.webp"
+          ]
+        },
+        {
+          "version": "30\" (76 cm)",
+          "sku": "846000",
+          "precio": 51980,
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/surf-pads/845000-1.webp",
+            "fotos/thule-techo/surf-pads/845000-2.webp",
+            "fotos/thule-techo/surf-pads/845000-3.webp"
+          ]
+        }
+      ]
+    },
+
+    // ---------- Thule Strap 275 cm (par) ----------
+    {
+      "id": "thule-strap-275",
+      "marca": "thule",
+      "categoria": "accesorios",
+      "modelo": "Thule Strap 275 cm (par)",
+      "subtitulo": "Juego de 2 correas de carga de 275 cm",
+      "secciones": [
+        {
+          "titulo": "Descripción",
+          "texto": "Correas resistentes para asegurar tu carga en las barras de techo: tablas, kayaks y equipo."
+        }
+      ],
+      "detalles": [
+        ["Incluye", "2 correas"],
+        ["Largo", "275 cm"],
+        ["Resistencia", "300 kg"],
+        ["Código Thule", "524000"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "524000",
+          "precio": 22600,
+          "existencias": null,
+          "fotos": [
+            "fotos/thule-techo/strap/524000-1.webp"
           ]
         }
       ]
@@ -1616,26 +1567,6 @@ window.GAME_CATALOGO = {
           "fotos": [
             "fotos/thule-techo/espumas/cc-111-1.webp"
           ]
-        }
-      ]
-    },
-
-    // ---------- Thule Bike Frame Adapter ----------
-    {
-      "id": "thule-bike-frame-adapter",
-      "marca": "thule",
-      "categoria": "accesorios",
-      "modelo": "Thule Bike Frame Adapter",
-      "subtitulo": "Adaptador para llevar bicicletas de cuadro no estándar en portabicicletas",
-      "detalles": [
-        ["Ideal para", "Bicicletas de cuadro no estándar: de mujer, BMX y de descenso"],
-        ["Código Thule", "982"]
-      ],
-      "variantes": [
-        {
-          "sku": "982",
-          "existencias": null,
-          "fotos": ["fotos/thule-techo/bike-frame-adapter/982-1.webp", "fotos/thule-techo/bike-frame-adapter/982-2.webp"]
         }
       ]
     },
@@ -3279,5 +3210,81 @@ window.GAME_CATALOGO = {
       ]
     }
 
+    /* =====================  PIONEER · PARLANTES  =====================
+       Audio para el carro. */
+    ,{
+      "id": "pioneer-ts-f1034r",
+      "marca": "pioneer",
+      "categoria": "parlantes",
+      "modelo": "Pioneer TS-F1034R",
+      "subtitulo": "Parlantes de 4\" (10 cm) de 2 vías para el carro",
+      "detalles": [
+        ["Tamaño", "4\" (10 cm)"],
+        ["Tipo", "Coaxial de 2 vías"],
+        ["Potencia máxima", "150 W"],
+        ["Contenido", "Par de parlantes"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "TS-F1034R",
+          "precio": 22500,
+          "existencias": 20,
+          "fotos": []
+        }
+      ]
+    }
+
+    /* =====================  FOCAL · PARLANTES  =====================
+       Fotos oficiales de focal.com (fotos/focal/). */
+    ,{
+      "id": "focal-acx-100",
+      "marca": "focal",
+      "categoria": "parlantes",
+      "modelo": "Focal Auditor ACX 100",
+      "subtitulo": "Kit coaxial de 2 vías de 4\" (100 mm)",
+      "detalles": [
+        ["Diámetro del woofer", "100 mm (4\")"],
+        ["Tipo", "Coaxial de 2 vías"],
+        ["Potencia máxima", "60 W"],
+        ["Tweeter", "Domo invertido"],
+        ["Canasta", "Acero"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "ACX100",
+          "precio": null,
+          "existencias": 2,
+          "fotos": ["fotos/focal/acx-100/acx-100-1.webp", "fotos/focal/acx-100/acx-100-2.webp", "fotos/focal/acx-100/acx-100-3.webp"]
+        }
+      ]
+    }
+    ,{
+      "id": "focal-ase-130",
+      "marca": "focal",
+      "categoria": "parlantes",
+      "modelo": "Focal Auditor ASE 130",
+      "subtitulo": "Kit de componentes de 2 vías de 5.25\" (130 mm)",
+      "detalles": [
+        ["Diámetro del woofer", "130 mm (5.25\")"],
+        ["Tipo", "Componentes separados de 2 vías (woofers, tweeters y crossover)"],
+        ["Potencia máxima", "100 W"],
+        ["Tweeter", "Domo invertido"],
+        ["Canasta", "Acero"]
+      ],
+      "variantes": [
+        {
+          "color": "Negro",
+          "muestra": "#1c1c1e",
+          "sku": "FCL-ASE130",
+          "precio": 75000,
+          "existencias": 3,
+          "fotos": ["fotos/focal/ase-130/ase-130-1.webp", "fotos/focal/ase-130/ase-130-2.webp", "fotos/focal/ase-130/ase-130-3.webp"]
+        }
+      ]
+    }
   ]
 };
