@@ -79,6 +79,25 @@ module.exports = async (req, res) => {
 
   let body = req.body || {};
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+
+  // Compra de PRUEBA: solo con META_TEST_EVENT_CODE activo. No toca la base de datos
+  // (no crea pedidos, no descuenta inventario). Meta la muestra solo en "Probar eventos".
+  if (body.prueba) {
+    if (!process.env.META_TEST_EVENT_CODE) return res.status(400).json({ error: 'La compra de prueba solo funciona con META_TEST_EVENT_CODE configurado en Vercel' });
+    try {
+      const adm = await sb('/rest/v1/admins?select=user_id', { token });
+      if (!Array.isArray(adm) || !adm.length) return res.status(403).json({ error: 'Solo administradores' });
+      const numero = 'PRUEBA-' + Date.now();
+      const ped = {
+        numero, total: 1000, items: [{ sku: 'PRUEBA-META', cantidad: 1, precio: 1000 }],
+        rastreo: { consent: true, eid: 'prueba-panel-game', ua: String(req.headers['user-agent'] || ''), fbp: body.fbp || undefined, url: 'https://game-tienda.vercel.app/' }
+      };
+      const meta = await enviarPurchase(ped);
+      return res.status(200).json({ ok: true, prueba: true, meta });
+    } catch (e) {
+      return res.status(e.status === 401 || e.status === 403 ? e.status : 500).json({ error: e.message });
+    }
+  }
   const id = Number(body.id);
   if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Pedido inválido' });
 

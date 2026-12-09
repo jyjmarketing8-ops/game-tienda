@@ -508,7 +508,7 @@ function renderPedidos() {
   const F = [['cotizacion', 'Cotizaciones'], ['vendido', 'Vendidos'], ['cancelado', 'Cancelados'], ['todos', 'Todos']];
   const list = S.pedidos;
   app.innerHTML = `<h1>Pedidos</h1><p class="sub">Las cotizaciones llegan desde el carrito. Cuando el cliente paga, tocá <strong>Marcar vendido</strong>: se descuenta el inventario y se envía la compra (Purchase) a Meta. Cada cotización aparta sus unidades por 2 horas; si no la marcás vendida en ese tiempo, se liberan solas.</p>
-  <div class="filters">${F.map(([id, t]) => `<button type="button" data-fped="${id}" aria-pressed="${S.fPed === id}">${t}</button>`).join('')}<span class="spacer"></span><button type="button" class="btn ghost sm" data-act="reload-ped">Actualizar</button></div>
+  <div class="filters">${F.map(([id, t]) => `<button type="button" data-fped="${id}" aria-pressed="${S.fPed === id}">${t}</button>`).join('')}<span class="spacer"></span>${/-git-|localhost|127\.0\.0\.1/.test(location.hostname) ? `<button type="button" class="btn ghost sm" data-act="meta-test" title="Solo vista previa: envía una compra de prueba a Meta (Probar eventos) sin crear ni cambiar pedidos">Compra de prueba a Meta</button>` : ''}<button type="button" class="btn ghost sm" data-act="reload-ped">Actualizar</button></div>
   <div class="orders">${list.length ? list.map(orderHtml).join('') : `<div class="panel muted">No hay pedidos en esta lista.</div>`}</div>`;
 }
 function orderHtml(o) {
@@ -948,6 +948,15 @@ app.addEventListener('click', async e => {
         const r = await resp.json().catch(() => ({ error: 'La función api/compra solo funciona publicada en Vercel' }));
         if (!resp.ok) throw new Error(r.error || 'Error ' + resp.status);
         await loadPedidos(); renderPedidos(); toast(r.meta ? r.meta.estado : 'Listo', r.meta && !r.meta.enviado); break;
+      }
+      case 'meta-test': {
+        busy(t, true, 'Enviando…');
+        const fbp = (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || [])[1];
+        const resp = await fetch('api/compra', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() }, body: JSON.stringify({ id: 0, prueba: true, fbp }) });
+        const r = await resp.json().catch(() => ({ error: 'La función api/compra solo funciona publicada en Vercel' }));
+        busy(t, false);
+        if (!resp.ok) throw new Error(r.error || 'Error ' + resp.status);
+        toast(r.meta ? r.meta.estado : 'Listo', r.meta && !r.meta.enviado); break;
       }
       case 'inv-discard': S.dirty.clear(); renderInventario(); break;
       case 'inv-save': await invSave(t); break;
