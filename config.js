@@ -8,7 +8,7 @@ window.GAME_CONFIG = {
   // WhatsApp de GAMÉ. Puede ir con o sin +506, espacios o guiones:
   //   "+506 8888-7777"  o  "88887777"  (si son 8 dígitos se agrega 506).
   // Si queda vacío, los botones de pedido se desactivan.
-  whatsapp: "+506 8326-7381",
+  whatsapp: "+506 8440-3333",
 
   // Meta Pixel (conjunto de datos "Game Thule")
   // Solo se activa si la persona acepta el aviso de privacidad.
