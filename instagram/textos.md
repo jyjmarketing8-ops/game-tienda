@@ -77,5 +77,11 @@ Pedí por WhatsApp al 8440 3333. Envíos por Correos de Costa Rica o retiro en P
 
 ## Cómo editar
 
-- **En Adobe Express:** cada lámina es editable (textos, colores y fotos).
+- **En Adobe Express:** cada lámina es editable (textos, colores y fotos). Los documentos:
+  1. [GAMÉ · 1 Navidad](https://new.express.adobe.com/id/urn:aaid:sc:US:e8e59845-1770-42fc-b3fd-32d59bc9f3a8)
+  2. [GAMÉ · 2 Mochilas Thule](https://new.express.adobe.com/id/urn:aaid:sc:US:056ff1f1-8a83-463b-b496-585ac4cb6577)
+  3. [GAMÉ · 3 Bolsos y organizadores Thule](https://new.express.adobe.com/id/urn:aaid:sc:US:4e43629c-3158-4e8f-95f5-ea7209cfb188)
+  4. [GAMÉ · 4 Vasos Yukon](https://new.express.adobe.com/id/urn:aaid:sc:US:0e6cf014-a47f-47ef-a647-98484e226747)
+  5. [GAMÉ · 5 Camping KOP](https://new.express.adobe.com/id/urn:aaid:sc:US:d179972e-f85f-4315-a61e-75660170d61f)
+- **Para exportar a Instagram:** en Express, Descargar → PNG → todas las páginas.
 - **Para regenerar con otros precios o productos:** cambiá los textos en `instagram/generar.py` y corré `python3 instagram/generar.py` (vista previa en `instagram/*.html`).
