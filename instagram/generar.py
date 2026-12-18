@@ -2,8 +2,9 @@
 """
 Genera los carruseles de Instagram de GAMÉ (1080 x 1350, formato 4:5).
 
-  python3 instagram/generar.py            -> HTML con fotos locales (vista previa)
-  python3 instagram/generar.py --remoto   -> HTML con fotos públicas en GitHub (para Adobe Express)
+  python3 instagram/generar.py                  -> HTML con fotos locales (vista previa)
+  python3 instagram/generar.py --express CARPETA -> HTML con las fotos dentro (base64) y tipografías
+                                                    de Adobe Fonts, listo para importar en Adobe Express
 
 Cada carrusel es un HTML con una <section class="slide"> por lámina.
 Precios y existencias salen de los textos de abajo (revisarlos contra el panel antes de publicar).
@@ -16,7 +17,10 @@ from scipy import ndimage
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(RAIZ, 'instagram')
 IMG = os.path.join(OUT, 'img')
-REMOTO = 'https://raw.githubusercontent.com/jyjmarketing8-ops/game-tienda/claude/trusting-feynman-tncal5/instagram/img/'
+import base64
+# Kit de Adobe Fonts (Playfair Display + DM Sans). Las mismas tipografías están en Google Fonts para la vista previa.
+KIT = '<link rel="stylesheet" href="https://use.typekit.net/sdr3maw.css">'
+GOOGLE = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">'
 
 WHATSAPP = '8440 3333'
 MAGENTA = '#ED185A'
@@ -116,7 +120,11 @@ def cabecera(n, total, tinta, derecha=None, punto=MAGENTA):
             + texto(616, 62, 400, esc(d), 'contador', f'color:{tinta};text-align:right'))
 
 def src(nombre, remoto):
-    return (REMOTO if remoto else 'img/') + nombre
+    if not remoto:
+        return 'img/' + nombre
+    tipo = 'image/jpeg' if nombre.endswith('.jpg') else 'image/png'
+    with open(os.path.join(IMG, nombre), 'rb') as f:
+        return f'data:{tipo};base64,' + base64.b64encode(f.read()).decode()
 
 def lamina_producto(p, n, total, remoto):
     color = p['color']; claro = lum(color) > .42
@@ -177,22 +185,22 @@ def lamina_cierre(c, total):
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#d8d5d0;font-family:'Instrument Sans',sans-serif}
+body{background:#d8d5d0;font-family:'dm-sans','DM Sans',sans-serif}
 .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#fff;margin:0 auto 40px}
 .slide>*{position:absolute}
-.marca{font-family:'Fraunces',serif;font-weight:900;font-size:40px;line-height:58px;letter-spacing:-.01em}
-.contador{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em}
-.fantasma{font-family:'Fraunces',serif;font-weight:300;font-size:420px;line-height:420px;letter-spacing:-.04em;color:#ECE8E2}
-.titulo{font-family:'Fraunces',serif;font-weight:900;font-size:128px;line-height:122px;letter-spacing:-.025em;word-spacing:.1em}
-.etiqueta{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:24px;line-height:32px;letter-spacing:.16em;text-transform:uppercase}
-.nombre{font-family:'Fraunces',serif;font-weight:900;font-size:88px;line-height:92px;letter-spacing:-.02em;word-spacing:.08em}
+.marca{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:40px;line-height:58px;letter-spacing:-.01em}
+.contador{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em}
+.fantasma{font-family:'playfair-display','Playfair Display',serif;font-weight:400;font-size:420px;line-height:420px;letter-spacing:-.04em;color:#ECE8E2}
+.titulo{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:128px;line-height:122px;letter-spacing:-.025em;word-spacing:.1em}
+.etiqueta{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:24px;line-height:32px;letter-spacing:.16em;text-transform:uppercase}
+.nombre{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:88px;line-height:92px;letter-spacing:-.02em;word-spacing:.08em}
 .nombre.largo{font-size:72px;line-height:76px}
 .nombre.medio{font-size:62px;line-height:68px}
-.dato{font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:28px;line-height:38px}
-.precio{font-family:'Fraunces',serif;font-weight:900;font-size:58px;line-height:66px;letter-spacing:-.02em;white-space:nowrap}
-.desliza{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:30px;line-height:40px}
-.numero{font-family:'Fraunces',serif;font-weight:900;font-size:178px;line-height:190px;letter-spacing:-.02em;word-spacing:.12em;white-space:nowrap}
-.info{font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:30px;line-height:40px}
+.dato{font-family:'dm-sans','DM Sans',sans-serif;font-weight:400;font-size:28px;line-height:38px}
+.precio{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:56px;line-height:66px;letter-spacing:-.03em;white-space:nowrap}
+.desliza{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:30px;line-height:40px}
+.numero{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:172px;line-height:190px;letter-spacing:-.05em;white-space:nowrap}
+.info{font-family:'dm-sans','DM Sans',sans-serif;font-weight:400;font-size:30px;line-height:40px}
 """
 
 def documento(c, remoto):
@@ -213,9 +221,7 @@ def documento(c, remoto):
 <meta name="hz:slide-selector" content=".slide">
 <meta name="hz:canvas-width" content="{W}">
 <meta name="hz:canvas-height" content="{H}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+{KIT if remoto else GOOGLE}
 <style>{CSS}</style>
 </head>
 <body>
@@ -335,9 +341,11 @@ def carruseles():
     ]
 
 if __name__ == '__main__':
-    remoto = '--remoto' in sys.argv
+    remoto = '--express' in sys.argv
+    destino = sys.argv[sys.argv.index('--express') + 1] if remoto else OUT
+    os.makedirs(destino, exist_ok=True)
     for c in carruseles():
-        nombre = c['archivo'] + ('-express' if remoto else '') + '.html'
-        with open(os.path.join(OUT, nombre), 'w', encoding='utf-8') as f:
+        nombre = c['archivo'] + '.html'
+        with open(os.path.join(destino, nombre), 'w', encoding='utf-8') as f:
             f.write(documento(c, remoto))
         print(nombre, len(c['productos']) + 2, 'láminas')
