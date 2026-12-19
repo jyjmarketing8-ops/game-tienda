@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<title>GAMÉ · Vasos y botellas Yukon Outfitters · animado</title>
+<meta name="duracion" content="5.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#d8d5d0;font-family:'dm-sans','DM Sans',sans-serif}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#fff;margin:0 auto 40px}
+.slide>*{position:absolute}
+.marca{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:40px;line-height:58px;letter-spacing:-.01em}
+.contador{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em}
+.fantasma{font-family:'playfair-display','Playfair Display',serif;font-weight:400;font-size:420px;line-height:420px;letter-spacing:-.04em;color:#ECE8E2}
+.titulo{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:128px;line-height:122px;letter-spacing:-.025em;word-spacing:.1em}
+.etiqueta{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:24px;line-height:32px;letter-spacing:.16em;text-transform:uppercase}
+.nombre{font-family:'playfair-display','Playfair Display',serif;font-weight:900;font-size:88px;line-height:92px;letter-spacing:-.02em;word-spacing:.08em}
+.nombre.largo{font-size:72px;line-height:76px}
+.nombre.medio{font-size:62px;line-height:68px}
+.dato{font-family:'dm-sans','DM Sans',sans-serif;font-weight:400;font-size:28px;line-height:38px}
+.precio{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:56px;line-height:66px;letter-spacing:-.03em;white-space:nowrap}
+.desliza{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:30px;line-height:40px}
+.numero{font-family:'dm-sans','DM Sans',sans-serif;font-weight:600;font-size:172px;line-height:190px;letter-spacing:-.05em;white-space:nowrap}
+.info{font-family:'dm-sans','DM Sans',sans-serif;font-weight:400;font-size:30px;line-height:40px}
+
+.slide p{position:absolute}
+.foto img{width:100%;height:100%;display:block;animation:deriva 4.85s linear 0.15s both}
+.aro{position:absolute;overflow:visible;pointer-events:none}
+.aro path{stroke-dasharray:1;stroke-dashoffset:1;
+  animation:traza var(--d) cubic-bezier(0.77,0,0.175,1) var(--r) forwards, sale .3s cubic-bezier(0.23,1,0.32,1) 4.4s forwards}
+.entra{animation:sube var(--d) cubic-bezier(0.23,1,0.32,1) var(--r) both, baja .3s cubic-bezier(0.23,1,0.32,1) 4.4s forwards}
+.aparece{animation:aparece var(--d) cubic-bezier(0.23,1,0.32,1) var(--r) both, sale .3s cubic-bezier(0.23,1,0.32,1) 4.4s forwards}
+.empuja{animation:empuja .7s cubic-bezier(0.77,0,0.175,1) 2.4s both}
+@keyframes sube{from{opacity:0;transform:translateY(var(--dy)) scale(var(--s0,1))}}
+@keyframes aparece{from{opacity:0}}
+@keyframes baja{to{opacity:0;transform:translateY(calc(var(--dy) * .35))}}
+@keyframes sale{to{opacity:0}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes deriva{from{transform:scale(1)}to{transform:scale(1.03)}}
+@keyframes empuja{50%{transform:translateX(10px)}}
+</style>
+</head>
+<body>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<svg class="aro" viewBox="0 0 1080 1350" style="left:0;top:0;width:1080px;height:1350px"><path pathLength="1" d="M1080.0 157.0 A373.0 373.0 0 0 0 1080.0 903.0" style="--r:0.15s;--d:1.1s" fill="none" stroke="#ED185A" stroke-width="14"/></svg>
+<p class="titulo" style="left:60px;top:150px;width:960px;color:#151515;">De 32 a<br>10 onzas.</p>
+<div class="foto entra" style="left:367px;top:440px;width:219px;height:490px;--r:0.25s;--dy:68px;--s0:0.96;--d:0.8s"><img alt="Vasos Yukon Double Pint, Freedom Tumbler y Freedom Wine" src="../img/portada-yukon-1.png"></div>
+<div class="foto entra" style="left:626px;top:509px;width:191px;height:421px;--r:0.37s;--dy:63px;--s0:0.96;--d:0.8s"><img alt="Vasos Yukon Double Pint, Freedom Tumbler y Freedom Wine" src="../img/portada-yukon-2.png"></div>
+<div class="foto entra" style="left:857px;top:685px;width:159px;height:245px;--r:0.45999999999999996s;--dy:52px;--s0:0.96;--d:0.8s"><img alt="Vasos Yukon Double Pint, Freedom Tumbler y Freedom Wine" src="../img/portada-yukon-3.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">Yukon Outfitters</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#ED185A"></div>
+<p class="etiqueta" style="left:64px;top:1006px;width:952px;color:#FFD3E0;">Yukon Outfitters · Acero inoxidable</p>
+<p class="nombre medio" style="left:64px;top:1048px;width:952px;color:#FFFFFF;">Vasos y botellas térmicas, de la más grande a la más chica</p>
+<p class="dato" style="left:64px;top:1252px;width:640px;color:#FFD3E0;">Ordenados por onzas</p>
+<p class="desliza empuja" style="left:616px;top:1244px;width:400px;color:#FFFFFF;text-align:right">Deslizá →</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">32</p>
+<div class="shape" style="left:-380px;top:150px;width:760px;height:760px;border:14px solid #ED185A;border-radius:50%;box-sizing:border-box"></div>
+<div class="foto entra" style="left:515px;top:210px;width:229px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Surge" src="../img/ysb32wht-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">02 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#E7E4DE"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#504f4d;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Botella · 32 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#151515;--r:0.3s;--dy:22px;--d:0.65s;">Surge</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#504f4d;--r:0.42000000000000004s;--d:.5s">Blanco · tapa de rosca · 946 ml</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#151515;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">₡26 000</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">32</p>
+<div class="foto entra" style="left:473px;top:210px;width:313px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Double Pint" src="../img/ydp32tbpvd-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">03 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#1D7377"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#c0d8d9;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Vaso · 32 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#FFFFFF;--r:0.3s;--dy:22px;--d:0.65s;">Double Pint</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#c0d8d9;--r:0.42000000000000004s;--d:.5s">Teal con cobre · 946 ml</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#FFFFFF;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">₡23 000</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">20</p>
+<div class="foto entra" style="left:471px;top:210px;width:317px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Freedom Tumbler" src="../img/mgyt20mg-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">04 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#E9A23B"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#503c20;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Vaso · 20 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#151515;--r:0.3s;--dy:22px;--d:0.65s;">Freedom Tumbler</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#503c20;--r:0.42000000000000004s;--d:.5s">4 colores · 591 ml</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#151515;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">Desde ₡14 000</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">16</p>
+<div class="foto entra" style="left:313px;top:210px;width:633px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Freedom Mug" src="../img/yomg16nb-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">05 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#22304F"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#c1c5ce;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Taza · 16 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#FFFFFF;--r:0.3s;--dy:22px;--d:0.65s;">Freedom Mug</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#c1c5ce;--r:0.42000000000000004s;--d:.5s">Navy · con agarradera · 473 ml</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#FFFFFF;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">₡17 500</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">16</p>
+<div class="foto entra" style="left:472px;top:210px;width:316px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Kids Bottle" src="../img/ykb16nb-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">06 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#8C96A1"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#dfe2e5;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Botella para niños · 16 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#FFFFFF;--r:0.3s;--dy:22px;--d:0.65s;">Kids Bottle</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#dfe2e5;--r:0.42000000000000004s;--d:.5s">Navy · tapa con pajilla</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#FFFFFF;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">₡16 000</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:960px;background:#FFFFFF"></div>
+<p class="fantasma aparece" style="left:36px;top:96px;width:1000px;--r:0.15s;--d:.7s">10</p>
+<div class="foto entra" style="left:402px;top:210px;width:455px;height:700px;--r:0.15s;--dy:56px;--s0:0.96;--d:0.8s"><img alt="Freedom Wine" src="../img/yowt1003-1.png"></div>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#151515;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#151515;text-align:right;">07 / 08</p>
+<div class="shape" style="left:0px;top:960px;width:1080px;height:390px;background:#6B1F2A"></div>
+<p class="etiqueta entra" style="left:64px;top:1006px;width:952px;color:#d6c0c3;--r:0.3s;--dy:10px;--d:0.6s;">Yukon · Copa · 10 oz</p>
+<p class="nombre entra" style="left:64px;top:1048px;width:952px;color:#FFFFFF;--r:0.3s;--dy:22px;--d:0.65s;">Freedom Wine</p>
+<p class="dato aparece" style="left:64px;top:1252px;width:620px;color:#d6c0c3;--r:0.42000000000000004s;--d:.5s">Maroon o Seafoam · 296 ml</p>
+<p class="precio entra" style="left:596px;top:1226px;width:420px;color:#FFFFFF;text-align:right;--r:0.42000000000000004s;--dy:16px;--d:0.6s;">₡14 000</p>
+</section>
+<section class="slide">
+<div class="shape" style="left:0px;top:0px;width:1080px;height:1350px;background:#151515"></div>
+<svg class="aro" viewBox="0 0 1080 1350" style="left:0;top:0;width:1080px;height:1350px"><path pathLength="1" d="M1098.5 1100.0 A443.0 443.0 0 0 0 744.3 1362.0" style="--r:0.25s;--d:1.1s" fill="none" stroke="#ED185A" stroke-width="14"/></svg>
+<div class="shape" style="left:64px;top:74px;width:16px;height:16px;background:#ED185A;border-radius:50%"></div><p class="marca" style="left:90px;top:52px;width:300px;color:#FFFFFF;">GAMÉ</p><p class="contador" style="left:616px;top:62px;width:400px;color:#FFFFFF;text-align:right;">08 / 08</p>
+<p class="titulo entra" style="left:60px;top:250px;width:960px;color:#FFFFFF;--r:0.15s;--dy:18px;--d:0.65s;">Pedí por</p>
+<p class="titulo entra" style="left:60px;top:372px;width:960px;color:#FFFFFF;--r:0.25s;--dy:18px;--d:0.65s;">WhatsApp</p>
+<p class="etiqueta aparece" style="left:64px;top:560px;width:900px;color:#9B9893;--r:0.37s;--d:.5s">WHATSAPP · +506</p>
+<p class="numero entra" style="left:56px;top:596px;width:1000px;color:#ED185A;--r:0.43000000000000005s;--dy:32px;--d:0.8s;">8440 3333</p>
+<div class="shape aparece" style="left:64px;top:838px;width:952px;height:2px;background:#3A3936;--r:0.6s;--d:.5s"></div>
+<p class="info entra" style="left:64px;top:878px;width:900px;color:#E9E6E1;--r:0.6s;--dy:8px;--d:0.55s;">Envíos por Correos de Costa Rica</p>
+<p class="info entra" style="left:64px;top:930px;width:900px;color:#E9E6E1;--r:0.6s;--dy:8px;--d:0.55s;">Retiro en Parabrisas Joan, 1 km al norte del Hospital San Carlos</p>
+<p class="info entra" style="left:64px;top:982px;width:900px;color:#E9E6E1;--r:0.6s;--dy:8px;--d:0.55s;">Catálogo completo en el link de la bio</p>
+</section>
+</body>
+</html>
