@@ -13,8 +13,10 @@ Qué suena (solo lo que guía la vista; lo decorativo va callado o muy bajo):
   Portada   tres "bloop" en Do-Mi-Sol, uno por producto y paneados de izquierda a derecha,
             pop con "Deslizá" y un roce cuando la flecha empuja.
   Cierre    whoosh con el titular, campanita de dos notas con el 8440 3333, roce con el subrayado.
-  Escena    sonidos naturales: viento tibio entre hojas en loop, cierre de mochila mientras la foto
-            enfoca, dos pájaros que silban lejos y un toque suave cuando aparece el botón de WhatsApp.
+  Escena    sonidos naturales: viento tibio entre hojas en loop, dos pájaros que silban lejos (en otro
+            momento en cada lámina) y un toque suave cuando aparece el botón de WhatsApp. Cada lámina suma
+            el sonido de su movimiento: luz que entra, cierre de mochila, paso de cámara, motor de enfoque,
+            ráfaga, iris, contador, hebilla o los dígitos del número.
   Salida    a los 4,45 s un whoosh corto que baja; el audio termina en silencio, igual que empieza
             (en la escena el ambiente sigue y se une con el principio sin corte).
 """
@@ -105,6 +107,17 @@ class Mezcla:
         s[-k:] *= np.linspace(1, 0, k)
         s = s[:max(0, N - i)] * 10 ** (db / 20)
         a = (1 - pan) / 2
+        self.l[i:i + len(s)] += s * np.sqrt(a)
+        self.r[i:i + len(s)] += s * np.sqrt(1 - a)
+
+    def pon_paneo(self, s, t, db, pan0, pan1):
+        """Como pon, pero el sonido viaja de pan0 a pan1 (para un movimiento de cámara lateral)."""
+        i = int(round(t * SR))
+        s = s.copy()
+        k = min(len(s), int(.012 * SR))
+        s[-k:] *= np.linspace(1, 0, k)
+        s = s[:max(0, N - i)] * 10 ** (db / 20)
+        a = (1 - np.linspace(pan0, pan1, len(s))) / 2
         self.l[i:i + len(s)] += s * np.sqrt(a)
         self.r[i:i + len(s)] += s * np.sqrt(1 - a)
 
@@ -226,21 +239,152 @@ def roce(dur=.4, semilla=6):
     y *= pasa_bajos(np.abs(r.standard_normal(len(t))), 45) * np.sin(np.pi * k) ** 1.5
     return y / np.abs(y).max()
 
-def escena(final=False):
-    """final=True es la lámina de cierre: sin el cierre de mochila; el toque cae cuando entra el número."""
+def oleada(dur=1.6, semilla=21):
+    """Aire tibio que crece despacio y se abre a agudos: acompaña la luz que entra en la portada."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    y = svf_bandpass(r.standard_normal(len(t)), 380 * (2600 / 380) ** (k ** 1.6), .55)
+    y *= np.sin(np.pi * np.minimum(k / .7, 1) / 2) ** 2 * np.cos(np.pi / 2 * np.clip((k - .7) / .3, 0, 1)) ** 2
+    return y / np.abs(y).max()
+
+def deslizar(dur=.9, semilla=22):
+    """Paso de cámara de lado: aire grave y ancho, sin agudos, que nace y se va suave."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    y = svf_bandpass(r.standard_normal(len(t)), 260 + 520 * np.sin(np.pi * k), .6)
+    y += .5 * pasa_bajos(r.standard_normal(len(t)), 140) * 6
+    y *= np.sin(np.pi * k) ** 1.4
+    return y / np.abs(y).max()
+
+def servo(dur=1.0, semilla=23):
+    """Motor de enfoque de un lente: zumbido fino que sube un poco de tono y frena."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    f = 1150 + 380 * (1 - (1 - k) ** 2) + 18 * np.sin(2 * np.pi * 31 * t)
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(fase) + .35 * np.sin(2 * fase) + .15 * np.sin(3.01 * fase)
+    y += .5 * svf_bandpass(r.standard_normal(len(t)), np.full(len(t), 2400.0), 3) / 3
+    y *= np.sin(np.pi * np.minimum(k / .1, 1) / 2) * np.cos(np.pi / 2 * np.clip((k - .78) / .22, 0, 1))
+    y = pasa_bajos(y, 4200)
+    return y / np.abs(y).max()
+
+def clic_foco(semilla=24):
+    """Confirmación de enfoque: dos clics mecánicos chiquitos, muy juntos."""
+    r = np.random.default_rng(semilla)
+    t = t_(.06)
+    y = np.zeros(len(t))
+    for d, a in ((0, 1), (.022, .6)):
+        i = int(d * SR)
+        n = len(t) - i
+        y[i:] += a * np.diff(r.standard_normal(n + 1)) * np.exp(-np.arange(n) / SR / .0011)
+    y = svf_bandpass(y, np.full(len(t), 3600.0), 1.4)
+    return y / np.abs(y).max()
+
+def rafaga(dur=1.1, semilla=25):
+    """Ráfaga de viento que sube y baja, para el paneo vertical."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    y = svf_bandpass(r.standard_normal(len(t)), 520 + 1300 * np.sin(np.pi * k) ** 2, .7)
+    y *= np.sin(np.pi * k) ** 2 * (1 + .25 * np.sin(2 * np.pi * 7 * t))
+    return y / np.abs(y).max()
+
+def diafragma(dur=1.0, semilla=26):
+    """El iris de una cámara que se abre: hojitas de metal que chasquean cada vez más espaciadas y un golpe suave al final."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    y = np.zeros(len(t))
+    tiempos = np.cumsum([.0, .045, .05, .058, .068, .082, .1, .125, .16])
+    for k, d in enumerate(tiempos):
+        i = int(d * SR)
+        n = min(int(.012 * SR), len(t) - i)
+        y[i:i + n] += (1 - k * .06) * np.diff(r.standard_normal(n + 1)) * np.exp(-np.arange(n) / SR / .0016)
+    y = svf_bandpass(y, np.full(len(t), 4200.0), 1.1)
+    y /= np.abs(y).max()
+    i = int((tiempos[-1] + .05) * SR)
+    tt = t[:len(t) - i]
+    y[i:] += .55 * np.sin(2 * np.pi * np.cumsum(140 + 80 * np.exp(-tt / .012)) / SR) * envolvente(tt, .002, .03)
+    return y / np.abs(y).max()
+
+def contador(dur=1.15, n=16, semilla=27):
+    """Ruedas de un contador que giran y frenan: tics que empiezan seguidos y se espacian como la curva de salida."""
+    r = np.random.default_rng(semilla)
+    y = np.zeros(int(dur * SR))
+    u = np.linspace(0, 1, n + 1)[1:]
+    for k, v in enumerate(u):
+        d = dur * (1 - (1 - v) ** (1 / 3)) * .9               # inversa de una salida rápida: los tics se espacian al final
+        i = int(d * SR)
+        m = min(int(.008 * SR), len(y) - i)
+        y[i:i + m] += (.55 + .45 * v) * np.diff(r.standard_normal(m + 1)) * np.exp(-np.arange(m) / SR / .0009)
+    y = svf_bandpass(y, np.full(len(y), 3000.0), 1.6)
+    return y / np.abs(y).max()
+
+def hebilla(semilla=28):
+    """Hebilla plástica que cierra: clic agudo y un clac más grave enseguida."""
+    r = np.random.default_rng(semilla)
+    t = t_(.12)
+    y = np.zeros(len(t))
+    for d, f, a in ((0, 2800.0, .8), (.04, 1500.0, 1)):
+        i = int(d * SR)
+        n = min(int(.03 * SR), len(t) - i)
+        golpe_ = np.diff(r.standard_normal(n + 1)) * np.exp(-np.arange(n) / SR / .0025)
+        y[i:i + n] += a * svf_bandpass(golpe_, np.full(n, f), 2.2)
+    return y / np.abs(y).max()
+
+def tic_suave(semilla=29):
+    r = np.random.default_rng(semilla)
+    t = t_(.03)
+    y = svf_bandpass(np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .0012), np.full(len(t), 2200.0), 1.2)
+    return y / np.abs(y).max()
+
+PAJAROS = {   # (segundo, dB, paneo) de los dos pájaros en cada lámina: nunca caen igual de una lámina a la otra
+    0: ((1.95, -24, -.55), (3.35, -27, .6)),  1: ((1.55, -24, -.6), (3.0, -27, .65)),
+    2: ((2.25, -25, .5), (3.7, -27, -.6)),    3: ((1.9, -25, -.4), (3.45, -27, .7)),
+    4: ((1.4, -24, .6), (2.85, -27, -.5)),    5: ((2.05, -24, -.65), (3.55, -27, .45)),
+    6: ((2.4, -25, .55), (3.75, -27, -.55)),  7: ((1.7, -24, -.5), (3.2, -27, .6)),
+    8: ((2.05, -25, .6), (3.4, -28, -.6)),
+}
+
+def escena(indice=1, total=9):
+    """Perfil de foto realista: ambiente y pájaros en todas, y un sonido propio que sigue la animación de cada lámina.
+    indice 0 es la portada, total-1 el cierre; del 1 al 7 van Aion, Paramount, Chasm, Subterra, Indago, EnRoute y Lithos."""
+    final = indice == total - 1 and total > 1
     m = Mezcla()
     amb = ambiente_calido()
     m.l += amb * 10 ** (-25 / 20)
     m.r += np.roll(amb, int(.017 * SR)) * 10 ** (-25 / 20)
-    if final:
-        m.pon(toque(), T0 + .3, -15)                            # entra el 8440 3333
-        m.pon(roce(.3, 8), T0 + .55, -26, .3)                   # se dibuja el subrayado
+    boton = T0 + .66                                               # el botón de WhatsApp aparece en todas las de producto
+    if indice == 0:                                                # portada: la luz entra y el sol barre la pared
+        m.pon(oleada(), T0, -15)
+        m.pon(toque(), T0 + .76, -18, .35)                         # "Deslizá"
+        m.pon(roce(.3, 9), 2.55, -22, .45)                         # la flecha empuja
+    elif final:                                                    # cierre: cada dígito del 8440 3333 cae con un tic
+        m.pon(toque(), T0 + .3, -16)
+        for k, h in enumerate([0, .05, .09, .13, .16, .19, .21, .23]):
+            m.pon(tic_suave(30 + k), T0 + .3 + h + .2, -21 - (k % 2), -.4 + k * .11)
+        m.pon(roce(.3, 8), T0 + .62, -26, .3)                      # se dibuja el subrayado
     else:
-        m.pon(cierre_mochila(), T0 + .05, -13, -.15)            # firma de mochila mientras la foto enfoca
-        m.pon(toque(), T0 + .66, -17, .35)                      # aparece el botón de WhatsApp
+        plan = {
+            1: lambda: m.pon(cierre_mochila(), T0 + .05, -13, -.15),                  # Aion: enfoque y cierre de mochila
+            2: lambda: m.pon_paneo(deslizar(), T0, -15, -.7, .7),                      # Paramount: travelling de lado
+            3: lambda: (m.pon(servo(), T0 + .15, -24, .1),                             # Chasm: el lente cambia de foco
+                        m.pon(clic_foco(), T0 + 1.2, -15, .1)),
+            4: lambda: m.pon(rafaga(), T0, -17),                                       # Subterra: paneo vertical
+            5: lambda: m.pon(diafragma(), T0, -12, -.1),                               # Indago: el iris se abre
+            6: lambda: (m.pon(roce(.7, 12), T0, -17, -.1),                             # EnRoute: la cortina sube
+                        m.pon(contador(), T0 + .5, -14, .3)),                          #   y el precio gira
+            7: lambda: (m.pon(whoosh(.7, 1500, 420, ataque=.08, caida=.2), T0, -22),   # Lithos: la cámara se aleja
+                        m.pon(hebilla(), T0 + .3, -12, -.2)),
+        }
+        plan[indice]()
+        m.pon(toque(), boton, -17, .35)
+    (t1, d1, p1), (t2, d2, p2) = PAJAROS[indice % 9]
     m.pon(silbido([(2300, 2900, .14, .05), (2900, 2500, .11, .04), (3300, 3050, .1, .06),
-                   (2750, 2150, .2, 0)], semilla=1), 1.55, -24, -.6)          # yigüirro lejos, a la izquierda
-    m.pon(silbido([(3000, 2350, .26, .12), (3000, 2350, .26, 0)], 4.5, 3), 3.0, -27, .65)   # otro, más lejos
+                   (2750, 2150, .2, 0)], semilla=1 + indice), t1, d1, p1)        # yigüirro lejos
+    m.pon(silbido([(3000, 2350, .26, .12), (3000, 2350, .26, 0)], 4.5, 3 + indice), t2, d2, p2)
     m.pon(roce(), SALIDA - .05, -21)
     return m.final(circular=True)
 
@@ -249,7 +393,7 @@ def main(entrada, destino, perfil=None):
     if not clips:
         sys.exit('no hay clips en ' + entrada)
     if perfil == 'escena':
-        sonidos = [escena(final=(i == len(clips) - 1 and len(clips) > 1)) for i in range(len(clips))]
+        sonidos = [escena(i, len(clips)) for i in range(len(clips))]
     else:
         sonidos = [portada() if i == 0 else cierre() if i == len(clips) - 1 else producto() for i in range(len(clips))]
     tope = max(np.abs(s).max() for s in sonidos)

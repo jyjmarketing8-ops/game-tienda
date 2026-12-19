@@ -14,8 +14,8 @@ Fuentes (instagram/escenas/mochilas/fuente/):
   aion-escena.png    la Aion recortada de la foto aprobada (ya tiene la luz de la escena)
 La lámina 02 (Aion) usa las capas de instagram/escenas/aion-28l/, hechas con generar_escena.py.
 
-Cada mochila se pone con componer.py a su alto real (cm del catálogo) y la misma coreografía de la
-Aion: enfoque, cámara que se acerca con paralaje, sombras de hojas que se mecen y el texto que entra.
+Cada mochila se pone con componer.py a su alto real (cm del catálogo). Cada lámina tiene su propia
+coreografía (ver la tabla en la sección HTML); todas comparten escena, franja, curvas y salida.
 """
 import os, sys
 import numpy as np, cv2
@@ -78,9 +78,20 @@ def leer_rgb(ruta):
 def a_video(img):
     return cv2.resize(img, (W, FOTO_H), interpolation=cv2.INTER_AREA)
 
-def guardar_fondo(carpeta, fondo):
+def junta_y(x):
+    """Línea donde la pared se junta con la repisa en fondo-firefly.png (medida a ojo sobre una grilla)."""
+    return 862 - .088 * x
+
+def mascara_repisa(h, w):
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    return np.clip((yy - junta_y(xx) + 6) / 12, 0, 1)
+
+def guardar_fondo(carpeta, fondo, repisa=True):
     os.makedirs(carpeta, exist_ok=True)
-    ge.png(os.path.join(carpeta, 'fondo.png'), cv2.copyMakeBorder(a_video(fondo), M, M, M, M, cv2.BORDER_REFLECT_101))
+    borde = lambda im: cv2.copyMakeBorder(im, M, M, M, M, cv2.BORDER_REFLECT_101)
+    ge.png(os.path.join(carpeta, 'fondo.png'), borde(a_video(fondo)))
+    if repisa:
+        ge.png(os.path.join(carpeta, 'repisa.png'), borde(a_video(fondo)), borde(a_video(mascara_repisa(*fondo.shape[:2]))))
 
 def guardar_producto(carpeta, rgb, alfa):
     ge.png(os.path.join(carpeta, 'producto.png'), a_video(rgb), a_video(alfa))
@@ -116,84 +127,199 @@ def capas_portada(fondo):
     return (610 * ESC, 975 * ESC)
 
 def capas_cierre(fondo):
-    guardar_fondo(os.path.join(BASE, 'cierre'), fondo)
+    guardar_fondo(os.path.join(BASE, 'cierre'), fondo, repisa=False)
     return (W / 2, 900 * ESC)
 
 # ---------- HTML ----------
-def capa(src, escala, origen, producto=False):
-    ox, oy = origen[0] + M, origen[1] + M
-    estilo = f'left:{M}px;top:{M}px;width:{W}px;height:{FOTO_H}px' if producto else ''
-    return (f'<div class="capa" style="transform-origin:{ox:.0f}px {oy:.0f}px;--s:{escala}">'
-            f'<img alt="" src="{src}" style="{estilo}"></div>')
+# Cada lámina tiene su propio movimiento de cámara y su propia entrada de texto; todas comparten la escena,
+# la franja, la familia de curvas (ease-out para entrar, ease-in-out para volver) y la salida simultánea.
+#
+#   lámina      cámara (Lead)                                   texto (Support, huecos que se acortan)
+#   01 portada  sale el sol: de sombra fría a luz tibia + barrido de luz     líneas que suben dentro de una máscara
+#   02 Aion     enfoque y acercamiento (la aprobada)              sube
+#   03 Paramount travelling lateral con paralaje                  entra desde la izquierda
+#   04 Chasm    cambio de foco: de la pared a la mochila          aparece enfocándose
+#   05 Subterra paneo vertical: la cámara sube la mirada          crece desde 92 %
+#   06 Indago   iris: la foto se abre desde la mochila            el nombre palabra por palabra
+#   07 EnRoute  cortina que se levanta y la escena sube con ella  el precio gira como un contador
+#   08 Lithos   cámara en mano que retrocede                      el nombre se aprieta (letras que se juntan)
+#   09 cierre   enfoque suave                                     el número entra dígito por dígito
+#
+# El primer cuadro y el último son iguales: lo que la cámara hizo vuelve durante la salida (0,55 s).
+# Paralaje solo donde no rompe la escena: la repisa y la mochila siempre se mueven juntas (si no, la mochila
+# patinaría sobre su sombra) y entre pared y repisa solo hay diferencias de escala o corrimientos a lo largo
+# de la junta; un movimiento vertical se hace como paneo, sin paralaje, como una cámara que gira en el trípode.
 
-def foto(capas_html, mascara=None, suave=True):
-    m = ' class="hojas suave"' if suave else ' class="hojas"'
+CURVA = {'seno': SENO, 'sale': EO}
+
+def capa(src, origen, cam, producto=False, filtro=None):
+    """cam: (x0, y0, s0, x1, y1, s1). filtro: (f0, f1, duración, retraso) para el desenfoque de esa capa."""
+    ox, oy = origen[0] + M, origen[1] + M
+    x0, y0, s0, x1, y1, s1 = cam
+    estilo = f'left:{M}px;top:{M}px;width:{W}px;height:{FOTO_H}px' if producto else ''
+    img_anim = ''
+    if filtro:
+        f0, f1, d, r = filtro
+        img_anim = (f';--f0:{f0};--f1:{f1};animation:filtro {d}s {EO} {r}s both, vuelve-filtro .55s {EIO} {SALIDA}s forwards')
+    return (f'<div class="capa" style="transform-origin:{ox:.0f}px {oy:.0f}px;--x0:{x0}px;--y0:{y0}px;--s0:{s0};'
+            f'--x1:{x1}px;--y1:{y1}px;--s1:{s1}">'
+            f'<img alt="" src="{src}" style="{estilo}{img_anim}"></div>')
+
+def foto(capas_html, v, mascara=None, suave=True):
+    """v: dict con la entrada de la foto: lente (filtro), recorte (clip-path del marco), rayo, pulso, curva."""
+    marco = lente = ''
+    if v.get('recorte'):
+        c0, c1, d = v['recorte']
+        marco = (f' style="--c0:{c0};--c1:{c1};animation:recorte {d}s {EO} {T0}s both, '
+                 f'vuelve-recorte .55s {EIO} {SALIDA}s forwards"')
+    anims = []
+    if v.get('lente'):
+        f0, f1, d = v['lente']
+        lente += f'--f0:{f0};--f1:{f1};'
+        anims += [f'filtro {d}s {EO} {T0}s both', f'vuelve-filtro .55s {EIO} {SALIDA}s forwards']
+    if v.get('pulso'):
+        anims.append(f'pulso {DUR}s {SENO} both')
+    lente_estilo = f' style="{lente}animation:{", ".join(anims)}"' if anims else ''
+    hojas = ' class="hojas suave"' if suave else ' class="hojas"'
     if mascara:
-        m += (f' style="-webkit-mask:url({mascara}) {M}px {M}px/{W}px {FOTO_H}px no-repeat;'
-             f'mask:url({mascara}) {M}px {M}px/{W}px {FOTO_H}px no-repeat"')
-    return (f'<div class="marco"><div class="lente">{capas_html}'
-            f'<div{m}><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div>')
+        hojas += (f' style="-webkit-mask:url({mascara}) {M}px {M}px/{W}px {FOTO_H}px no-repeat;'
+                  f'mask:url({mascara}) {M}px {M}px/{W}px {FOTO_H}px no-repeat"')
+    rayo = '<div class="rayo"></div>' if v.get('rayo') else ''
+    return (f'<div class="marco"{marco}><div class="lente"{lente_estilo}>{capas_html}'
+            f'<div{hojas}><img alt="" src="../escenas/aion-28l/hojas.png"></div>{rayo}</div></div>')
 
 def cabecera(derecha):
     return f'<div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">{derecha}</p>'
 
-def entra(clase, contenido, r, dy, d=.6, s0=1, estilo=''):
-    return f'<p class="{clase} entra" style="{estilo};--r:{r}s;--dy:{dy}px;--d:{d}s;--s0:{s0}">{contenido}</p>'
+def t(clase, contenido, modo, r, estilo='', dy=None):
+    """Un texto con su modo de entrada. Todos salen juntos con la capa .textos."""
+    d = {'sube': .6, 'lado': .65, 'enfoca': .7, 'escala': .6, 'aparece': .5, 'aprieta': .9}.get(modo, .6)
+    dy = dy if dy is not None else (22 if clase in ('nombre', 'titulo') else 14)
+    if modo == 'mascara':
+        return (f'<p class="{clase} mascara" style="{estilo}"><span class="e-linea" style="--r:{r}s">{contenido}</span></p>')
+    if modo == 'palabras':
+        partes = contenido.split(' ')
+        huecos = [0, .07, .12, .16, .19, .21]
+        spans = ' '.join(f'<span class="e-sube" style="--r:{r + huecos[min(k, 5)]:.2f}s;--dy:{dy}px;--d:.6s">{w}</span>'
+                         for k, w in enumerate(partes))
+        return f'<p class="{clase}" style="{estilo}">{spans}</p>'
+    return f'<p class="{clase} e-{modo}" style="{estilo};--r:{r}s;--dy:{dy}px;--dx:-36px;--d:{d}s">{contenido}</p>'
 
-def textos_producto(t):
-    tam = tam_nombre(t['nombre'], t['precio'])
-    desde = entra('desde', 'DESDE', T0 + .5, 10, .6) if t.get('desde') else ''
-    return (entra('etiqueta', t['etiqueta'], T0 + .35, 10)
-            + entra('nombre', t['nombre'], T0 + .43, 22, .7, estilo=f'font-size:{tam}px;line-height:{tam + 4}px;top:{1150 + (84 - tam) * .6:.0f}px')
-            + desde + entra('precio', t['precio'], T0 + .5, 18, .7)
-            + f'<p class="dato aparece" style="--r:{T0 + .58}s;--d:.5s">{t["dato"]}</p>'
-            + f'<div class="boton entra" style="--r:{T0 + .64}s;--dy:14px;--d:.6s;--s0:.96">'
-              f'<img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>')
+def contador_precio(precio, r):
+    """El precio gira como un contador: cada dígito da una vuelta y cae en su número, de izquierda a derecha."""
+    out, k = [], 0
+    for ch in precio:
+        if ch.isdigit():
+            n = int(ch)
+            tira = '<br>'.join(str(v % 10) for v in range(10 + n + 1))
+            ancho_dig = ancho(ch, 76, 700, -.03)            # la rueda mide lo que mide su dígito final: sin huecos
+            out.append(f'<span class="rueda" style="width:{ancho_dig:.1f}px"><span style="--r:{r + [0, .05, .09, .12, .14, .16, .17][min(k, 6)]:.2f}s;'
+                       f'--n:{10 + n}">{tira}</span></span>')
+            k += 1
+        elif ch == ' ':
+            out.append('<span class="esp"> </span>')
+        else:
+            out.append(f'<span>{ch}</span>')
+    return f'<p class="precio contador-precio e-aparece" style="--r:{r}s;--d:.3s">{"".join(out)}</p>'
+
+def digitos(numero, r):
+    huecos = [0, .05, .09, .13, .16, .19, .21, .23, .25]
+    out, k = [], 0
+    for ch in numero:
+        if ch == ' ':
+            out.append('<span class="esp"> </span>')
+            continue
+        out.append(f'<span class="e-sube" style="--r:{r + huecos[min(k, 8)]:.2f}s;--dy:46px;--d:.7s">{ch}</span>')
+        k += 1
+    return f'<p class="numero">{"".join(out)}</p>'
+
+def boton(r, contenido=None):
+    c = contenido or ('<img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span>')
+    return f'<div class="boton e-sube" style="--r:{r}s;--dy:14px;--d:.6s;--s0:.96">{c}</div>'
+
+def textos_producto(d, modo):
+    tam = tam_nombre(d['nombre'], d['precio'])
+    nombre_estilo = f'font-size:{tam}px;line-height:{tam + 4}px;top:{1150 + (84 - tam) * .6:.0f}px'
+    m_nombre = {'palabras': 'palabras', 'aprieta': 'aprieta'}.get(modo, modo)
+    m_resto = {'palabras': 'sube', 'aprieta': 'aparece', 'contador': 'sube'}.get(modo, modo)
+    precio = (contador_precio(d['precio'], T0 + .5) if modo == 'contador'
+              else t('precio', d['precio'], m_resto, T0 + .5, dy=18))
+    desde = t('desde', 'DESDE', 'aparece', T0 + .5) if d.get('desde') else ''
+    return ('<div class="textos">'
+            + t('etiqueta', d['etiqueta'], m_resto, T0 + .35, dy=10)
+            + t('nombre', d['nombre'], m_nombre if modo != 'contador' else 'sube', T0 + .43, nombre_estilo)
+            + desde + precio
+            + t('dato', d['dato'], 'aparece', T0 + .58)
+            + boton(T0 + .64) + '</div>')
 
 def seccion(contenido):
     return f'<section class="slide">\n{contenido}\n</section>'
 
+def cerca_lejos(o, carpeta, lejos, cerca, filtro_lejos=None, filtro_cerca=None):
+    """Pared detrás (se mueve menos); repisa y mochila juntas adelante, así la mochila no patina sobre su sombra."""
+    return (capa(carpeta + 'fondo.png', o, lejos, filtro=filtro_lejos)
+            + capa(carpeta + 'repisa.png', o, cerca)
+            + capa(carpeta + 'producto.png', o, cerca, True, filtro_cerca))
+
 def documento(apoyos):
-    secciones = []
-    # 01 portada
-    o = apoyos['portada']
-    secciones.append(seccion(
-        foto(capa('../escenas/mochilas/portada/fondo.png', 1.035, o) + capa('../escenas/mochilas/portada/producto.png', 1.055, o, True))
-        + cabecera('Mochilas Thule')
-        + '<p class="titulo">De 28 a<br>16 litros.</p>'
-        + entra('etiqueta', 'DISTRIBUIDOR OFICIAL THULE', T0 + .35, 10)
-        + entra('nombre', 'Siete mochilas', T0 + .43, 22, .7)
-        + f'<p class="dato aparece" style="--r:{T0 + .58}s;--d:.5s">De la más grande a la más compacta</p>'
-        + entra('rango', '₡51 000 a ₡169 500', T0 + .5, 14, .6)
-        + f'<div class="boton entra" style="--r:{T0 + .64}s;--dy:14px;--d:.6s;--s0:.96"><span class="empuja">Deslizá →</span></div>'))
-    # 02 Aion, de la foto aprobada
-    o = AION['apoyo']
-    a = '../escenas/aion-28l/'
-    secciones.append(seccion(
-        foto(capa(a + 'bosque.png', 1.025, o) + capa(a + 'pared.png', 1.045, o)
-             + capa(a + 'mochila.png', 1.06, o, True), a + 'sin-bosque.png', suave=False)
-        + cabecera(f'02 / {TOTAL:02d}') + textos_producto(AION)))
-    # 03 a 08
+    S = []
+    quieta = (0, 0, 1, 0, 0, 1)
+    # 01 portada: sale el sol
+    o, c = apoyos['portada'], '../escenas/mochilas/portada/'
+    S.append(seccion(
+        foto(cerca_lejos(o, c, (0, 0, 1, 0, -6, 1.02), (0, 0, 1, 0, -10, 1.035)),
+             dict(lente=('brightness(.64) saturate(.7) contrast(.94)', 'brightness(1) saturate(1) contrast(1)', 1.6), rayo=True))
+        + cabecera('Mochilas Thule') + '<p class="titulo">De 28 a<br>16 litros.</p>'
+        + '<div class="textos">'
+        + t('etiqueta', 'DISTRIBUIDOR OFICIAL THULE', 'mascara', T0 + .45)
+        + t('nombre', 'Siete mochilas', 'mascara', T0 + .53)
+        + t('rango', '₡51 000 a ₡169 500', 'mascara', T0 + .6)
+        + t('dato', 'De la más grande a la más compacta', 'aparece', T0 + .7)
+        + boton(T0 + .74, '<span class="empuja">Deslizá →</span>') + '</div>'))
+    # 02 Aion (aprobada): enfoque y acercamiento, capas de la foto original
+    o, a = AION['apoyo'], '../escenas/aion-28l/'
+    S.append(seccion(
+        foto(capa(a + 'bosque.png', o, (0, 0, 1, 0, 0, 1.025)) + capa(a + 'pared.png', o, (0, 0, 1, 0, 0, 1.045))
+             + capa(a + 'mochila.png', o, (0, 0, 1, 0, 0, 1.06), True),
+             dict(lente=('blur(9px) brightness(1.04)', 'blur(0px) brightness(1)', 1.0)), a + 'sin-bosque.png', suave=False)
+        + cabecera(f'02 / {TOTAL:02d}') + textos_producto(AION, 'sube')))
+    planes = {
+        'paramount': (dict(lente=('blur(5px)', 'blur(0px)', .8)), dict(lejos=(-14, 0, 1.04, 14, 0, 1.04), cerca=(-38, 0, 1.04, 38, 0, 1.04)), 'lado'),
+        'chasm': (dict(), dict(lejos=(0, 0, 1, 0, 0, 1.03), cerca=(0, 0, 1, 0, 0, 1.05),
+                               fl=('blur(0px)', 'blur(2.4px)', 1.3, T0 + .15), fc=('blur(14px)', 'blur(0px)', 1.2, T0 + .15)), 'enfoca'),
+        'subterra': (dict(lente=('blur(6px)', 'blur(0px)', .9)), dict(lejos=(0, -22, 1.05, 0, 22, 1.05), cerca=(0, -22, 1.05, 0, 22, 1.05)), 'escala'),
+        'indago': (dict(recorte=('inset(24% 30% 18% 30% round 56px)', 'inset(0% 0% 0% 0% round 0px)', 1.1)),
+                   dict(lejos=(0, 0, 1.1, 0, 0, 1.0), cerca=(0, 0, 1.15, 0, 0, 1.0)), 'palabras'),
+        'enroute': (dict(recorte=('inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 1.0)),
+                    dict(lejos=(0, 56, 1.04, 0, 0, 1.04), cerca=(0, 56, 1.04, 0, 0, 1.04)), 'contador'),
+        'lithos': (dict(lente=('blur(5px)', 'blur(0px)', .9), pulso=True),
+                   dict(lejos=(0, 0, 1.1, 0, 0, 1.0), cerca=(0, 0, 1.17, 0, 0, 1.0)), 'aprieta'),
+    }
     for i, m in enumerate(MOCHILAS):
-        o = apoyos[m['clave']]
-        c = f'../escenas/mochilas/{m["clave"]}/'
-        secciones.append(seccion(
-            foto(capa(c + 'fondo.png', 1.035, o) + capa(c + 'producto.png', 1.06, o, True))
-            + cabecera(f'{i + 3:02d} / {TOTAL:02d}') + textos_producto(m)))
-    # 09 cierre
+        v, cam, modo = planes[m['clave']]
+        o, c = apoyos[m['clave']], f'../escenas/mochilas/{m["clave"]}/'
+        S.append(seccion(
+            foto(cerca_lejos(o, c, cam['lejos'], cam['cerca'], cam.get('fl'), cam.get('fc')), v)
+            + cabecera(f'{i + 3:02d} / {TOTAL:02d}') + textos_producto(m, modo)))
+    # 09 cierre: el número es el protagonista
     o = apoyos['cierre']
     lineas = ['Distribuidor oficial Thule', 'Envíos por Correos de Costa Rica',
               'Retiro en Parabrisas Joan, 1 km al norte del Hospital San Carlos', 'Catálogo completo en el link de la bio']
-    secciones.append(seccion(
-        foto(capa('../escenas/mochilas/cierre/fondo.png', 1.04, o))
+    S.append(seccion(
+        foto(capa('../escenas/mochilas/cierre/fondo.png', o, (0, 0, 1, 0, 0, 1.04)),
+             dict(lente=('blur(9px) brightness(1.04)', 'blur(0px) brightness(1)', 1.0)))
         + cabecera(f'{TOTAL:02d} / {TOTAL:02d}')
-        + entra('titulo', 'Pedí por', T0, 22, .7, estilo='top:150px')
-        + entra('titulo', 'WhatsApp', T0 + .1, 22, .7, estilo='top:266px')
-        + f'<p class="etiqueta aparece" style="top:476px;--r:{T0 + .22}s;--d:.5s">WHATSAPP · +506</p>'
-        + entra('numero', WHATSAPP, T0 + .28, 36, .85)
-        + f'<div class="subraya" style="--r:{T0 + .55}s"></div>'
-        + ''.join(entra('info', l, T0 + .5, 10, .6, estilo=f'top:{1104 + k * 52}px') for k, l in enumerate(lineas))))
-    return f"""<!DOCTYPE html>
+        + '<div class="textos">'
+        + t('titulo', 'Pedí por', 'mascara', T0, 'top:150px')
+        + t('titulo', 'WhatsApp', 'mascara', T0 + .1, 'top:266px')
+        + t('etiqueta', 'WHATSAPP · +506', 'aparece', T0 + .25, 'top:476px')
+        + digitos(WHATSAPP, T0 + .3)
+        + f'<div class="subraya" style="--r:{T0 + .62}s"></div>'
+        + ''.join(t('info', l, 'aparece', T0 + .55, f'top:{1104 + k * 52}px') for k, l in enumerate(lineas))
+        + '</div>'))
+    return PLANTILLA.replace('{{SECCIONES}}', '\n'.join(S))
+
+PLANTILLA = f"""<!DOCTYPE html>
 <html lang="es-CR">
 <head>
 <meta charset="utf-8">
@@ -204,23 +330,26 @@ def documento(apoyos):
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#d8d5d0}}
 .slide{{position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{FRANJA};margin:0 auto 40px;font-family:'League Spartan',sans-serif}}
-.slide>*{{position:absolute}}
+.slide>*,.textos>*{{position:absolute}}
+.textos{{left:0;top:0;width:100%;height:100%;animation:sale .3s {EO} {SALIDA}s forwards}}
 .marco{{left:0;top:0;width:{W}px;height:{FOTO_H}px;overflow:hidden}}
-.lente{{position:absolute;left:{-M}px;top:{-M}px;width:{W + 2 * M}px;height:{FOTO_H + 2 * M}px;isolation:isolate;
-  animation:enfoca 1s {EO} {T0}s both, desenfoca .55s {EIO} {SALIDA}s forwards}}
-.capa{{position:absolute;left:0;top:0;width:100%;height:100%;animation:acerca {DUR}s linear both}}
+.lente{{position:absolute;left:{-M}px;top:{-M}px;width:{W + 2 * M}px;height:{FOTO_H + 2 * M}px;isolation:isolate}}
+.capa{{position:absolute;left:0;top:0;width:100%;height:100%;animation:camara {DUR}s linear both}}
 .capa img{{position:absolute;left:0;top:0;display:block}}
 .hojas{{position:absolute;left:0;top:0;width:{W + 2 * M}px;height:{FOTO_H + 2 * M}px;mix-blend-mode:multiply;opacity:.32}}
 .hojas.suave{{opacity:.14}}
 .hojas img{{position:absolute;left:-40px;top:-40px;animation:mece 2.5s {SENO} infinite}}
+.rayo{{position:absolute;left:0;top:0;width:{W + 2 * M}px;height:{FOTO_H + 2 * M}px;mix-blend-mode:screen;
+  background:linear-gradient(105deg, rgba(255,214,160,0) 30%, rgba(255,214,160,.5) 50%, rgba(255,214,160,0) 70%);
+  animation:barre 2.2s {EIO} {T0 + .15}s both}}
 .marca{{left:90px;top:52px;font-weight:800;font-size:40px;line-height:58px;letter-spacing:-.02em;color:{INK}}}
 .punto{{left:64px;top:73px;width:16px;height:16px;border-radius:50%;background:{MAGENTA}}}
 .contador{{right:56px;top:62px;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em;color:{INK}}}
-.titulo{{left:58px;top:150px;font-weight:800;font-size:124px;line-height:116px;letter-spacing:-.035em;color:{INK}}}
-.etiqueta{{left:56px;top:1114px;font-weight:600;font-size:23px;line-height:30px;letter-spacing:.16em;color:{INK}}}
+.titulo{{left:58px;top:150px;font-weight:800;font-size:124px;line-height:116px;letter-spacing:-.035em;color:{INK};white-space:nowrap}}
+.etiqueta{{left:56px;top:1114px;font-weight:600;font-size:23px;line-height:30px;letter-spacing:.16em;color:{INK};white-space:nowrap}}
 .desde{{right:58px;top:1106px;font-weight:600;font-size:20px;line-height:26px;letter-spacing:.16em;color:#5E5A55}}
 .nombre{{left:52px;top:1150px;font-weight:700;font-size:84px;line-height:88px;letter-spacing:-.03em;color:{INK};white-space:nowrap}}
-.dato{{left:56px;top:1262px;font-weight:400;font-size:29px;line-height:38px;color:#5E5A55}}
+.dato{{left:56px;top:1262px;font-weight:400;font-size:29px;line-height:38px;color:#5E5A55;white-space:nowrap}}
 .precio{{right:56px;top:1128px;font-weight:700;font-size:76px;line-height:84px;letter-spacing:-.03em;color:{INK};white-space:nowrap}}
 .rango{{right:56px;top:1150px;font-weight:600;font-size:36px;line-height:44px;letter-spacing:-.01em;color:{INK};white-space:nowrap}}
 .boton{{right:40px;top:1234px;height:64px;padding:0 30px 0 22px;border-radius:16px;background:#141414;color:#FFFFFF;
@@ -229,25 +358,49 @@ body{{background:#d8d5d0}}
 .boton span{{padding-top:3px}}
 .empuja{{display:inline-block;padding-left:8px;animation:empuja .7s {EIO} 2.4s both}}
 .numero{{left:52px;top:500px;font-weight:700;font-size:172px;line-height:190px;letter-spacing:-.04em;color:{INK};white-space:nowrap}}
+.numero span,.nombre span{{display:inline-block}}
+.esp{{width:.28em}}
 .subraya{{left:60px;top:704px;width:600px;height:14px;background:{MAGENTA};border-radius:7px;clip-path:inset(0 100% 0 0 round 7px);
-  animation:revela .7s {EO} var(--r) forwards, sale .3s {EO} {SALIDA}s forwards}}
-.info{{left:56px;font-weight:400;font-size:30px;line-height:40px;color:#3D3A36}}
-.entra{{animation:sube var(--d) {EO} var(--r) both, baja .3s {EO} {SALIDA}s forwards}}
-.aparece{{animation:aparece var(--d) {EO} var(--r) both, sale .3s {EO} {SALIDA}s forwards}}
-@keyframes enfoca{{from{{filter:blur(9px) brightness(1.04)}}to{{filter:blur(0) brightness(1)}}}}
-@keyframes desenfoca{{to{{filter:blur(9px) brightness(1.04)}}}}
-@keyframes acerca{{0%{{transform:scale(1);animation-timing-function:{SENO}}}{SALIDA / DUR * 100:.1f}%{{transform:scale(var(--s));animation-timing-function:{EIO}}}100%{{transform:scale(1)}}}}
+  animation:revela .7s {EO} var(--r) forwards}}
+.info{{left:56px;font-weight:400;font-size:30px;line-height:40px;color:#3D3A36;white-space:nowrap}}
+.mascara{{overflow:hidden;padding:.22em 0;margin-top:-.22em}}
+.e-linea{{display:inline-block;animation:linea .75s {EO} var(--r) both}}
+.e-sube{{animation:sube var(--d) {EO} var(--r) both}}
+.e-lado{{animation:lado var(--d) {EO} var(--r) both}}
+.e-enfoca{{animation:enfoca-t var(--d) {EO} var(--r) both}}
+.e-escala{{transform-origin:left center;animation:escala var(--d) {EO} var(--r) both}}
+.precio.e-escala,.rango.e-escala{{transform-origin:right center}}
+.e-aparece{{animation:aparece var(--d) {EO} var(--r) both}}
+.e-aprieta{{animation:aprieta var(--d) {EO} var(--r) both}}
+.contador-precio span{{display:inline-block;vertical-align:top}}
+.contador-precio .rueda{{display:inline-flex;justify-content:center;height:84px;overflow:hidden}}
+.rueda>span{{line-height:84px;text-align:center;animation:rueda 1.1s {EO} var(--r) both}}
+@keyframes camara{{0%{{transform:translate(var(--x0),var(--y0)) scale(var(--s0));animation-timing-function:{SENO}}}
+  {SALIDA / DUR * 100:.1f}%{{transform:translate(var(--x1),var(--y1)) scale(var(--s1));animation-timing-function:{EIO}}}
+  100%{{transform:translate(var(--x0),var(--y0)) scale(var(--s0))}}}}
+@keyframes filtro{{from{{filter:var(--f0)}}to{{filter:var(--f1)}}}}
+@keyframes vuelve-filtro{{from{{filter:var(--f1)}}to{{filter:var(--f0)}}}}
+@keyframes recorte{{from{{clip-path:var(--c0)}}to{{clip-path:var(--c1)}}}}
+@keyframes vuelve-recorte{{from{{clip-path:var(--c1)}}to{{clip-path:var(--c0)}}}}
+@keyframes pulso{{0%,100%{{transform:translate(0,0) rotate(0)}}22%{{transform:translate(4px,-3px) rotate(.14deg)}}
+  47%{{transform:translate(-3px,3px) rotate(-.12deg)}}73%{{transform:translate(3px,1px) rotate(.09deg)}}}}
+@keyframes barre{{from{{transform:translateX(-110%)}}to{{transform:translateX(110%)}}}}
 @keyframes mece{{0%,100%{{transform:translate(0,0) rotate(0)}}50%{{transform:translate(18px,9px) rotate(.8deg)}}}}
-@keyframes sube{{from{{opacity:0;transform:translateY(var(--dy)) scale(var(--s0))}}}}
+@keyframes sube{{from{{opacity:0;transform:translateY(var(--dy)) scale(var(--s0,1))}}}}
+@keyframes lado{{from{{opacity:0;transform:translateX(var(--dx))}}}}
+@keyframes enfoca-t{{from{{opacity:0;filter:blur(12px)}}}}
+@keyframes escala{{from{{opacity:0;transform:scale(.92)}}}}
 @keyframes aparece{{from{{opacity:0}}}}
-@keyframes baja{{to{{opacity:0;transform:translateY(calc(var(--dy) * .3))}}}}
+@keyframes aprieta{{from{{opacity:0;letter-spacing:.32em}}}}
+@keyframes linea{{from{{transform:translateY(145%)}}}}
+@keyframes rueda{{from{{transform:translateY(0)}}to{{transform:translateY(calc(var(--n) * -84px))}}}}
 @keyframes sale{{to{{opacity:0}}}}
 @keyframes empuja{{50%{{transform:translateX(10px)}}}}
 @keyframes revela{{to{{clip-path:inset(0 0 0 0 round 7px)}}}}
 </style>
 </head>
 <body>
-{chr(10).join(secciones)}
+{{{{SECCIONES}}}}
 </body>
 </html>
 """
