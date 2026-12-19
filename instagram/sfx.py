@@ -3,8 +3,9 @@
 Efectos de sonido sintetizados para los clips dinámicos (sin bancos de sonidos: todo sale de ruido y senos).
 Cada sonido cae en el mismo tiempo que su animación en generar_dinamico.py.
 
-  python3 instagram/sfx.py CARPETA_CON_MP4 CARPETA_SALIDA
+  python3 instagram/sfx.py CARPETA_CON_MP4 CARPETA_SALIDA [escena]
     lee <base>-01.mp4 ... <base>-NN.mp4: 01 es la portada, la última es el cierre y el resto son productos.
+    Con "escena" todos los clips llevan el perfil de foto realista (ambiente de hojas y pájaros).
 
 Qué suena (solo lo que guía la vista; lo decorativo va callado o muy bajo):
   Producto  whoosh que sube con la foto, golpe grave suave cuando aterriza, tic con el nombre,
@@ -12,7 +13,10 @@ Qué suena (solo lo que guía la vista; lo decorativo va callado o muy bajo):
   Portada   tres "bloop" en Do-Mi-Sol, uno por producto y paneados de izquierda a derecha,
             pop con "Deslizá" y un roce cuando la flecha empuja.
   Cierre    whoosh con el titular, campanita de dos notas con el 8440 3333, roce con el subrayado.
-  Salida    a los 4,45 s un whoosh corto que baja; el audio termina en silencio, igual que empieza.
+  Escena    viento suave entre hojas en loop, dos pájaros lejos, aire cuando la foto enfoca,
+            tic con la etiqueta y un clic suave con el botón de WhatsApp.
+  Salida    a los 4,45 s un whoosh corto que baja; el audio termina en silencio, igual que empieza
+            (en la escena el ambiente sigue y se une con el principio sin corte).
 """
 import os, sys, glob, subprocess, tempfile
 import numpy as np
@@ -104,16 +108,20 @@ class Mezcla:
         self.l[i:i + len(s)] += s * np.sqrt(a)
         self.r[i:i + len(s)] += s * np.sqrt(1 - a)
 
-    def final(self):
+    def final(self, circular=False):
         sala = []
         for canal, semilla in ((self.l, 1), (self.r, 2)):   # sala corta y distinta por canal: da ancho
             n = int(.5 * SR)
             ir = np.random.default_rng(semilla).standard_normal(n) * np.exp(-np.arange(n) / SR / .12)
             ir /= np.sqrt((ir ** 2).sum())
-            sala.append(canal + .22 * fftconvolve(canal, ir)[:N])
+            cola = fftconvolve(canal, ir)
+            if circular:                                    # la cola que pasa de 5 s vuelve al principio
+                cola[:len(cola) - N] += cola[N:]
+            sala.append(canal + .22 * cola[:N])
         y = np.stack(sala, axis=1)
-        y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR))[:, None]
-        y[-int(.03 * SR):] *= np.linspace(1, 0, int(.03 * SR))[:, None]
+        if not circular:
+            y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR))[:, None]
+            y[-int(.03 * SR):] *= np.linspace(1, 0, int(.03 * SR))[:, None]
         return y
 
 def salida(m):
@@ -148,11 +156,57 @@ def cierre():
     salida(m)
     return m.final()
 
-def main(entrada, destino):
+def ambiente(semilla=11):
+    """Viento entre hojas: ruido filtrado con ráfagas lentas. Se cierra en círculo para que el loop no se note."""
+    r = np.random.default_rng(semilla)
+    len_total = N + int(.6 * SR)
+    t = np.arange(len_total) / SR
+    ruido = r.standard_normal(len_total)
+    f = 900 + 500 * np.sin(2 * np.pi * t / 2.5)          # el color del viento cambia despacio
+    y = svf_bandpass(ruido, f, .6) + .35 * np.diff(r.standard_normal(len_total + 1))
+    rafaga = .55 + .45 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 2.5 - 1.2)) ** 2
+    hojas = (r.random(len_total) < 0.004) * r.standard_normal(len_total)   # crujidos sueltos de hojas
+    y = y * rafaga + 1.8 * np.convolve(hojas, np.exp(-np.arange(int(.004 * SR)) / (.0012 * SR)), 'same')
+    k = len_total - N                                     # fundido circular: el final entra sobre el principio
+    v = np.linspace(0, 1, k)
+    y[:k] = y[:k] * v + y[N:] * (1 - v)
+    y = y[:N]
+    return y / np.abs(y).max()
+
+def pajaro(f0=3100, notas=3, semilla=5):
+    r = np.random.default_rng(semilla)
+    partes = []
+    for i in range(notas):
+        d = r.uniform(.06, .1)
+        t = t_(d)
+        k = t / d
+        f = f0 * (1 + .45 * np.sin(np.pi * k)) * (1 + .03 * np.sin(2 * np.pi * 38 * t)) * (1 + .06 * i)
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * k) ** 1.5
+        partes += [y, np.zeros(int(r.uniform(.05, .09) * SR))]
+    y = np.concatenate(partes)
+    return y / np.abs(y).max()
+
+def escena():
+    m = Mezcla()
+    amb = ambiente()
+    m.l += amb * 10 ** (-26 / 20)
+    m.r += np.roll(amb, int(.013 * SR)) * 10 ** (-26 / 20)   # un poco desfasado entre canales: se siente abierto
+    m.pon(whoosh(1.0, 2200, 5200, ataque=.35, caida=.25, q=.8), T0, -21)   # aire mientras enfoca
+    m.pon(tic(), T0 + .37, -24)
+    m.pon(pop(560, 210, .12), T0 + .66, -19, .4)
+    m.pon(pajaro(3200, 3, 5), 1.45, -23, -.55)
+    m.pon(pajaro(3900, 2, 9), 3.05, -25, .6)
+    m.pon(whoosh(.36, 1600, 380, ataque=.05, caida=.09), SALIDA - .02, -20)
+    return m.final(circular=True)
+
+def main(entrada, destino, perfil=None):
     clips = sorted(glob.glob(os.path.join(entrada, '*-[0-9][0-9].mp4')))
     if not clips:
         sys.exit('no hay clips en ' + entrada)
-    sonidos = [portada() if i == 0 else cierre() if i == len(clips) - 1 else producto() for i in range(len(clips))]
+    if perfil == 'escena':
+        sonidos = [escena() for _ in clips]
+    else:
+        sonidos = [portada() if i == 0 else cierre() if i == len(clips) - 1 else producto() for i in range(len(clips))]
     tope = max(np.abs(s).max() for s in sonidos)
     os.makedirs(destino, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -166,6 +220,6 @@ def main(entrada, destino):
             print(os.path.basename(clip))
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])

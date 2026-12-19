@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<title>GAMÉ · Thule Aion 28 L · escena</title>
+<meta name="duracion" content="5.0">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#d8d5d0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F9F4F0;margin:0 auto 40px;font-family:'League Spartan',sans-serif}
+.slide>*{position:absolute}
+.marco{left:0;top:0;width:1080px;height:1068px;overflow:hidden}
+.lente{position:absolute;left:-32px;top:-32px;width:1144px;height:1132px;isolation:isolate;
+  animation:enfoca 1s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both, desenfoca .55s cubic-bezier(0.77, 0, 0.175, 1) 4.45s forwards}
+.capa{position:absolute;left:0;top:0;width:100%;height:100%;animation:acerca 5.0s linear both}
+.capa img{position:absolute;left:0;top:0;display:block}
+.mochila img{left:32px;top:32px;width:1080px;height:1068px}
+.hojas{position:absolute;left:0;top:0;width:1144px;height:1132px;mix-blend-mode:multiply;opacity:.32;
+  -webkit-mask:url(../escenas/aion-28l/sin-bosque.png) 32px 32px/1080px 1068px no-repeat;
+  mask:url(../escenas/aion-28l/sin-bosque.png) 32px 32px/1080px 1068px no-repeat}
+.hojas img{position:absolute;left:-40px;top:-40px;animation:mece 2.5s cubic-bezier(0.37, 0, 0.63, 1) infinite}
+.marca{left:90px;top:52px;font-weight:800;font-size:40px;line-height:58px;letter-spacing:-.02em;color:#151515}
+.punto{left:64px;top:73px;width:16px;height:16px;border-radius:50%;background:#ED185A}
+.contador{right:56px;top:62px;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em;color:#151515}
+.etiqueta{left:56px;top:1114px;font-weight:600;font-size:23px;line-height:30px;letter-spacing:.16em;color:#151515}
+.nombre{left:52px;top:1150px;font-weight:700;font-size:84px;line-height:88px;letter-spacing:-.03em;color:#151515;white-space:nowrap}
+.dato{left:56px;top:1262px;font-weight:400;font-size:29px;line-height:38px;color:#5E5A55}
+.precio{right:56px;top:1128px;font-weight:700;font-size:76px;line-height:84px;letter-spacing:-.03em;color:#151515;white-space:nowrap}
+.boton{right:40px;top:1234px;height:64px;padding:0 30px 0 22px;border-radius:16px;background:#141414;color:#FFFFFF;
+  display:flex;align-items:center;gap:16px;font-weight:500;font-size:29px;white-space:nowrap}
+.boton img{width:40px;height:40px;display:block}
+.boton span{padding-top:3px}
+.entra{animation:sube var(--d) cubic-bezier(0.23, 1, 0.32, 1) var(--r) both, baja .3s cubic-bezier(0.23, 1, 0.32, 1) 4.45s forwards}
+.aparece{animation:aparece var(--d) cubic-bezier(0.23, 1, 0.32, 1) var(--r) both, sale .3s cubic-bezier(0.23, 1, 0.32, 1) 4.45s forwards}
+@keyframes enfoca{from{filter:blur(9px) brightness(1.04)}to{filter:blur(0) brightness(1)}}
+@keyframes desenfoca{to{filter:blur(9px) brightness(1.04)}}
+@keyframes acerca{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.37, 0, 0.63, 1)}89.0%{transform:scale(var(--s));animation-timing-function:cubic-bezier(0.77, 0, 0.175, 1)}100%{transform:scale(1)}}
+@keyframes mece{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,9px) rotate(.8deg)}}
+@keyframes sube{from{opacity:0;transform:translateY(var(--dy)) scale(var(--s0))}}
+@keyframes aparece{from{opacity:0}}
+@keyframes baja{to{opacity:0;transform:translateY(calc(var(--dy) * .3))}}
+@keyframes sale{to{opacity:0}}
+</style>
+</head>
+<body>
+<section class="slide">
+<div class="marco"><div class="lente">
+<div class="capa bosque" style="transform-origin:677px 935px;--s:1.025"><img alt="" src="../escenas/aion-28l/bosque.png"></div>
+<div class="capa pared" style="transform-origin:677px 935px;--s:1.045"><img alt="" src="../escenas/aion-28l/pared.png"></div>
+<div class="capa mochila" style="transform-origin:677px 935px;--s:1.06"><img alt="" src="../escenas/aion-28l/mochila.png"></div>
+<div class="hojas"><img alt="" src="../escenas/aion-28l/hojas.png"></div>
+</div></div>
+<div class="punto"></div>
+<p class="marca">GAMÉ</p>
+<p class="contador">02 / 09</p>
+<p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA DE VIAJE</p>
+<p class="nombre entra" style=";--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Aion 28 L</p>
+<p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡169 500</p>
+<p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Nutria · 1,2 kg · 28 × 23 × 47 cm</p>
+<div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+</body>
+</html>
