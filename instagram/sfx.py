@@ -13,15 +13,15 @@ Qué suena (solo lo que guía la vista; lo decorativo va callado o muy bajo):
   Portada   tres "bloop" en Do-Mi-Sol, uno por producto y paneados de izquierda a derecha,
             pop con "Deslizá" y un roce cuando la flecha empuja.
   Cierre    whoosh con el titular, campanita de dos notas con el 8440 3333, roce con el subrayado.
-  Escena    viento suave entre hojas en loop, dos pájaros lejos, aire cuando la foto enfoca,
-            tic con la etiqueta y un clic suave con el botón de WhatsApp.
+  Escena    sonidos naturales: viento tibio entre hojas en loop, cierre de mochila mientras la foto
+            enfoca, dos pájaros que silban lejos y un toque suave cuando aparece el botón de WhatsApp.
   Salida    a los 4,45 s un whoosh corto que baja; el audio termina en silencio, igual que empieza
             (en la escena el ambiente sigue y se une con el principio sin corte).
 """
 import os, sys, glob, subprocess, tempfile
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import fftconvolve
+from scipy.signal import fftconvolve, lfilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generar_dinamico as gd
@@ -156,47 +156,92 @@ def cierre():
     salida(m)
     return m.final()
 
-def ambiente(semilla=11):
-    """Viento entre hojas: ruido filtrado con ráfagas lentas. Se cierra en círculo para que el loop no se note."""
+def pasa_bajos(x, fc):
+    a = 1 - np.exp(-2 * np.pi * fc / SR)
+    return lfilter([a], [1, a - 1], x)
+
+def ambiente_calido(semilla=11):
+    """Viento tibio entre árboles (graves suaves) y hojas que se mueven con cada ráfaga. Cerrado en círculo."""
     r = np.random.default_rng(semilla)
-    len_total = N + int(.6 * SR)
-    t = np.arange(len_total) / SR
-    ruido = r.standard_normal(len_total)
-    f = 900 + 500 * np.sin(2 * np.pi * t / 2.5)          # el color del viento cambia despacio
-    y = svf_bandpass(ruido, f, .6) + .35 * np.diff(r.standard_normal(len_total + 1))
-    rafaga = .55 + .45 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 2.5 - 1.2)) ** 2
-    hojas = (r.random(len_total) < 0.004) * r.standard_normal(len_total)   # crujidos sueltos de hojas
-    y = y * rafaga + 1.8 * np.convolve(hojas, np.exp(-np.arange(int(.004 * SR)) / (.0012 * SR)), 'same')
-    k = len_total - N                                     # fundido circular: el final entra sobre el principio
+    n = N + int(.6 * SR)
+    t = np.arange(n) / SR
+    rafaga = .5 + .5 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 2.5 - 1.2)) ** 2
+    viento = svf_bandpass(r.standard_normal(n), 520 + 220 * np.sin(2 * np.pi * t / 5), .5)
+    hojas = svf_bandpass(r.standard_normal(n), np.full(n, 3200.0), .7) * rafaga ** 2
+    granos = pasa_bajos(np.abs(r.standard_normal(n)), 30)          # las hojas suenan a ráfagas cortas, no a siseo parejo
+    y = viento * rafaga + .45 * hojas * (granos / granos.max()) * 2
+    k = n - N
     v = np.linspace(0, 1, k)
     y[:k] = y[:k] * v + y[N:] * (1 - v)
     y = y[:N]
     return y / np.abs(y).max()
 
-def pajaro(f0=3100, notas=3, semilla=5):
+def silbido(notas, vibrato=5.5, semilla=0):
+    """Canto silbado de pájaro: notas con glissando, vibrato leve y un armónico; suena lejos (pasa bajos)."""
     r = np.random.default_rng(semilla)
     partes = []
-    for i in range(notas):
-        d = r.uniform(.06, .1)
+    for f0, f1, d, pausa in notas:
         t = t_(d)
         k = t / d
-        f = f0 * (1 + .45 * np.sin(np.pi * k)) * (1 + .03 * np.sin(2 * np.pi * 38 * t)) * (1 + .06 * i)
-        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * k) ** 1.5
-        partes += [y, np.zeros(int(r.uniform(.05, .09) * SR))]
-    y = np.concatenate(partes)
+        f = (f0 + (f1 - f0) * k ** 1.3) * (1 + .012 * np.sin(2 * np.pi * vibrato * t + r.uniform(0, 6)))
+        fase = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * np.minimum(k / .25, 1) / 2) ** 2 * np.cos(np.pi / 2 * np.clip((k - .6) / .4, 0, 1)) ** 2
+        partes += [(np.sin(fase) + .07 * np.sin(2 * fase)) * env, np.zeros(int(pausa * SR))]
+    y = pasa_bajos(np.concatenate(partes), 5200)
     return y / np.abs(y).max()
 
-def escena():
+def cierre_mochila(dur=.42, semilla=4):
+    """Cierre (zipper): dientes que chasquean cada vez más rápido y después frenan, más el roce de la tela."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    tasa = 70 + 330 * np.sin(np.pi * k) ** .7
+    fase = np.cumsum(tasa) / SR
+    pulsos = np.zeros(len(t))
+    idx = np.nonzero(np.diff(np.floor(fase)) > 0)[0]
+    pulsos[idx] = r.uniform(.55, 1, len(idx))
+    golpecito = np.diff(r.standard_normal(int(.003 * SR) + 1)) * np.exp(-np.arange(int(.003 * SR)) / (.0006 * SR))
+    dientes = np.convolve(pulsos, golpecito)[:len(t)]
+    dientes = svf_bandpass(dientes, 2600 + 1600 * k, .9)
+    tela = svf_bandpass(r.standard_normal(len(t)), np.full(len(t), 1400.0), .6) * .25
+    env = np.sin(np.pi * np.minimum(k / .12, 1) / 2) * np.cos(np.pi / 2 * np.clip((k - .8) / .2, 0, 1))
+    y = (dientes / np.abs(dientes).max() + tela / np.abs(tela).max() * .35) * env
+    return y / np.abs(y).max()
+
+def toque(semilla=2):
+    """Toque en pantalla: clic seco y un golpe grave muy corto."""
+    r = np.random.default_rng(semilla)
+    t = t_(.09)
+    clic = np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .0007)
+    golpe_ = np.sin(2 * np.pi * np.cumsum(90 + 70 * np.exp(-t / .01)) / SR) * envolvente(t, .002, .022)
+    y = .55 * clic / np.abs(clic).max() + golpe_
+    return y / np.abs(y).max()
+
+def roce(dur=.4, semilla=6):
+    """Roce de tela, para cuando todo sale."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    y = svf_bandpass(r.standard_normal(len(t)), 1700 - 800 * k, .7)
+    y *= pasa_bajos(np.abs(r.standard_normal(len(t))), 45) * np.sin(np.pi * k) ** 1.5
+    return y / np.abs(y).max()
+
+def escena(final=False):
+    """final=True es la lámina de cierre: sin el cierre de mochila; el toque cae cuando entra el número."""
     m = Mezcla()
-    amb = ambiente()
-    m.l += amb * 10 ** (-26 / 20)
-    m.r += np.roll(amb, int(.013 * SR)) * 10 ** (-26 / 20)   # un poco desfasado entre canales: se siente abierto
-    m.pon(whoosh(1.0, 2200, 5200, ataque=.35, caida=.25, q=.8), T0, -21)   # aire mientras enfoca
-    m.pon(tic(), T0 + .37, -24)
-    m.pon(pop(560, 210, .12), T0 + .66, -19, .4)
-    m.pon(pajaro(3200, 3, 5), 1.45, -23, -.55)
-    m.pon(pajaro(3900, 2, 9), 3.05, -25, .6)
-    m.pon(whoosh(.36, 1600, 380, ataque=.05, caida=.09), SALIDA - .02, -20)
+    amb = ambiente_calido()
+    m.l += amb * 10 ** (-25 / 20)
+    m.r += np.roll(amb, int(.017 * SR)) * 10 ** (-25 / 20)
+    if final:
+        m.pon(toque(), T0 + .3, -15)                            # entra el 8440 3333
+        m.pon(roce(.3, 8), T0 + .55, -26, .3)                   # se dibuja el subrayado
+    else:
+        m.pon(cierre_mochila(), T0 + .05, -13, -.15)            # firma de mochila mientras la foto enfoca
+        m.pon(toque(), T0 + .66, -17, .35)                      # aparece el botón de WhatsApp
+    m.pon(silbido([(2300, 2900, .14, .05), (2900, 2500, .11, .04), (3300, 3050, .1, .06),
+                   (2750, 2150, .2, 0)], semilla=1), 1.55, -24, -.6)          # yigüirro lejos, a la izquierda
+    m.pon(silbido([(3000, 2350, .26, .12), (3000, 2350, .26, 0)], 4.5, 3), 3.0, -27, .65)   # otro, más lejos
+    m.pon(roce(), SALIDA - .05, -21)
     return m.final(circular=True)
 
 def main(entrada, destino, perfil=None):
@@ -204,7 +249,7 @@ def main(entrada, destino, perfil=None):
     if not clips:
         sys.exit('no hay clips en ' + entrada)
     if perfil == 'escena':
-        sonidos = [escena() for _ in clips]
+        sonidos = [escena(final=(i == len(clips) - 1 and len(clips) > 1)) for i in range(len(clips))]
     else:
         sonidos = [portada() if i == 0 else cierre() if i == len(clips) - 1 else producto() for i in range(len(clips))]
     tope = max(np.abs(s).max() for s in sonidos)

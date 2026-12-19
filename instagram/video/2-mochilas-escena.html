@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<title>GAMÉ · Mochilas Thule · escena</title>
+<meta name="duracion" content="5.0">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#d8d5d0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F9F4F0;margin:0 auto 40px;font-family:'League Spartan',sans-serif}
+.slide>*{position:absolute}
+.marco{left:0;top:0;width:1080px;height:1068px;overflow:hidden}
+.lente{position:absolute;left:-32px;top:-32px;width:1144px;height:1132px;isolation:isolate;
+  animation:enfoca 1s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both, desenfoca .55s cubic-bezier(0.77, 0, 0.175, 1) 4.45s forwards}
+.capa{position:absolute;left:0;top:0;width:100%;height:100%;animation:acerca 5.0s linear both}
+.capa img{position:absolute;left:0;top:0;display:block}
+.hojas{position:absolute;left:0;top:0;width:1144px;height:1132px;mix-blend-mode:multiply;opacity:.32}
+.hojas.suave{opacity:.14}
+.hojas img{position:absolute;left:-40px;top:-40px;animation:mece 2.5s cubic-bezier(0.37, 0, 0.63, 1) infinite}
+.marca{left:90px;top:52px;font-weight:800;font-size:40px;line-height:58px;letter-spacing:-.02em;color:#151515}
+.punto{left:64px;top:73px;width:16px;height:16px;border-radius:50%;background:#ED185A}
+.contador{right:56px;top:62px;font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em;color:#151515}
+.titulo{left:58px;top:150px;font-weight:800;font-size:124px;line-height:116px;letter-spacing:-.035em;color:#151515}
+.etiqueta{left:56px;top:1114px;font-weight:600;font-size:23px;line-height:30px;letter-spacing:.16em;color:#151515}
+.desde{right:58px;top:1106px;font-weight:600;font-size:20px;line-height:26px;letter-spacing:.16em;color:#5E5A55}
+.nombre{left:52px;top:1150px;font-weight:700;font-size:84px;line-height:88px;letter-spacing:-.03em;color:#151515;white-space:nowrap}
+.dato{left:56px;top:1262px;font-weight:400;font-size:29px;line-height:38px;color:#5E5A55}
+.precio{right:56px;top:1128px;font-weight:700;font-size:76px;line-height:84px;letter-spacing:-.03em;color:#151515;white-space:nowrap}
+.rango{right:56px;top:1150px;font-weight:600;font-size:36px;line-height:44px;letter-spacing:-.01em;color:#151515;white-space:nowrap}
+.boton{right:40px;top:1234px;height:64px;padding:0 30px 0 22px;border-radius:16px;background:#141414;color:#FFFFFF;
+  display:flex;align-items:center;gap:16px;font-weight:500;font-size:29px;white-space:nowrap}
+.boton img{width:40px;height:40px;display:block}
+.boton span{padding-top:3px}
+.empuja{display:inline-block;padding-left:8px;animation:empuja .7s cubic-bezier(0.77, 0, 0.175, 1) 2.4s both}
+.numero{left:52px;top:500px;font-weight:700;font-size:172px;line-height:190px;letter-spacing:-.04em;color:#151515;white-space:nowrap}
+.subraya{left:60px;top:704px;width:600px;height:14px;background:#ED185A;border-radius:7px;clip-path:inset(0 100% 0 0 round 7px);
+  animation:revela .7s cubic-bezier(0.23, 1, 0.32, 1) var(--r) forwards, sale .3s cubic-bezier(0.23, 1, 0.32, 1) 4.45s forwards}
+.info{left:56px;font-weight:400;font-size:30px;line-height:40px;color:#3D3A36}
+.entra{animation:sube var(--d) cubic-bezier(0.23, 1, 0.32, 1) var(--r) both, baja .3s cubic-bezier(0.23, 1, 0.32, 1) 4.45s forwards}
+.aparece{animation:aparece var(--d) cubic-bezier(0.23, 1, 0.32, 1) var(--r) both, sale .3s cubic-bezier(0.23, 1, 0.32, 1) 4.45s forwards}
+@keyframes enfoca{from{filter:blur(9px) brightness(1.04)}to{filter:blur(0) brightness(1)}}
+@keyframes desenfoca{to{filter:blur(9px) brightness(1.04)}}
+@keyframes acerca{0%{transform:scale(1);animation-timing-function:cubic-bezier(0.37, 0, 0.63, 1)}89.0%{transform:scale(var(--s));animation-timing-function:cubic-bezier(0.77, 0, 0.175, 1)}100%{transform:scale(1)}}
+@keyframes mece{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,9px) rotate(.8deg)}}
+@keyframes sube{from{opacity:0;transform:translateY(var(--dy)) scale(var(--s0))}}
+@keyframes aparece{from{opacity:0}}
+@keyframes baja{to{opacity:0;transform:translateY(calc(var(--dy) * .3))}}
+@keyframes sale{to{opacity:0}}
+@keyframes empuja{50%{transform:translateX(10px)}}
+@keyframes revela{to{clip-path:inset(0 0 0 0 round 7px)}}
+</style>
+</head>
+<body>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:619px 971px;--s:1.035"><img alt="" src="../escenas/mochilas/portada/fondo.png" style=""></div><div class="capa" style="transform-origin:619px 971px;--s:1.055"><img alt="" src="../escenas/mochilas/portada/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">Mochilas Thule</p><p class="titulo">De 28 a<br>16 litros.</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">DISTRIBUIDOR OFICIAL THULE</p><p class="nombre entra" style=";--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Siete mochilas</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">De la más grande a la más compacta</p><p class="rango entra" style=";--r:0.6s;--dy:14px;--d:0.6s;--s0:1">₡51 000 a ₡169 500</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><span class="empuja">Deslizá →</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:677px 935px;--s:1.025"><img alt="" src="../escenas/aion-28l/bosque.png" style=""></div><div class="capa" style="transform-origin:677px 935px;--s:1.045"><img alt="" src="../escenas/aion-28l/pared.png" style=""></div><div class="capa" style="transform-origin:677px 935px;--s:1.06"><img alt="" src="../escenas/aion-28l/mochila.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas" style="-webkit-mask:url(../escenas/aion-28l/sin-bosque.png) 32px 32px/1080px 1068px no-repeat;mask:url(../escenas/aion-28l/sin-bosque.png) 32px 32px/1080px 1068px no-repeat"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">02 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA DE VIAJE</p><p class="nombre entra" style="font-size:84px;line-height:88px;top:1150px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Aion 28 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡169 500</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Nutria · 1,2 kg · 28 × 23 × 47 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/paramount/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/paramount/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">03 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA URBANA</p><p class="nombre entra" style="font-size:70px;line-height:74px;top:1158px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Paramount 27 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡129 950</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Soft Green · 1,1 kg · 34,5 × 21 × 51,5 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/chasm/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/chasm/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">04 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA PARA LAPTOP</p><p class="nombre entra" style="font-size:84px;line-height:88px;top:1150px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Chasm 26 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡107 350</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Negro · 0,9 kg · 21 × 30 × 53 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/subterra/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/subterra/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">05 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA PARA EL VIAJERO DIARIO</p><p class="nombre entra" style="font-size:80px;line-height:84px;top:1152px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Subterra 25 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡96 050</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Dark Shadow · 1 kg · 33 × 28 × 47 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/indago/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/indago/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">06 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA PARA EL DÍA A DÍA</p><p class="nombre entra" style="font-size:84px;line-height:88px;top:1150px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Indago 23 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡62 500</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Tinted Taupe · 0,7 kg · 30 × 24 × 45 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/enroute/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/enroute/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">07 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA DEPORTIVA</p><p class="nombre entra" style="font-size:84px;line-height:88px;top:1150px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule EnRoute 21 L</p><p class="desde entra" style=";--r:0.6s;--dy:10px;--d:0.6s;--s0:1">DESDE</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡64 410</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Negro o Pelican · 0,6 kg · 30 × 20 × 47 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:610px 951px;--s:1.035"><img alt="" src="../escenas/mochilas/lithos/fondo.png" style=""></div><div class="capa" style="transform-origin:610px 951px;--s:1.06"><img alt="" src="../escenas/mochilas/lithos/producto.png" style="left:32px;top:32px;width:1080px;height:1068px"></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">08 / 09</p><p class="etiqueta entra" style=";--r:0.44999999999999996s;--dy:10px;--d:0.6s;--s0:1">MOCHILA COMPACTA</p><p class="nombre entra" style="font-size:84px;line-height:88px;top:1150px;--r:0.53s;--dy:22px;--d:0.7s;--s0:1">Thule Lithos 16 L</p><p class="precio entra" style=";--r:0.6s;--dy:18px;--d:0.7s;--s0:1">₡51 000</p><p class="dato aparece" style="--r:0.6799999999999999s;--d:.5s">Negro o Quiet Green · 0,7 kg · 27 × 20 × 43 cm</p><div class="boton entra" style="--r:0.74s;--dy:14px;--d:.6s;--s0:.96"><img alt="" src="../escenas/aion-28l/icono-whatsapp.png"><span>Cotizá por WhatsApp</span></div>
+</section>
+<section class="slide">
+<div class="marco"><div class="lente"><div class="capa" style="transform-origin:572px 898px;--s:1.04"><img alt="" src="../escenas/mochilas/cierre/fondo.png" style=""></div><div class="hojas suave"><img alt="" src="../escenas/aion-28l/hojas.png"></div></div></div><div class="punto"></div><p class="marca">GAMÉ</p><p class="contador">09 / 09</p><p class="titulo entra" style="top:150px;--r:0.1s;--dy:22px;--d:0.7s;--s0:1">Pedí por</p><p class="titulo entra" style="top:266px;--r:0.2s;--dy:22px;--d:0.7s;--s0:1">WhatsApp</p><p class="etiqueta aparece" style="top:476px;--r:0.32s;--d:.5s">WHATSAPP · +506</p><p class="numero entra" style=";--r:0.38s;--dy:36px;--d:0.85s;--s0:1">8440 3333</p><div class="subraya" style="--r:0.65s"></div><p class="info entra" style="top:1104px;--r:0.6s;--dy:10px;--d:0.6s;--s0:1">Distribuidor oficial Thule</p><p class="info entra" style="top:1156px;--r:0.6s;--dy:10px;--d:0.6s;--s0:1">Envíos por Correos de Costa Rica</p><p class="info entra" style="top:1208px;--r:0.6s;--dy:10px;--d:0.6s;--s0:1">Retiro en Parabrisas Joan, 1 km al norte del Hospital San Carlos</p><p class="info entra" style="top:1260px;--r:0.6s;--dy:10px;--d:0.6s;--s0:1">Catálogo completo en el link de la bio</p>
+</section>
+</body>
+</html>
