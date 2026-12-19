@@ -13,10 +13,9 @@ Qué suena (solo lo que guía la vista; lo decorativo va callado o muy bajo):
   Portada   tres "bloop" en Do-Mi-Sol, uno por producto y paneados de izquierda a derecha,
             pop con "Deslizá" y un roce cuando la flecha empuja.
   Cierre    whoosh con el titular, campanita de dos notas con el 8440 3333, roce con el subrayado.
-  Escena    sonidos naturales: viento tibio entre hojas en loop, dos pájaros que silban lejos (en otro
-            momento en cada lámina) y un toque suave cuando aparece el botón de WhatsApp. Cada lámina suma
-            el sonido de su movimiento: luz que entra, cierre de mochila, paso de cámara, motor de enfoque,
-            ráfaga, iris, contador, hebilla o los dígitos del número.
+  Escena    un paisaje sonoro distinto por lámina (mañana con pajaritos, hojas y yigüirro, ciudad, cuarto
+            con tecleo, tren, arroyo, parque con alguien corriendo, selva con grillos, acorde cálido), más el
+            sonido de su movimiento, uno propio para el botón de WhatsApp y una salida propia.
   Salida    a los 4,45 s un whoosh corto que baja; el audio termina en silencio, igual que empieza
             (en la escena el ambiente sigue y se une con el principio sin corte).
 """
@@ -340,52 +339,323 @@ def tic_suave(semilla=29):
     y = svf_bandpass(np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .0012), np.full(len(t), 2200.0), 1.2)
     return y / np.abs(y).max()
 
-PAJAROS = {   # (segundo, dB, paneo) de los dos pájaros en cada lámina: nunca caen igual de una lámina a la otra
-    0: ((1.95, -24, -.55), (3.35, -27, .6)),  1: ((1.55, -24, -.6), (3.0, -27, .65)),
-    2: ((2.25, -25, .5), (3.7, -27, -.6)),    3: ((1.9, -25, -.4), (3.45, -27, .7)),
-    4: ((1.4, -24, .6), (2.85, -27, -.5)),    5: ((2.05, -24, -.65), (3.55, -27, .45)),
-    6: ((2.4, -25, .55), (3.75, -27, -.55)),  7: ((1.7, -24, -.5), (3.2, -27, .6)),
-    8: ((2.05, -25, .6), (3.4, -28, -.6)),
-}
+# ---------- un paisaje sonoro propio por lámina ----------
+
+def circular(y):
+    """y dura N + k muestras: la cola se funde con el principio para que el loop no tenga corte."""
+    k = len(y) - N
+    if k > 0:
+        v = np.linspace(0, 1, k)
+        y = y.copy()
+        y[:k] = y[:k] * v + y[N:] * (1 - v)
+    return y[:N]
+
+def pon_circ(buf, s, t):
+    """Suma s a un buffer de N muestras dando la vuelta al final (eventos del ambiente que cruzan el loop)."""
+    i = int(round(t * SR)) % N
+    fin = min(len(s), N - i)
+    buf[i:i + fin] += s[:fin]
+    if len(s) > fin:
+        buf[:len(s) - fin] += s[fin:]
+
+def pon_estereo(l, r, s, t, ganancia, pan):
+    a = (1 - pan) / 2
+    pon_circ(l, s * ganancia * np.sqrt(a), t)
+    pon_circ(r, s * ganancia * np.sqrt(1 - a), t)
+
+def normal(l, r):
+    m = max(np.abs(l).max(), np.abs(r).max())
+    return l / m, r / m
+
+def ancho(y, ms=15):
+    return y, np.roll(y, int(ms / 1000 * SR))
+
+def amb_manana(semilla=31):
+    """Portada: brisa de mañana y un coro de pajaritos chicos, agudos y cortos, repartidos por todo el estéreo."""
+    r = np.random.default_rng(semilla)
+    l, d = ancho(ambiente_calido(semilla) * .55, 13)
+    l, d = l.copy(), d.copy()
+    for k in range(16):
+        f = r.uniform(3900, 5600)
+        notas = [(f * r.uniform(.95, 1.05), f * r.uniform(1.05, 1.3), r.uniform(.035, .07), r.uniform(.02, .05))
+                 for _ in range(int(r.integers(2, 6)))]
+        pon_estereo(l, d, silbido(notas, 9, semilla + k), r.uniform(0, DUR), r.uniform(.1, .26), r.uniform(-.85, .85))
+    return normal(l, d)
+
+def amb_ciudad(semilla=32):
+    """Paramount (urbana): graves de ciudad a lo lejos y dos autos que pasan, uno hacia cada lado."""
+    r = np.random.default_rng(semilla)
+    n = N + int(.6 * SR)
+    hum = pasa_bajos(pasa_bajos(r.standard_normal(n), 110), 110)
+    l, d = ancho(circular(hum / np.abs(hum).max()) * .5, 20)
+    l, d = l.copy(), d.copy()
+    for t0, dur, p0, p1, f in ((.3, 2.6, -.85, .85, 430), (2.9, 2.4, .85, -.85, 350)):
+        tt = t_(dur)
+        k = tt / dur
+        auto = svf_bandpass(r.standard_normal(len(tt)), f * (1.18 - .36 * k), .6) * np.sin(np.pi * k) ** 3
+        auto = auto / np.abs(auto).max() * .6
+        pan = p0 + (p1 - p0) * k
+        pon_circ(l, auto * np.sqrt((1 - pan) / 2), t0)
+        pon_circ(d, auto * np.sqrt((1 + pan) / 2), t0)
+    return normal(l, d)
+
+def timbre_bici():
+    """Timbre de bicicleta: dos rachas de golpecitos sobre una campanita metálica."""
+    t = t_(.95)
+    y = np.zeros(len(t))
+    for g in (0, .055, .11, .165, .33, .385, .44):
+        i = int(g * SR)
+        tt = t[:len(t) - i]
+        y[i:] += sum(a * np.sin(2 * np.pi * 3150 * q * tt) * np.exp(-tt / dd)
+                     for q, a, dd in ((1, 1, .22), (1.47, .45, .13), (2.31, .25, .07), (.53, .3, .28)))
+    y = pasa_bajos(y * np.minimum(t / .001, 1), 6500)
+    return y / np.abs(y).max()
+
+def tecla(r, f=None):
+    t = t_(.04)
+    y = np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .0014)
+    y = svf_bandpass(y, np.full(len(t), f or r.uniform(2100, 3300)), 1.5)
+    return y / np.abs(y).max()
+
+def amb_interior(semilla=34):
+    """Chasm (laptop): ambiente de cuarto tranquilo, un zumbido eléctrico muy bajo y alguien que teclea un momento."""
+    r = np.random.default_rng(semilla)
+    n = N + int(.6 * SR)
+    t = np.arange(n) / SR
+    cuarto = pasa_bajos(r.standard_normal(n), 420)
+    y = cuarto / np.abs(cuarto).max() + .06 * np.sin(2 * np.pi * 60 * t) + .03 * np.sin(2 * np.pi * 120 * t)
+    l, d = ancho(circular(y) * .5, 11)
+    l, d = l.copy(), d.copy()
+    tt = 2.45
+    while tt < 3.35:
+        pon_estereo(l, d, tecla(r), tt, r.uniform(.5, .85), .35)
+        tt += r.uniform(.07, .19)
+    return normal(l, d)
+
+def clac_riel(r):
+    t = t_(.16)
+    golpe_ = np.sin(2 * np.pi * np.cumsum(62 + 40 * np.exp(-t / .01)) / SR) * envolvente(t, .002, .05)
+    metal = svf_bandpass(np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .004), np.full(len(t), 820.0), 1.4)
+    y = pasa_bajos(golpe_ + .5 * metal / np.abs(metal).max(), 1100)
+    return y / np.abs(y).max()
+
+def amb_tren(semilla=35):
+    """Subterra (viajero diario): un tren lejos, rumor grave que respira y el ta-dum de las ruedas en los rieles."""
+    r = np.random.default_rng(semilla)
+    n = N + int(.6 * SR)
+    t = np.arange(n) / SR
+    rumor = pasa_bajos(pasa_bajos(r.standard_normal(n), 170), 170)
+    rumor = rumor / np.abs(rumor).max() * (1 + .25 * np.sin(2 * np.pi * t / DUR))
+    l, d = ancho(circular(rumor) * .55, 17)
+    l, d = l.copy(), d.copy()
+    for k in range(4):
+        for dd, a in ((0, 1), (.13, .75)):
+            pon_estereo(l, d, clac_riel(r), .2 + k * 1.25 + dd, .55 * a, -.25)
+    return normal(l, d)
+
+def amb_agua(semilla=36):
+    """Indago (día a día): un arroyo chico; burbujas que suben de tono, como suena el agua de verdad."""
+    r = np.random.default_rng(semilla)
+    n = N + int(.6 * SR)
+    base = svf_bandpass(r.standard_normal(n), np.full(n, 850.0), .5)
+    l, d = ancho(circular(base / np.abs(base).max()) * .3, 16)
+    l, d = l.copy(), d.copy()
+    for _ in range(int(DUR * 48)):
+        dur = r.uniform(.014, .05)
+        tt = t_(dur)
+        f = r.uniform(480, 1500) * (1 + tt / dur * r.uniform(.3, 1.2))
+        burbuja = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / (dur / 3)) * np.minimum(tt / .001, 1)
+        pon_estereo(l, d, burbuja, r.uniform(0, DUR), r.uniform(.15, .5), r.uniform(-.75, .75))
+    return normal(l, d)
+
+def paso(r):
+    t = t_(.12)
+    golpe_ = np.sin(2 * np.pi * np.cumsum(95 + 60 * np.exp(-t / .008)) / SR) * envolvente(t, .002, .03)
+    grava = svf_bandpass(r.standard_normal(len(t)), np.full(len(t), 2600.0), .8)
+    grava = grava * pasa_bajos(np.abs(r.standard_normal(len(t))), 300) * envolvente(t, .004, .035)
+    y = golpe_ + .6 * grava / np.abs(grava).max()
+    return y / np.abs(y).max()
+
+def amb_parque(semilla=37):
+    """EnRoute (deportiva): aire libre con viento más vivo y alguien que pasa corriendo sobre grava, de izquierda a derecha."""
+    r = np.random.default_rng(semilla)
+    l, d = ancho(ambiente_calido(semilla) * .6, 14)
+    l, d = l.copy(), d.copy()
+    t0, t1 = 1.5, 3.9
+    tt = t0
+    while tt < t1:
+        k = (tt - t0) / (t1 - t0)
+        pon_estereo(l, d, paso(r), tt, .75 * np.sin(np.pi * k) ** 1.5, -.75 + 1.5 * k)
+        tt += .34 + r.uniform(-.015, .015)
+    return normal(l, d)
+
+def grillo(f, periodo, pulsos, desfase):
+    t = np.arange(N) / SR
+    reja = np.zeros(N)
+    largo = int(.012 * SR)
+    v = np.sin(np.pi * np.arange(largo) / largo) ** 2
+    for inicio in np.arange(desfase, DUR, periodo):
+        for p in range(pulsos):
+            i = int((inicio + p * .022) * SR)
+            if i + largo <= N:
+                reja[i:i + largo] += v
+    return np.sin(2 * np.pi * f * t) * reja
+
+def amb_selva(semilla=38):
+    """Lithos: bosque tropical a media tarde, dos grillos que cantan a ritmos distintos y brisa suave."""
+    l, d = ancho(ambiente_calido(semilla) * .45, 12)
+    l, d = l.copy(), d.copy()
+    g1, g2 = grillo(4700, .5, 3, .05), grillo(5350, .625, 4, .3)
+    l += .5 * g1 * np.sqrt(.75) + .4 * g2 * np.sqrt(.22)
+    d += .5 * g1 * np.sqrt(.25) + .4 * g2 * np.sqrt(.78)
+    return normal(l, d)
+
+def amb_acorde():
+    """Cierre: un acorde cálido y muy bajo (Do mayor 7) que respira; cada frecuencia da vueltas enteras en 5 s."""
+    t = np.arange(N) / SR
+    l, d = np.zeros(N), np.zeros(N)
+    for f in (130.81, 196.0, 261.63, 329.63, 392.0, 493.88):
+        f = round(f * DUR) / DUR
+        peso = 1 / (1 + f / 260)
+        l += peso * np.sin(2 * np.pi * (f - .2) * t)
+        d += peso * np.sin(2 * np.pi * (f + .2) * t + 1.1)
+    respira = .72 + .28 * np.sin(2 * np.pi * t / DUR - np.pi / 2)
+    return normal(l * respira, d * respira)
+
+def pulsado(f, dur=.45):
+    """Nota de marimba: fundamental y un parcial alto que se apaga rápido."""
+    t = t_(dur)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / .16) + .35 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t / .03)
+    return y * np.minimum(t / .002, 1) / 1.35
+
+def madera(f, dur=.12):
+    """Bloque de madera: tono corto y seco."""
+    t = t_(dur)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / .028) + .4 * np.sin(2 * np.pi * f * 2.73 * t) * np.exp(-t / .012)
+    return y * np.minimum(t / .0007, 1) / 1.4
+
+def clic_doble(semilla=41):
+    r = np.random.default_rng(semilla)
+    y = np.zeros(int(.09 * SR))
+    for d_, f in ((0, 3400.0), (.045, 2900.0)):
+        k = tecla(r, f)
+        i = int(d_ * SR)
+        y[i:i + len(k)] += k[:len(y) - i]
+    return y / np.abs(y).max()
+
+def tecla_boton(semilla=42):
+    """Una tecla que baja y sube, con un poco de cuerpo grave."""
+    r = np.random.default_rng(semilla)
+    t = t_(.1)
+    y = np.zeros(len(t))
+    y[:len(tecla(r))] += tecla(r, 1900)
+    i = int(.055 * SR)
+    y[i:i + int(.04 * SR)] += .6 * tecla(r, 2600)[:len(t) - i]
+    y += .5 * np.sin(2 * np.pi * np.cumsum(160 + 90 * np.exp(-t / .006)) / SR) * envolvente(t, .001, .012)
+    return y / np.abs(y).max()
+
+def elastico(semilla=43):
+    """Chasquido de elástico deportivo: golpe de ruido y un tono que cae rápido."""
+    r = np.random.default_rng(semilla)
+    t = t_(.09)
+    ruido = np.diff(r.standard_normal(len(t) + 1)) * np.exp(-t / .002)
+    tono = np.sin(2 * np.pi * np.cumsum(140 + 320 * np.exp(-t / .01)) / SR) * envolvente(t, .001, .02)
+    y = .5 * ruido / np.abs(ruido).max() + tono
+    return y / np.abs(y).max()
+
+def obturador(semilla=44):
+    """Obturador de cámara: clic, cortina y clac."""
+    r = np.random.default_rng(semilla)
+    t = t_(.14)
+    y = np.zeros(len(t))
+    for d_, f, a in ((0, 2300.0, 1), (.075, 1600.0, .8)):
+        i = int(d_ * SR)
+        n = min(int(.04 * SR), len(t) - i)
+        y[i:i + n] += a * svf_bandpass(np.diff(r.standard_normal(n + 1)) * np.exp(-np.arange(n) / SR / .003), np.full(n, f), 1.8)
+    cortina = svf_bandpass(r.standard_normal(len(t)), np.full(len(t), 3500.0), .8) * np.exp(-((t - .04) / .025) ** 2)
+    y = y / np.abs(y).max() + .25 * cortina / np.abs(cortina).max()
+    return y / np.abs(y).max()
+
+def hojarasca(dur=.45, semilla=45):
+    """Hojas secas que se mueven: roce granulado y agudo."""
+    r = np.random.default_rng(semilla)
+    t = t_(dur)
+    k = t / dur
+    y = svf_bandpass(r.standard_normal(len(t)), 3200 - 900 * k, .9)
+    y = y * (pasa_bajos(np.abs(r.standard_normal(len(t))), 90) ** 2) * np.sin(np.pi * k) ** 1.2
+    return y / np.abs(y).max()
+
+YIGUIRRO = [(2300, 2900, .14, .05), (2900, 2500, .11, .04), (3300, 3050, .1, .06), (2750, 2150, .2, 0)]
+LEJANO = [(3000, 2350, .26, .12), (3000, 2350, .26, 0)]
 
 def escena(indice=1, total=9):
-    """Perfil de foto realista: ambiente y pájaros en todas, y un sonido propio que sigue la animación de cada lámina.
-    indice 0 es la portada, total-1 el cierre; del 1 al 7 van Aion, Paramount, Chasm, Subterra, Indago, EnRoute y Lithos."""
-    final = indice == total - 1 and total > 1
+    """Perfil de foto realista. Cada lámina tiene su propio paisaje sonoro, su sonido de movimiento, su sonido para el
+    botón y su salida, para que ningún video suene igual al otro. indice 0 es la portada y total-1 el cierre;
+    del 1 al 7 van Aion, Paramount, Chasm, Subterra, Indago, EnRoute y Lithos."""
     m = Mezcla()
-    amb = ambiente_calido()
-    m.l += amb * 10 ** (-25 / 20)
-    m.r += np.roll(amb, int(.017 * SR)) * 10 ** (-25 / 20)
-    boton = T0 + .66                                               # el botón de WhatsApp aparece en todas las de producto
-    if indice == 0:                                                # portada: la luz entra y el sol barre la pared
+    boton = T0 + .66                                                  # el botón de WhatsApp aparece en todas las de producto
+    def fondo(lr, db):
+        m.l += lr[0] * 10 ** (db / 20)
+        m.r += lr[1] * 10 ** (db / 20)
+    if indice == total - 1 and total > 1:
+        indice = 8
+    if indice == 0:        # Portada: mañana con pajaritos; la luz entra, una nota de marimba con "Deslizá"
+        fondo(amb_manana(), -24)
         m.pon(oleada(), T0, -15)
-        m.pon(toque(), T0 + .76, -18, .35)                         # "Deslizá"
-        m.pon(roce(.3, 9), 2.55, -22, .45)                         # la flecha empuja
-    elif final:                                                    # cierre: cada dígito del 8440 3333 cae con un tic
+        m.pon(pulsado(659.25), T0 + .76, -17, .3)
+        m.pon(pulsado(987.77, .3), 2.55, -24, .55)                    # la flecha empuja: la nota de arriba, más bajita
+        m.pon_paneo(whoosh(.42, 500, 1700, ataque=.1, caida=.12), SALIDA - .06, -20, -.4, .9)
+    elif indice == 1:      # Aion: la aprobada. Viento entre hojas, cierre de mochila, yigüirro y toque
+        fondo(ancho(ambiente_calido(), 17), -25)
+        m.pon(cierre_mochila(), T0 + .05, -13, -.15)
+        m.pon(toque(), boton, -17, .35)
+        m.pon(silbido(YIGUIRRO, semilla=1), 1.55, -24, -.6)
+        m.pon(silbido(LEJANO, 4.5, 3), 3.0, -27, .65)
+        m.pon(roce(), SALIDA - .05, -21)
+    elif indice == 2:      # Paramount: ciudad lejos, la cámara pasa de lado, timbre de bici
+        fondo(amb_ciudad(), -25)
+        m.pon_paneo(deslizar(), T0, -15, -.7, .7)
+        m.pon(clic_doble(), boton, -18, .3)
+        m.pon(timbre_bici(), 2.3, -27, .55)
+        m.pon_paneo(whoosh(.4, 1300, 420, ataque=.06, caida=.12), SALIDA - .06, -19, .2, .9)
+    elif indice == 3:      # Chasm: cuarto tranquilo con alguien tecleando; el lente cambia de foco
+        fondo(amb_interior(), -27)
+        m.pon(servo(), T0 + .15, -23, .1)
+        m.pon(clic_foco(), T0 + 1.2, -15, .1)
+        m.pon(tecla_boton(), boton, -16, .3)
+        m.pon(obturador(), SALIDA - .03, -17)
+    elif indice == 4:      # Subterra: un tren lejos; ráfaga con el paneo vertical
+        fondo(amb_tren(), -23)
+        m.pon(rafaga(), T0, -17)
+        m.pon(pop(560, 210), boton, -18, .3)
+        m.pon(whoosh(.5, 1400, 280, ataque=.08, caida=.16), SALIDA - .06, -18)
+    elif indice == 5:      # Indago: arroyo; el iris se abre; un pájaro
+        fondo(amb_agua(), -26)
+        m.pon(diafragma(), T0, -12, -.1)
+        m.pon(madera(880), boton, -15, .3)
+        m.pon(silbido(YIGUIRRO, semilla=6), 2.05, -25, -.6)
+        m.pon(whoosh(.45, 900, 300, ataque=.12, caida=.14, q=.7), SALIDA - .06, -20)
+    elif indice == 6:      # EnRoute: parque con alguien corriendo; cortina y contador
+        fondo(amb_parque(), -24)
+        m.pon(roce(.7, 12), T0, -17, -.1)
+        m.pon(contador(), T0 + .5, -14, .3)
+        m.pon(elastico(), boton, -16, .3)
+        m.pon(whoosh(.26, 2200, 600, ataque=.03, caida=.07), SALIDA - .02, -17)
+    elif indice == 7:      # Lithos: selva con grillos; la cámara se aleja y cierra la hebilla
+        fondo(amb_selva(), -26)
+        m.pon(whoosh(.7, 1500, 420, ataque=.08, caida=.2), T0, -22)
+        m.pon(hebilla(), T0 + .3, -12, -.2)
+        m.pon(madera(520, .14), boton, -15, .3)
+        m.pon(silbido(LEJANO, 4.5, 8), 2.9, -27, .6)
+        m.pon(hojarasca(), SALIDA - .05, -20, -.2)
+    else:                  # Cierre: acorde cálido; un tic por dígito del 8440 3333 y una campanita con el subrayado
+        fondo(amb_acorde(), -29)
         m.pon(toque(), T0 + .3, -16)
         for k, h in enumerate([0, .05, .09, .13, .16, .19, .21, .23]):
             m.pon(tic_suave(30 + k), T0 + .3 + h + .2, -21 - (k % 2), -.4 + k * .11)
-        m.pon(roce(.3, 8), T0 + .62, -26, .3)                      # se dibuja el subrayado
-    else:
-        plan = {
-            1: lambda: m.pon(cierre_mochila(), T0 + .05, -13, -.15),                  # Aion: enfoque y cierre de mochila
-            2: lambda: m.pon_paneo(deslizar(), T0, -15, -.7, .7),                      # Paramount: travelling de lado
-            3: lambda: (m.pon(servo(), T0 + .15, -24, .1),                             # Chasm: el lente cambia de foco
-                        m.pon(clic_foco(), T0 + 1.2, -15, .1)),
-            4: lambda: m.pon(rafaga(), T0, -17),                                       # Subterra: paneo vertical
-            5: lambda: m.pon(diafragma(), T0, -12, -.1),                               # Indago: el iris se abre
-            6: lambda: (m.pon(roce(.7, 12), T0, -17, -.1),                             # EnRoute: la cortina sube
-                        m.pon(contador(), T0 + .5, -14, .3)),                          #   y el precio gira
-            7: lambda: (m.pon(whoosh(.7, 1500, 420, ataque=.08, caida=.2), T0, -22),   # Lithos: la cámara se aleja
-                        m.pon(hebilla(), T0 + .3, -12, -.2)),
-        }
-        plan[indice]()
-        m.pon(toque(), boton, -17, .35)
-    (t1, d1, p1), (t2, d2, p2) = PAJAROS[indice % 9]
-    m.pon(silbido([(2300, 2900, .14, .05), (2900, 2500, .11, .04), (3300, 3050, .1, .06),
-                   (2750, 2150, .2, 0)], semilla=1 + indice), t1, d1, p1)        # yigüirro lejos
-    m.pon(silbido([(3000, 2350, .26, .12), (3000, 2350, .26, 0)], 4.5, 3 + indice), t2, d2, p2)
-    m.pon(roce(), SALIDA - .05, -21)
+        m.pon(campana(1567.98, 2.2), T0 + .62, -25, .2)
+        m.pon(campana(2093.0, 2.0), T0 + .76, -27, .35)
+        m.pon(roce(.3, 8), SALIDA - .05, -27)
     return m.final(circular=True)
 
 def main(entrada, destino, perfil=None):
