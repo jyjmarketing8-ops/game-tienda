@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Carruseles de GAMÉ, versión "dinámica": fondo a pantalla completa en el color del producto,
-luz que deriva detrás, nombre gigante en contorno que pasa lento, aro magenta que se dibuja y gira,
-producto que entra y flota, precio en pastilla. Un clip de 5 s por lámina (1080 x 1350).
+luz que deriva detrás, aro magenta que se dibuja y gira, producto que entra y flota, precio en pastilla.
+Todo el texto en League Spartan. Un clip de 5 s por lámina (1080 x 1350).
 
   python3 instagram/generar_dinamico.py [1-navidad ...]  -> instagram/video/<carrusel>-dinamico.html
   node instagram/render_video.js SALIDA 1-navidad-dinamico.html
@@ -11,7 +11,7 @@ Coreografía (skills animate + choreograph de Emil Kowalski):
   Lead      foto del producto: sube 90 px, de 0.9 a 1 de escala y de -4° a 0°, 900 ms.
   Support   etiqueta + nombre a los +200 ms; pastilla de precio a los +320 ms (huecos que se acortan).
             La sombra aparece junto con la foto y aterriza con ella.
-  Deco      dato, nombre gigante y aro: solo fundido o movimiento constante (lineal).
+  Deco      dato y aro: solo fundido o movimiento constante (lineal).
   Static    fondo y encabezado (la luz deriva, pero en un ciclo que cierra a los 5 s).
   Curvas    cubic-bezier(0.23, 1, 0.32, 1) para entrar y salir; (0.77, 0, 0.175, 1) para dibujar
             el aro; easeInOutSine (0.37, 0, 0.63, 1, de easings.net) para flotar; lineal para lo constante.
@@ -41,11 +41,6 @@ def fondo(base, luz, cx, cy, radio=820):
 def piso(base, desde=860):
     return (f'<div class="shape" style="left:0;top:{desde}px;width:{W}px;height:{H - desde}px;'
             f'background:linear-gradient(to bottom, {rgba(base, 0)} 0%, {base} 34%)"></div>')
-
-def marquesina(txt, y, tinta, tam=250, retraso=T0):
-    fila = ('&nbsp;·&nbsp;'.join([g.esc(txt)] * 6))
-    return (f'<div class="marquesina" style="left:-80px;top:{y}px;--r:{retraso}s">'
-            f'<p style="font-size:{tam}px;line-height:{tam}px;color:{rgba(tinta, .13)}">{fila}</p></div>')
 
 def aro(cx, cy, d, retraso, arco=300, giro=40, grosor=14):
     r = d / 2 - grosor / 2
@@ -95,7 +90,6 @@ def lamina_producto(p, n, total):
     tinta, suave, luz = colores(base)
     cx, cy = 540, 575
     h = [fondo(base, luz, cx, cy)]
-    h.append(marquesina(p['nombre'], 452, tinta))
     h.append(aro(cx, cy, 700, T0, giro=36))
     h.append(piso(base))
     nombre, iw, ih = p['img']
@@ -118,7 +112,6 @@ def lamina_portada(c, total):
     base, luz = g.MAGENTA, '#FF8FB0'
     cx, cy = 540, 820
     h = [fondo(base, luz, cx, cy, 760)]
-    h.append(marquesina(c['arriba'], 600, '#FFFFFF', 230))
     h.append(aro(cx, cy, 560, T0, giro=36))
     h.append(piso(base, 1000))
     partes, ancho_fila, alto_fila = gv.PARTES[os.path.splitext(c['fila'][0])[0]]
@@ -158,12 +151,24 @@ def lamina_cierre(c, total):
         h.append(texto(64, 860 + i * 52, 900, g.esc(l), 'info', 'color:#E9E6E1', (T0 + .5, 10, .6)))
     return h
 
+FUENTE = "'League Spartan',sans-serif"
+LIGA = ('<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&display=swap" '
+        'rel="stylesheet">')
+
 CSS = g.CSS + f"""
 .slide p{{position:absolute}}
+.slide p,.slide p *{{font-family:{FUENTE}}}
+.slide .marca{{font-weight:800;font-size:40px;line-height:58px;letter-spacing:-.02em}}
+.slide .contador{{font-weight:600;font-size:24px;line-height:34px;letter-spacing:.12em}}
+.slide .etiqueta{{font-weight:600;font-size:24px;line-height:32px;letter-spacing:.16em}}
+.slide .titulo{{font-weight:800;font-size:124px;line-height:116px;letter-spacing:-.035em;word-spacing:0}}
+.slide .nombre{{font-weight:700;font-size:84px;line-height:88px;letter-spacing:-.025em;word-spacing:0}}
+.slide .nombre.largo{{font-size:70px;line-height:74px}}
+.slide .dato{{font-weight:400;font-size:29px;line-height:38px}}
+.slide .info{{font-weight:400;font-size:31px;line-height:40px}}
+.slide .numero{{font-weight:700;font-size:172px;line-height:190px;letter-spacing:-.04em}}
 .slide{{background:#000}}
 .luz{{position:absolute;animation:deriva {DUR}s ease-in-out both}}
-.marquesina{{white-space:nowrap;animation:aparece .8s {EO} var(--r) both, corre {DUR}s linear both, sale .3s {EO} {SALIDA}s forwards}}
-.marquesina p{{position:static;font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.02em}}
 .aro{{position:absolute;overflow:visible;animation:gira {DUR}s linear both, sale .3s {EO} {SALIDA}s forwards}}
 .aro path{{stroke-dasharray:1;stroke-dashoffset:1;animation:traza 1.1s {EIO} var(--r) forwards}}
 .foto img{{width:100%;height:100%;display:block}}
@@ -171,8 +176,8 @@ CSS = g.CSS + f"""
 .marco .flota{{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.28)}}
 .sombra i{{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.34), rgba(0,0,0,0));
   animation:sombra 2.5s {SENO} infinite}}
-.bajada{{font-family:'DM Sans',sans-serif;font-weight:600;font-size:40px;line-height:50px}}
-.pastilla{{font-family:'DM Sans',sans-serif;font-weight:600;font-size:48px;line-height:56px;letter-spacing:-.02em;white-space:nowrap;
+.bajada{{font-weight:600;font-size:40px;line-height:50px}}
+.pastilla{{font-weight:700;font-size:48px;line-height:56px;letter-spacing:-.02em;white-space:nowrap;
   padding:14px 34px;border-radius:999px;background:{g.MAGENTA};color:#FFFFFF}}
 .pastilla.clara{{background:#FFFFFF;color:{g.MAGENTA};font-size:34px;line-height:44px;padding:16px 30px;top:1212px!important}}
 .empuja{{display:inline-block;animation:empuja .7s {EIO} 2.4s both}}
@@ -186,7 +191,6 @@ CSS = g.CSS + f"""
 @keyframes sale{{to{{opacity:0}}}}
 @keyframes traza{{to{{stroke-dashoffset:0}}}}
 @keyframes gira{{from{{transform:rotate(-90deg)}}to{{transform:rotate(calc(-90deg + var(--giro)))}}}}
-@keyframes corre{{to{{transform:translateX(-640px)}}}}
 @keyframes deriva{{0%,100%{{transform:translate(0,0)}}50%{{transform:translate(46px,-28px)}}}}
 @keyframes flota{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-14px)}}}}
 @keyframes sombra{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(.9);opacity:.7}}}}
@@ -207,7 +211,7 @@ def documento(c):
 <meta charset="utf-8">
 <title>GAMÉ · {g.esc(c['doc'])} · dinámico</title>
 <meta name="duracion" content="{DUR}">
-{g.GOOGLE}
+{LIGA}
 <style>{CSS}</style>
 </head>
 <body>
