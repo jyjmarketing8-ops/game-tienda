@@ -1,0 +1,61 @@
+{%- comment -%} Productos, textos y videos que usa assets/game.js {%- endcomment -%}
+{%- liquid
+  assign filtro_marca = ''
+  assign filtro_cat = ''
+  if template.name == 'collection' and collection.handle != 'all' and collection.handle != 'destacados'
+    assign primero = collection.products.first
+    case collection.handle
+      when 'thule', 'yukon-outfitters', 'kop', 'pioneer', 'focal'
+        assign filtro_marca = collection.handle | replace: 'yukon-outfitters', 'yukon'
+      when 'mochilas-y-bolsos'
+        assign filtro_cat = 'mochilas'
+      when 'camping-y-cocina'
+        assign filtro_cat = 'camping'
+      else
+        assign filtro_cat = primero.type | handleize
+    endcase
+  endif
+-%}
+{%- paginate collections.all.products by 250 -%}
+<script>
+window.GAME_CONFIG = {
+  whatsapp: {{ settings.whatsapp | json }},
+  ubicacion: {{ settings.ubicacion | json }},
+  envio: {{ settings.envio | json }},
+  retiro: {{ settings.retiro | json }},
+  producto: {% if template.name == 'product' %}{{ product.handle | json }}{% else %}''{% endif %},
+  filtro: {% if template.name == 'collection' %}{ marca: {{ filtro_marca | default: 'todas' | json }}, cat: {{ filtro_cat | default: 'todo' | json }} }{% else %}null{% endif %},
+  abrirCarrito: {% if template.name == 'cart' %}true{% else %}false{% endif %},
+  logos: { thule: {{ 'thule.webp' | asset_url | json }}, yukon: {{ 'yukon.webp' | asset_url | json }}, kop: {{ 'kop.webp' | asset_url | json }} },
+  carrito: [{% for i in cart.items %}{ vid: {{ i.variant_id }}, key: {{ i.product.handle | json }}, qty: {{ i.quantity }} }{% unless forloop.last %},{% endunless %}{% endfor %}],
+  {%- assign clips = 'chirripo-montaje,firebox-parrilla,nomadic-mochila,hydro-go-ducha,chirripo-campamento,nomadic-empaque,techo-suave,linterna-noche,kop-marca' | split: ',' %}
+  posters: { {% for c in clips %}{% assign v = c | append: '.mp4' %}{% assign f = c | append: '.webp' %}{{ v | file_url | json }}: {{ f | asset_url | json }}{% unless forloop.last %}, {% endunless %}{% endfor %} },
+  /* Videos de la portada ("En acción") */
+  videos: [
+    { src: {{ 'chirripo-montaje.mp4' | file_url | json }}, titulo: "Tienda de techo Chirripó", producto: "kop-chirripo-hardshell" },
+    { src: {{ 'firebox-parrilla.mp4' | file_url | json }}, titulo: "Parrilla Firebox", producto: "kop-firebox" },
+    { src: {{ 'nomadic-mochila.mp4' | file_url | json }}, titulo: "Nomadic Vacuum Backpack", producto: "kop-nomadic-vacuum-backpack" },
+    { src: {{ 'hydro-go-ducha.mp4' | file_url | json }}, titulo: "Water Tank Hydro-Go 36 L", producto: "kop-hydro-go-36l" },
+    { src: {{ 'chirripo-campamento.mp4' | file_url | json }}, titulo: "Chirripó en el campamento", producto: "kop-chirripo-hardshell" },
+    { src: {{ 'nomadic-empaque.mp4' | file_url | json }}, titulo: "Nomadic por dentro", producto: "kop-nomadic-vacuum-backpack" },
+    { src: {{ 'techo-suave.mp4' | file_url | json }}, titulo: "Tienda de techo KOP" },
+    { src: {{ 'linterna-noche.mp4' | file_url | json }}, titulo: "Noches de campamento" },
+    { src: {{ 'kop-marca.mp4' | file_url | json }}, titulo: "KOP" }
+  ],
+  /* Videos dentro de la ficha: "producto" o "producto|color" */
+  videosProducto: {
+    "kop-chirripo-hardshell": [{{ 'chirripo-montaje.mp4' | file_url | json }}, {{ 'chirripo-campamento.mp4' | file_url | json }}],
+    "kop-firebox": [{{ 'firebox-parrilla.mp4' | file_url | json }}],
+    "kop-nomadic-vacuum-backpack": [{{ 'nomadic-mochila.mp4' | file_url | json }}, {{ 'nomadic-empaque.mp4' | file_url | json }}],
+    "kop-hydro-go-36l|Arena": [{{ 'hydro-go-ducha.mp4' | file_url | json }}]
+  }
+};
+window.GAME_PRODUCTOS = { productos: [
+{%- for p in collections.all.products %}
+{ id: {{ p.handle | json }}, nombre: {{ p.title | json }}, marca: {{ p.vendor | json }}, tipo: {{ p.type | json }}, consultar: {% if p.tags contains 'precio-a-consultar' %}true{% else %}false{% endif %}, opciones: {{ p.options | json }}, descripcion: {{ p.description | json }},
+  fotos: [{% for m in p.images %}{ id: {{ m.id }}, alt: {{ m.alt | json }}, src: {{ m | image_url: width: 1200 | json }} }{% unless forloop.last %},{% endunless %}{% endfor %}],
+  variantes: [{% for v in p.variants %}{ id: {{ v.id }}, sku: {{ v.sku | json }}, precio: {{ v.price | default: 0 }}, antes: {{ v.compare_at_price | default: 0 }}, controla: {% if v.inventory_management == 'shopify' %}true{% else %}false{% endif %}, sigue: {% if v.inventory_policy == 'continue' %}true{% else %}false{% endif %}, cantidad: {{ v.inventory_quantity | default: 0 }}, foto: {{ v.featured_image.id | default: 0 }}, valores: {{ v.options | json }} }{% unless forloop.last %},{% endunless %}{% endfor %}] }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+] };
+</script>
+{%- endpaginate -%}

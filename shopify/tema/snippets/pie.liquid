@@ -1,0 +1,22 @@
+<footer class="foot band" id="contacto">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>Contacto</h2>
+      <ul class="contact" id="contactList">
+        {%- if settings.whatsapp != blank -%}<li><span>WhatsApp</span>{{ settings.whatsapp }}<br><a class="btn wa" href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' }}?text={{ '¡Hola, GAMÉ! Tengo una consulta.' | url_encode }}" target="_blank" rel="noopener" data-wa="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Escribir por WhatsApp</a></li>{%- endif -%}
+        {%- if settings.instagram != blank -%}<li><span>Instagram</span><a href="https://www.instagram.com/{{ settings.instagram | remove: '@' }}/" target="_blank" rel="noopener">@{{ settings.instagram | remove: '@' }}</a></li>{%- endif -%}
+        {%- if settings.correo != blank -%}<li><span>Correo</span><a href="mailto:{{ settings.correo }}">{{ settings.correo }}</a></li>{%- endif -%}
+        {%- if settings.ubicacion != blank -%}<li><span>Sucursal física</span>{{ settings.ubicacion }}</li>{%- endif -%}
+        {%- if settings.horario != blank -%}<li><span>Horario</span>{{ settings.horario }}</li>{%- endif -%}
+      </ul>
+    </div>
+    <div class="pols">
+      <div><h3>Envíos y retiro</h3><div id="polEntregas">{% if settings.entregas != blank %}{{ settings.entregas }}{% else %}<p class="muted">Información pendiente.</p>{% endif %}</div></div>
+      <div><h3>Garantías</h3><div id="polGarantias">{% if settings.garantias != blank %}{{ settings.garantias }}{% else %}<p class="muted">Información pendiente.</p>{% endif %}</div></div>
+      <div><h3>Devoluciones</h3><div id="polDevoluciones">{% if settings.devoluciones != blank %}{{ settings.devoluciones }}{% else %}<p class="muted">Información pendiente.</p>{% endif %}</div></div>
+    </div>
+  </div>
+  <div class="legal"><img src="{{ 'parabrisas-joan.webp' | asset_url }}" alt="Parabrisas Joan Autodecoración" width="64" height="64"><p>GAMÉ es la tienda en línea de <strong>Parabrisas Joan</strong>, distribuidor oficial Thule. Thule, Yukon Outfitters y KOP son marcas registradas de sus respectivos propietarios. © {{ 'now' | date: '%Y' }} GAMÉ · Usamos el píxel de Meta para medir visitas y mejorar nuestros anuncios.</p></div>
+</footer>
+
+<a class="fab" id="fab" data-wa="boton_flotante" href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' }}?text={{ '¡Hola, GAMÉ! Tengo una consulta.' | url_encode }}" target="_blank" rel="noopener" aria-label="Escribir a GAMÉ por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>¿Dudas? Escribinos</span></a>

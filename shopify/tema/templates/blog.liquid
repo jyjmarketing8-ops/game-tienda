@@ -1,0 +1,1 @@
+<main id="main" class="band"><div class="txt"><h1>{{ blog.title | escape }}</h1>{% paginate blog.articles by 20 %}{% for a in blog.articles %}<h2><a href="{{ a.url }}">{{ a.title | escape }}</a></h2><div class="rte">{{ a.excerpt_or_content | strip_html | truncate: 220 }}</div>{% endfor %}{{ paginate | default_pagination }}{% endpaginate %}</div></main>

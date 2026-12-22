@@ -1,0 +1,97 @@
+<main id="main">
+  <section class="band hero-band" id="inicio">
+   <div class="wrap hero">
+    <div class="hero-text">
+      <p class="kick"><i></i>{{ settings.hero_etiqueta }}</p>
+      <{% if template.name == 'product' %}p class="h1"{% else %}h1{% endif %}>{{ settings.hero_titulo }}</{% if template.name == 'product' %}p{% else %}h1{% endif %}>
+      <p class="lead" id="heroText">{{ settings.hero_texto }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#catalogo">Ver catálogo</a>
+        <a class="btn wa auto" id="heroWa" data-wa="portada" href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' | remove: '-' }}?text={{ '¡Hola, GAMÉ! Tengo una consulta.' | url_encode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Escribinos</a>
+      </div>
+    </div>
+    <figure class="hero-photo trio" id="heroPhoto" role="img" aria-label="Mochilas Thule Aion en tres colores"><img src="{{ 'aion-28l-dark-slate-1.webp' | asset_url }}" alt="" fetchpriority="high"><img src="{{ 'aion-28l-nutria-1.webp' | asset_url }}" alt=""><img src="{{ 'aion-28l-negro-1.webp' | asset_url }}" alt=""></figure>
+   </div>
+  </section>
+
+  {%- assign frases = settings.franja | newline_to_br | split: '<br />' -%}
+  <div class="ticker" id="ticker" aria-label="Lo que ofrece GAMÉ"><div class="ticker-track">{% for i in (1..4) %}<ul{% unless i == 1 %} aria-hidden="true"{% endunless %}>{% for f in frases %}{% assign x = f | strip %}{% if x != blank %}<li>{{ x | escape }}</li>{% endif %}{% endfor %}</ul>{% endfor %}</div></div>
+
+  <section class="band brands-band" id="marcas" aria-labelledby="mTitle" hidden>
+    <div class="wrap">
+      <div class="bh">
+        <p class="eyebrow">Nuestras marcas</p>
+        <h2 id="mTitle">Equipo para la ciudad, <em>la montaña</em> y la ruta</h2>
+      </div>
+      <ul class="bgrid" id="brandCards"></ul>
+    </div>
+  </section>
+
+  <section class="band reel-band" id="videos" aria-labelledby="vTitle" hidden>
+    <div class="wrap">
+      <div class="bh reel-h">
+        <p class="eyebrow">En acción</p>
+        <h2 id="vTitle">Así se vive <em>la ruta</em></h2>
+        <div class="reel-nav"><button type="button" class="reel-arrow" data-reel="-1" aria-label="Video anterior"></button><button type="button" class="reel-arrow" data-reel="1" aria-label="Video siguiente"></button></div>
+      </div>
+    </div>
+    <ul class="reel" id="reel"></ul>
+  </section>
+
+  <section class="band" id="catalogo" aria-labelledby="catTitle">
+    <div class="wrap">
+      <div class="cat-head">
+        <h2 id="catTitle">Catálogo</h2>
+        <p class="cat-intro">{{ settings.catalogo_texto }}</p>
+      </div>
+      <div class="mks" id="brands" role="group" aria-label="Marcas" hidden></div>
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Categorías" hidden></div>
+        <div class="fright">
+          <label class="switch"><input type="checkbox" id="onlyAvail"> Solo disponibles</label>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+      </div>
+      <ul class="grid" id="grid" aria-busy="true"><li class="skel" aria-hidden="true"><div></div><span></span><span></span></li><li class="skel" aria-hidden="true"><div></div><span></span><span></span></li><li class="skel" aria-hidden="true"><div></div><span></span><span></span></li><li class="skel" aria-hidden="true"><div></div><span></span><span></span></li></ul>
+      <div class="empty" id="empty" hidden>
+        <p>No hay productos disponibles con este filtro.</p>
+        <button type="button" id="showAll">Ver todos los productos</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart-scrim" data-close-cart></div>
+  <aside class="cart-panel">
+    <div class="cart-head"><h2 id="cartTitle">Tu carrito</h2><button class="icon-btn" type="button" data-close-cart aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot" hidden></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <div class="sheet-bar">
+    <button class="back" id="closeSheet" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Catálogo</button>
+    <span class="brand" aria-hidden="true">GAMÉ</span>
+    <div class="bar-r"><button type="button" class="share-btn" id="shareBtn" aria-label="Compartir este producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Compartir</span></button>
+    <button type="button" class="cart-btn" id="cartBtn2" aria-haspopup="dialog" aria-controls="cart" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-lbl">Carrito</span><span class="cart-n" hidden>0</span></button></div>
+  </div>
+  <div id="sheetBody"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="lb-bar">
+    <span id="lbCount"></span>
+    <div>
+      <button class="lb-btn" id="lbZoom" type="button">Acercar</button>
+      <button class="lb-btn" id="lbClose" type="button" aria-label="Cerrar foto ampliada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button class="gal-nav prev" id="lbPrev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="gal-nav next" id="lbNext" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+{% render 'datos' %}
+<script src="{{ 'game.js' | asset_url }}" defer></script>

@@ -1,0 +1,24 @@
+[
+  {"name":"theme_info","theme_name":"GAMÉ","theme_version":"1.0.0","theme_author":"GAMÉ","theme_documentation_url":"https://help.shopify.com/manual/online-store/themes","theme_support_url":"https://support.shopify.com/"},
+  {"name":"Contacto","settings":[
+    {"type":"text","id":"whatsapp","label":"WhatsApp","default":"+506 8440 3333"},
+    {"type":"text","id":"instagram","label":"Instagram (sin @)","default":"joanautodecoracion"},
+    {"type":"text","id":"correo","label":"Correo"},
+    {"type":"text","id":"ubicacion","label":"Sucursal física","default":"Parabrisas Joan San Carlos, 1 km al norte del Hospital San Carlos"},
+    {"type":"text","id":"horario","label":"Horario"}
+  ]},
+  {"name":"Portada","settings":[
+    {"type":"text","id":"hero_etiqueta","label":"Etiqueta","default":"Parabrisas Joan · Distribuidor oficial Thule"},
+    {"type":"text","id":"hero_titulo","label":"Título","default":"Thule, Yukon y KOP"},
+    {"type":"textarea","id":"hero_texto","label":"Texto","default":"Mochilas Thule, vasos y hieleras Yukon y equipo de camping KOP, originales, para el día a día y la aventura. Elegí tu color, pedí por WhatsApp y te lo enviamos por Correos de Costa Rica."},
+    {"type":"textarea","id":"franja","label":"Franja negra (una frase por línea)","default":"Distribuidor oficial Thule\nEnvíos por Correos de Costa Rica\nPedidos y consultas por WhatsApp\nRetiro en sucursal Parabrisas Joan"},
+    {"type":"textarea","id":"catalogo_texto","label":"Texto del catálogo","default":"Elegí el color, agregalo al carrito y hacé tu pedido. Te confirmamos disponibilidad, envío y pago por WhatsApp."}
+  ]},
+  {"name":"Entrega y políticas","settings":[
+    {"type":"text","id":"envio","label":"Frase de envío","default":"Envíos por Correos de Costa Rica"},
+    {"type":"text","id":"retiro","label":"Frase de retiro","default":"O retiralo en nuestra sucursal: Parabrisas Joan, 1 km al norte del Hospital San Carlos"},
+    {"type":"richtext","id":"entregas","label":"Envíos y retiro","default":"<p>Enviamos tu pedido por Correos de Costa Rica. Al confirmar tu pedido por WhatsApp te indicamos el costo y el tiempo de entrega según tu destino.</p><p>Si preferís, también podés retirarlo en nuestra sucursal física: Parabrisas Joan, 1 km al norte del Hospital San Carlos.</p>"},
+    {"type":"richtext","id":"garantias","label":"Garantías","default":"<p>Todos los productos tienen garantía por defectos de fabricación durante 30 días hábiles, contados desde la fecha de entrega o retiro.</p><p>Para hacerla efectiva, escribinos por WhatsApp con tu comprobante de compra, fotos del defecto y una breve descripción. Revisamos el producto en el local o coordinamos el envío por Correos de Costa Rica. Si el defecto se confirma, lo reparamos, lo cambiamos por uno igual o equivalente, o te devolvemos el dinero.</p><p>La garantía no cubre desgaste normal por uso, golpes, cortes, manchas, mal uso, accidentes ni modificaciones o reparaciones hechas por terceros.</p>"},
+    {"type":"richtext","id":"devoluciones","label":"Devoluciones"}
+  ]}
+]
